@@ -1,0 +1,337 @@
+{
+  "manifest": {
+    "source": "https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug",
+    "months": [
+      {
+        "doc": "nsq-202501",
+        "label": "JAN-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JAN-2025&source=All&tab=nsq",
+        "sha256": "ed045657987c1fa429486b6bc561cfe5937f838c1bfbd992bc4814481e93951b",
+        "rows": 145,
+        "overlap": 0,
+        "skipped": [],
+        "indexed": 145
+      },
+      {
+        "doc": "nsq-202502",
+        "label": "FEB-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=FEB-2025&source=All&tab=nsq",
+        "sha256": "80172ac4cc72d1d555a6c1e33924c5db79e8d27227a72dd5543c9f0dff7653fa",
+        "rows": 103,
+        "overlap": 0,
+        "skipped": [
+          42,
+          88,
+          100
+        ],
+        "indexed": 100
+      },
+      {
+        "doc": "nsq-202503",
+        "label": "MAR-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=MAR-2025&source=All&tab=nsq",
+        "sha256": "a05c8202d081c45b0be3b9c5c46cce34da1d6f3317629d4b23aad54eeb62f73d",
+        "rows": 131,
+        "overlap": 0,
+        "skipped": [
+          10,
+          11,
+          15,
+          45,
+          46,
+          115,
+          118,
+          122
+        ],
+        "indexed": 123
+      },
+      {
+        "doc": "nsq-202504",
+        "label": "APR-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=APR-2025&source=All&tab=nsq",
+        "sha256": "8c75c1b0767ab1df3f373c880cf7f73545ee16e9327a3d00a5dedff023fc9410",
+        "rows": 196,
+        "overlap": 60,
+        "skipped": [
+          5
+        ],
+        "indexed": 135
+      },
+      {
+        "doc": "nsq-202505",
+        "label": "MAY-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=MAY-2025&source=All&tab=nsq",
+        "sha256": "35cfd6fe485c5596c0217e49eefc8788e75695f56ea3b5cd7066d33f4fc4283c",
+        "rows": 188,
+        "overlap": 54,
+        "skipped": [
+          40,
+          130,
+          143,
+          144,
+          184
+        ],
+        "indexed": 129
+      },
+      {
+        "doc": "nsq-202506",
+        "label": "JUN-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JUN-2025&source=All&tab=nsq",
+        "sha256": "f0dd5858c504ee582cee490d6f8f5a9c7c2033b74703df395908c3bf0bb9f745",
+        "rows": 184,
+        "overlap": 52,
+        "skipped": [
+          165,
+          166
+        ],
+        "indexed": 130
+      },
+      {
+        "doc": "nsq-202507",
+        "label": "JUL-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JUL-2025&source=All&tab=nsq",
+        "sha256": "72081e4bae5ba4effcb8626fa8509e39cc639d4a32f16de61bea3eeda394b07f",
+        "rows": 143,
+        "overlap": 0,
+        "skipped": [
+          25,
+          68,
+          69,
+          138,
+          139
+        ],
+        "indexed": 138
+      },
+      {
+        "doc": "nsq-202508",
+        "label": "AUG-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=AUG-2025&source=All&tab=nsq",
+        "sha256": "1229b9f667a8a36825fe817eef42fb90e419a52b522ee7a95ea294bec7399f9b",
+        "rows": 94,
+        "overlap": 0,
+        "skipped": [],
+        "indexed": 94
+      },
+      {
+        "doc": "nsq-202509",
+        "label": "SEP-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=SEP-2025&source=All&tab=nsq",
+        "sha256": "e572fa138150db38bbda5f0b3356531d6d4bd2e227450fd455d3fb946a54eeef",
+        "rows": 112,
+        "overlap": 0,
+        "skipped": [],
+        "indexed": 112
+      },
+      {
+        "doc": "nsq-202510",
+        "label": "OCT-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=OCT-2025&source=All&tab=nsq",
+        "sha256": "8a96723b9005405a6bfc838c9b455b0d0378d00a2c1cffc41ae9e1573b39ba36",
+        "rows": 211,
+        "overlap": 0,
+        "skipped": [],
+        "indexed": 211
+      },
+      {
+        "doc": "nsq-202511",
+        "label": "NOV-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=NOV-2025&source=All&tab=nsq",
+        "sha256": "e3c12f74a18936ca5ba8fbe6ca08624b6a79a5bf1168566ebe3ab068902e71c6",
+        "rows": 216,
+        "overlap": 0,
+        "skipped": [
+          106,
+          205
+        ],
+        "indexed": 214
+      },
+      {
+        "doc": "nsq-202512",
+        "label": "DEC-2025",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=DEC-2025&source=All&tab=nsq",
+        "sha256": "671839696655a45151afbfec413817b3076b11e20a6845227401ea132d8e1485",
+        "rows": 175,
+        "overlap": 0,
+        "skipped": [
+          43,
+          119,
+          174
+        ],
+        "indexed": 172
+      },
+      {
+        "doc": "nsq-202601",
+        "label": "JAN-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JAN-2026&source=All&tab=nsq",
+        "sha256": "99221b8ba5b6ec01dabde4b337643d3ac83304ddad20eebc93b6e44d650ea338",
+        "rows": 218,
+        "overlap": 0,
+        "skipped": [
+          54,
+          79
+        ],
+        "indexed": 216
+      },
+      {
+        "doc": "nsq-202602",
+        "label": "FEB-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=FEB-2026&source=All&tab=nsq",
+        "sha256": "b3d27d3057b3a2bbd19b5d7620d9d28de9594afa3b9d48e4ddf8bde7ab372208",
+        "rows": 217,
+        "overlap": 0,
+        "skipped": [
+          6,
+          75,
+          115
+        ],
+        "indexed": 214
+      },
+      {
+        "doc": "nsq-202603",
+        "label": "MAR-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=MAR-2026&source=All&tab=nsq",
+        "sha256": "833796acf9491cf46caeb24b192364698a8b18197bfdbb00bf7719dae60b4de0",
+        "rows": 190,
+        "overlap": 0,
+        "skipped": [
+          75,
+          105
+        ],
+        "indexed": 188
+      },
+      {
+        "doc": "nsq-202604",
+        "label": "APR-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=APR-2026&source=All&tab=nsq",
+        "sha256": "f490f38af5394c700344e42c377e9dbd52d36d340cee0a42d92fd8edfb7891d0",
+        "rows": 120,
+        "overlap": 0,
+        "skipped": [
+          42,
+          111
+        ],
+        "indexed": 118
+      },
+      {
+        "doc": "nsq-202605",
+        "label": "MAY-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=MAY-2026&source=All&tab=nsq",
+        "sha256": "ac7882b9ef9a64ef8c6a3678b8bf8c2328b0c048a6d7664fd0a5b6d03aa8f1b8",
+        "rows": 162,
+        "overlap": 0,
+        "skipped": [
+          2,
+          150
+        ],
+        "indexed": 160
+      },
+      {
+        "doc": "nsq-202606",
+        "label": "JUN-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JUN-2026&source=All&tab=nsq",
+        "sha256": "e51d50e71131112d7100bbb1221a7cd5c54c6b0589473e74cae0689cde028450",
+        "rows": 193,
+        "overlap": 0,
+        "skipped": [
+          127
+        ],
+        "indexed": 192
+      },
+      {
+        "doc": "nsq-202607",
+        "label": "JUL-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=JUL-2026&source=All&tab=nsq",
+        "sha256": "bcafb6548eeaea81791bd5cc7565a18ccb3610a5581b61777255f92e88281ade",
+        "rows": 239,
+        "overlap": 0,
+        "skipped": [
+          24,
+          207,
+          208
+        ],
+        "indexed": 236
+      },
+      {
+        "doc": "nsq-202608",
+        "label": "AUG-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=AUG-2026&source=All&tab=nsq",
+        "sha256": "b20826439720742193fae2dde2f2de428c47f718962ebb103ba654588c9dda4c",
+        "rows": 220,
+        "overlap": 0,
+        "skipped": [
+          24,
+          26
+        ],
+        "indexed": 218
+      },
+      {
+        "doc": "nsq-202609",
+        "label": "SEP-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=SEP-2026&source=All&tab=nsq",
+        "sha256": "18d5ef3a8868df7635a8ca6b300f71c6bd1b418088eb71e574858008971f06e7",
+        "rows": 330,
+        "overlap": 0,
+        "skipped": [
+          101,
+          102,
+          104,
+          105,
+          228
+        ],
+        "indexed": 325
+      },
+      {
+        "doc": "nsq-202610",
+        "label": "OCT-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=OCT-2026&source=All&tab=nsq",
+        "sha256": "f54e9c1d681c04a005b08e069795e62f706e493c6a37339247483ed301e64cff",
+        "rows": 324,
+        "overlap": 0,
+        "skipped": [
+          76,
+          91
+        ],
+        "indexed": 322
+      },
+      {
+        "doc": "nsq-202611",
+        "label": "NOV-2026",
+        "url": "https://cdscoonline.gov.in/CDSCO/filteredNsqDrugTable?month=NOV-2026&source=All&tab=nsq",
+        "sha256": "1d2abaccd7c358964c23834bdbfa43d30023373b791cb7b5f23f8fd58283813a",
+        "rows": 305,
+        "overlap": 0,
+        "skipped": [
+          116,
+          161,
+          287,
+          301,
+          304
+        ],
+        "indexed": 300
+      }
+    ],
+    "parts": [
+      {
+        "name": "nsq-2025-a",
+        "sha256": "540e8acd9d8c8aeff3718d6b219396707056321750c4f695dd0b4773fce21c37",
+        "count": 762
+      },
+      {
+        "name": "nsq-2025-b",
+        "sha256": "f5e8b57f0c0a4ee1ac1ff8408804f3c916516d1d9cc5b79ba993ccaa7e0a46c7",
+        "count": 941
+      },
+      {
+        "name": "nsq-2026-a",
+        "sha256": "b6cd700ac4f22fda611db20e8b5db62674d9aa1d89471a0f9617d55225846601",
+        "count": 1088
+      },
+      {
+        "name": "nsq-2026-b",
+        "sha256": "e9bdc436005e9a4d9ea85cd0a4754f0a4de58bbe010cad7a10032c792ccca4c0",
+        "count": 1401
+      }
+    ]
+  },
+  "signature": "5N15CiqfJZCHj8-hH72qIRQy0SfuiK99fns-WQJ7OfRJdfyaQQgA8DNtu3zYqNdulYzIqpTAffLDux16vt2rCw"
+}

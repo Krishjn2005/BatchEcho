@@ -1,8 +1,9 @@
 import {icons} from './icons.js';
 import {norm,term,expiry,decide,median,recheck,alerted,csvCell} from './engine.js';
-import {scan,startOCR} from './read.js';
+import {expiryNote} from './pack.js';
+import {scan,startOCR,readPack,turnLeft} from './read.js';
 import {packs,modes,renderLabel,sampleStock} from './demo.js';
-import {verify} from './verify.js';
+import {verify,verifyIndex} from './verify.js';
 const $=s=>document.querySelector(s),main=$('#app'),modal=$('#modal');
 const escape=s=>String(s??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 const get=(k,v)=>{try{return JSON.parse(localStorage.getItem('be:'+k))??v}catch{return v}};
@@ -19,6 +20,9 @@ const aboutStatus={en:['Check this entry with a pharmacist before taking action.
 const labels={en:states,hi:['मिलान','संभावित मिलान','सूची में नहीं','फिर प्रयास करें'],mr:['जुळणी','संभाव्य जुळणी','यादीत नाही','पुन्हा प्रयत्न करा']};
 let lang=get('lang','en'),tts,stock=get('stock',[]),log=get('log',[]),records=[],version=202503,source,packets=[],report,accuracy,idx=0,busy=false,res,tab,stream,toastTimer,cacheReady=false,ocrReady=false,five=[],manual=get('manual',null),run=get('ten',null),clock,selected,stage=0,extra=get('deltas',[]);
 const tr=(en,hi,mr)=>lang==='en'?en:lang==='hi'?hi:mr;
+let indexInfo, pdfRecords;
+const portal='https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug';
+const monthName=doc=>indexInfo?.months.find(m=>m.doc===doc)?.label;
 const nameDoc=d=>(d.includes('spurious')?'Spurious review':'Central NSQ')+' · '+d.split('-').at(-1).replace(/^./,x=>x.toUpperCase())+' 2025';
 function notify(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3600)}
 function nav(){
@@ -42,7 +46,7 @@ function badge(status){const i=states.indexOf(status);return '<span class="tag '
 function title(eyebrow,headline,extra=''){
  return '<div class="heading"><div><div class="over">'+eyebrow+'</div><h1>'+headline+'</h1></div>'+extra+'</div>'
 }
-function safety(){return '<div class="scope">'+icon('info',18)+'<span>'+tr('Training only. Selected CDSCO reports from Apr–Jun 2025. An absent code never confirms safety.','केवल प्रशिक्षण। अप्रैल–जून 2025 की सीमित सूची। सूची में न होना सुरक्षा का प्रमाण नहीं है।','फक्त प्रशिक्षणासाठी. एप्रिल–जून २०२५ मधील निवडक याद्या. यादीत नसणे म्हणजे सुरक्षिततेची खात्री नाही.')+'</span></div>'}
+function safety(){return '<div class="scope">'+icon('info',18)+'<span>'+tr('Training only. Selected CDSCO alerts, Jan 2025–Nov 2026. A missing entry cannot establish safety.','केवल प्रशिक्षण। जनवरी 2025 से नवंबर 2026 के चुनिंदा अलर्ट। सूची में न होना सुरक्षा का प्रमाण नहीं है।','फक्त प्रशिक्षणासाठी. जानेवारी २०२५ ते नोव्हेंबर २०२६ मधील निवडक सूचना. यादीत नसणे म्हणजे सुरक्षिततेची खात्री नाही.')+'</span></div>'}
 function scanPage(){
  main.innerHTML=title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five scans','पाँच स्कैन','पाच स्कॅन'),'play','outline'))+
  '<div class="split"><section class="scanner"><div class="scanhead"><span>'+icon('scan-line')+' <b id="packtitle"></b></span><span id="capturetype"></span></div><div id="view" class="view"></div><div class="rail" id="rail"></div>'+
@@ -58,18 +62,65 @@ async function sample(n){
  $('#packtitle').textContent='Sample '+(n+1)+' of 5';$('#capturetype').textContent=({clean:'Clean print',dot:'Dot matrix',glare:'Glare',blur:'Blur'})[modes[n]];
  $('#rail').innerHTML=packs.slice(0,5).map((p,j)=>btn('pick'+j,''+(j+1),'',j===n?'lit':'off','aria-label="Sample '+(j+1)+'" aria-pressed="'+(j===n)+'"')).join('');
  const c=await renderLabel(packs[n],modes[n],n+1);
- if(n===idx&&v.isConnected){v.replaceChildren(c);c.setAttribute('aria-label','Synthetic '+modes[n]+' label '+(n+1))}
+ if(!customView&&n===idx&&v.isConnected){v.replaceChildren(c);c.setAttribute('aria-label','Synthetic '+modes[n]+' label '+(n+1))}
 }
-function link(r){return '<a class="link" href="docs/'+r.doc+'.pdf#page='+r.page+'" target="_blank" rel="noopener">'+icon('file-text',17)+nameDoc(r.doc)+' · p. '+r.page+' · row '+r.row+'</a>'}
+function link(r){
+ if(r.doc.startsWith('nsq-'))return '<a class="link" href="'+portal+'" target="_blank" rel="noopener noreferrer">'+icon('file-text',17)+'CDSCO NSQ · '+escape(monthName(r.doc))+' · source row '+r.row+'</a>';
+ return '<a class="link" href="docs/'+r.doc+'.pdf#page='+r.page+'" target="_blank" rel="noopener">'+icon('file-text',17)+nameDoc(r.doc)+' · p. '+r.page+' · row '+r.row+'</a>'}
 function evidence(r){
- return '<div class="evidence"><strong>'+escape(r.name)+'</strong><p>'+escape(r.maker.split(',')[0])+' &nbsp; · &nbsp; Exp '+escape(r.exp)+'</p><p>'+escape(r.reason)+'</p>'+link(r)+(r.doc.includes('spurious')?'<p>Purported spurious entry, subject to investigation. Refer to the PDF for the firm’s reply.</p>':'')+'</div>'
+ return '<div class="evidence"><strong>'+escape(r.name)+(r.brand?' · '+escape(r.brand):'')+'</strong><p>'+escape(r.maker.split(',')[0])+' &nbsp; · &nbsp; Exp '+escape(r.exp||'—')+'</p><p>'+escape(r.reason)+'</p>'+link(r)+(r.doc.includes('spurious')?'<p>Purported spurious entry, subject to investigation. Refer to the PDF for the firm’s reply.</p>':'')+'</div>'
+}
+function photoResult(o){
+ const {input:x,status,reason,method,alternatives=[],hits,ms,raw}=res;
+ const corrected=method==='Edited',retry=status==='RETRY',i=states.indexOf(status);
+ const date=expiryNote(x.exp,x.made);
+ const caution={
+  past:tr('The expiry month read is in the past. Check the foil with a pharmacist.','पढ़ी गई एक्सपायरी बीत चुकी है। फार्मासिस्ट से जाँच कराएँ।','वाचलेली मुदत संपली आहे. फार्मासिस्टकडून तपासा.'),
+  conflict:tr('The dates look inconsistent. Recheck the printed dates.','तारीखें दोबारा जाँचें।','तारखा पुन्हा तपासा.'),
+  current:tr('The expiry reads as this month. Check the exact date on the strip.','इस महीने की तारीख दिख रही है। पैक पर जाँचें।','या महिन्याची तारीख दिसते. पट्टीवर तपासा.')
+ }[date];
+ const hint={
+  unavailable:tr('Text reader unavailable. Type the batch below.','बैच नंबर लिखें।','बॅच क्रमांक लिहा.'),
+  missing:tr('Include the line marked Batch, B.No. or LOT. Move the strip out of glare.','Batch, B.No. या LOT वाली लाइन दिखाएँ। चमक कम करें।','Batch, B.No. किंवा LOT ओळ दाखवा. चमक कमी करा.'),
+  conflict:tr('Different codes or dates were read. Check one strip at a time.','अलग-अलग कोड या तारीखें मिलीं। एक ही स्ट्रिप जाँचें।','वेगळे कोड किंवा तारखा दिसल्या. एकच पट्टी तपासा.'),
+  faint:tr('Faint print. Confirm the batch by hand.','धुंधला प्रिंट। बैच नंबर जाँचें।','अस्पष्ट छपाई. बॅच क्रमांक तपासा.')
+ }[reason];
+ const fields=[
+  [tr('Batch','बैच','बॅच'),x.code||tr('Check print','जाँचें','तपासा')],
+  [tr('Expiry','एक्सपायरी','मुदत'),x.exp||'—'],
+  [tr('Made','निर्माण','निर्मिती'),x.made],
+  ['MRP',x.mrp?'₹'+x.mrp:''],
+  [tr('Printed amounts','छपी मात्रा','छापलेले प्रमाण'),x.units],
+  [tr('Manufacturer','निर्माता','उत्पादक'),x.maker],
+  ['GTIN',x.gtin]
+ ];
+ const top=hits[0],ties=hits.filter(h=>h.score===top?.score);
+ const name=x.name||(raw||x.code?tr('Partial label','अधूरा लेबल','अपूर्ण लेबल'):tr('No readable text','टेक्स्ट साफ़ नहीं है','मजकूर अस्पष्ट आहे'));
+ const detail=alerted(status)&&top?status==='MATCH'?evidence(top.record):
+  '<div class="quiet">'+tr('Possible entries. Compare the printed code, maker and dates.','संभावित मिलान। कोड और तारीख जाँचें।','संभाव्य नोंदी. कोड आणि तारीख तपासा.')+
+  ties.slice(0,4).map(h=>'<b class="candidate">'+escape(h.record.code)+' · '+escape(h.record.name)+'</b>'+link(h.record)).join('')+'</div>':'';
+ o.innerHTML='<div class="row"><span class="over">'+(corrected?tr('Edited details','सुधारा गया','दुरुस्ती'):tr('Read from pack','पैक से पढ़ा','पाकिटावरून वाचले'))+'</span><span class="small">'+escape(method)+' · '+time(ms)+'</span></div>'+
+ '<h2 class="packtitle">'+escape(name)+'</h2><small>'+tr('Compare every field with the strip. Text recognition can make mistakes.','हर जानकारी पैक से मिलाएँ। स्कैन में गलती हो सकती है।','प्रत्येक तपशील पट्टीवर तपासा. वाचताना चुका होऊ शकतात.')+'</small>'+
+ '<dl class="packfields">'+fields.filter(([,v])=>v).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+escape(v)+'</dd></div>').join('')+'</dl>'+
+ (caution?'<p class="expirywarn">'+icon('triangle-alert')+caution+'</p>':'')+
+ '<div class="row"><b>'+tr('Batch alert check','बैच अलर्ट','बॅच सूचना')+'</b>'+badge(status)+'</div>'+
+ '<p class="explain packmsg">'+(retry?tr('No conclusive check. ','जाँच अधूरी है। ','तपासणी अपूर्ण आहे. '):'')+(hint||aboutStatus[lang][i])+'</p>'+
+ (reason==='conflict'&&alternatives.length>1?'<p class="mono">'+escape(alternatives.slice(0,5).join(' / '))+'</p>':'')+
+ detail+'<small>'+tr('Saved alerts','सहेजे गए अलर्ट','साठवलेले इशारे')+' · '+records.length.toLocaleString('en-IN')+' · '+period()+'</small>'+
+ '<small>'+tr('A scan cannot confirm safety or authenticity.','स्कैन से सुरक्षा या असली होने की पुष्टि नहीं होती।','स्कॅन सुरक्षितता किंवा अस्सलपणा सिद्ध करत नाही.')+'</small>'+
+ '<div class="options">'+btn('edit',x.code?tr('Edit & check','सुधारें','दुरुस्त करा'):tr('Enter batch','बैच लिखें','बॅच लिहा'),'keyboard','primary')+
+ btn('camera',tr('Retake','फिर से लें','पुन्हा घ्या'),'camera')+(customView?btn('rotate',tr('Rotate & read','घुमाएँ','फिरवा'),'rotate-ccw'):'')+btn('listen',tr('Listen','सुनें','ऐका'),'volume-2')+
+ (!retry&&!x.code.includes('?')&&!x.uncertain?btn('shelf','Save to shelf','plus'):'')+(alerted(status)?btn('log','Log review','clipboard-check'):'')+'</div>'+
+ (raw?'<details class="readback"><summary>'+tr('Inspect scanned text','पढ़ा गया टेक्स्ट','वाचलेला मजकूर')+'</summary><pre>'+escape(raw)+'</pre></details>':'')+
+ '<div class="prooflinks"><a class="link" rel="noopener noreferrer" target="_blank" href="'+portal+'">'+tr('CDSCO alerts online','CDSCO अलर्ट','CDSCO सूचना')+'</a>'+(customView?btn('clearphoto',tr('Clear photo','फ़ोटो हटाएँ','फोटो हटवा'),'trash-2','simple'):'')+'</div>';
 }
 function result(){
  const o=$('#out');if(!o)return;
  if(!res){
- o.innerHTML='<div class="row"><span class="over">Local alert ledger</span>'+icon('shield-check',24)+'</div><h2>'+records.length+' batch records</h2><p>'+tr('Choose a sample or scan a training label with your camera. Photos stay on this device.','नमूना चुनें या बैच और एक्सपायरी की फोटो लें।','नमुना निवडा किंवा बॅच व मुदतीचा फोटो घ्या.')+'</p><div class="sep"></div>'+
+ o.innerHTML='<div class="row"><span class="over">Local alert ledger</span>'+icon('shield-check',24)+'</div><h2>'+records.length.toLocaleString('en-IN')+' batch records</h2><p>'+tr('Use Camera or Open photo to read the back of a strip. See printed details even when the batch has no listed alert. Photos stay on this device.','नमूना चुनें या बैच और एक्सपायरी की फोटो लें।','नमुना निवडा किंवा बॅच व मुदतीचा फोटो घ्या.')+'</p><div class="sep"></div>'+
  states.slice(0,3).map((s,i)=>'<div class="legend">'+badge(s)+'<span>'+tr(['Review the source','Recheck the print','Safety unknown'][i],['स्रोत जाँचें','दोबारा पढ़ें','सुरक्षा अज्ञात'][i],['नोंद तपासा','पुन्हा वाचा','सुरक्षितता अज्ञात'][i])+'</span></div>').join('')+
  '<div class="sep"></div><a class="tour" href="#stock">'+icon('history',22)+'<div><b>Try the shelf B2 replay</b><small>See what a new alert changes.</small></div>'+icon('chevron-right')+'</a>';return}
+ if(res.pack){photoResult(o);return}
  const {status,input:x,ms,hits,method,raw}=res,i=states.indexOf(status);
  const top=hits[0],diff=hits.filter(h=>h.score===top?.score);
  const highlight=[...norm(x.code)].map((ch,k)=>ch==='?'||top&&norm(top.record.code)[k]!==ch?'<mark>'+ch+'</mark>':ch).join('');
@@ -80,14 +131,17 @@ function result(){
  (raw?'<details><summary>Inspect what the camera read</summary><pre>'+escape(raw)+'</pre></details>':'')+
  '<div class="options">'+btn('listen',tr('Listen','सुनें','ऐका'),'volume-2')+btn('edit',tr('Check text','सुधारें','दुरुस्त करा'),'keyboard')+(status!=='RETRY'&&!x.code.includes('?')&&!x.first?btn('shelf','Save to shelf','plus'):'')+(alerted(status)?btn('log','Log review','clipboard-check'):'')+'</div>';
 }
-function period(){return 'Apr 2025 – '+String(version).slice(4)+'/'+String(version).slice(0,4)}
+function period(){return 'Jan 2025 – Nov 2026'}
 async function check(c){
  if(busy)return;
  busy=true;main.classList.add('busy');
  try{
   $('#out').innerHTML='<div class="load">Reading on device…</div>';
-  const x=await scan(c,records);res=x;result();
-  if(innerWidth<=760)$('#out')?.scrollIntoView({behavior:'smooth',block:'center'});
+  const photo=customView?.title!=='Synthetic GS1';
+  const x=photo?await readPack(c,records):await scan(c,records);
+  if(!customView)x.method='Sample';
+  res=x;result();
+  if(innerWidth<=760)$('#out')?.scrollIntoView({behavior:'smooth',block:photo?'start':'center'});
  }catch(e){notify('Photo unavailable. Try the printed batch manually.');console.warn(e);res=null;result()}
  finally{busy=false;main.classList.remove('busy')}
 }
@@ -97,7 +151,7 @@ function replaceView(c,title){
  $('[data-do=scan]').innerHTML=title==='Typed code'?icon('keyboard')+'Edit text':icon('scan-text')+'Scan again';
 }
 async function openCamera(){
- show('<h2>Camera scan</h2><p>Centre the batch, expiry and maker. Avoid glare. Use training labels only.</p><div class="camera"><video playsinline autoplay muted></video></div><div class="options">'+btn('capture','Read label','scan-line','primary','disabled')+btn('upload','Open photo','image-up')+'</div>');
+ show('<h2>Camera scan</h2><p>Fill the frame with one strip. Keep the name, B.No. and EXP upright and in focus. Tilt away from glare. Exclude personal information.</p><div class="camera"><video playsinline autoplay muted></video></div><div class="options">'+btn('capture','Read label','scan-line','primary','disabled')+btn('upload','Open photo','image-up')+'</div>');
  try{
  const video=$('video');const incoming=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
  if(!video.isConnected){incoming.getTracks().forEach(t=>t.stop());return}
@@ -108,8 +162,8 @@ function frame(img,w,h){
  const c=document.createElement('canvas'),scale=Math.min(1,1700/Math.max(w,h));c.width=w*scale;c.height=h*scale;
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c
 }
-function entry(x={}){
- show('<h2>Check printed text</h2><p>Use ? for one unreadable character. Pack details help distinguish similar codes.</p><form id="edit"><label>Batch number<input name="code" required maxlength="35" autocapitalize="characters" placeholder="TLL-50?" value="'+escape(x.code)+'"></label><label>Product<input name="name" maxlength="100" value="'+escape(x.name)+'"></label><label>Manufacturer<input name="maker" maxlength="100" value="'+escape(x.maker)+'"></label><label>Expiry month<input name="exp" maxlength="7" placeholder="MM/YYYY" value="'+escape(x.exp)+'"></label><div class="options"><button class="primary">Check batch</button>'+btn('example','Try unclear digit','','soft','type="button"')+'</div></form>')
+function entry(x={},correcting=false){
+ show('<h2>Check printed text</h2><p>Use ? for one unreadable character. Pack details help distinguish similar codes.</p><form id="edit" data-correct="'+(correcting?'yes':'no')+'"><label>Batch number<input name="code" required maxlength="35" autocapitalize="characters" placeholder="TLL-50?" value="'+escape(x.code)+'"></label><label>Product<input name="name" maxlength="100" value="'+escape(x.name)+'"></label><label>Manufacturer<input name="maker" maxlength="100" value="'+escape(x.maker)+'"></label><label>Expiry month<input name="exp" maxlength="7" placeholder="MM/YYYY" value="'+escape(x.exp)+'"></label><div class="options"><button class="primary">Check batch</button>'+btn('example','Try unclear digit','','soft','type="button"')+'</div></form>')
 }
 function fiveList(){
  const a=$('#trials');if(!a||!five.length)return;
@@ -150,7 +204,7 @@ function stockPage(){
 }
 function ledgerPage(){
  main.innerHTML=title('Source documents',tr('Alert ledger','अलर्ट सूची','सूचना यादी'),btn('import','Import signed update','file-up','outline'))+
- '<div class="split ledger"><section class="panel"><label class="search">'+icon('search')+'<input id="find" aria-label="Search by batch, product or manufacturer" placeholder="Batch, product or manufacturer"></label><div id="matches"></div></section><section class="panel"><div class="over">Manufacturer groups</div><h2>Repeated entries</h2><p>Counts show batch records in this sample. Spurious reports with an unknown maker are excluded.</p><div id="groups"></div><div class="sep"></div><h3>Offline documents</h3><p>NSQ means Not of Standard Quality. Read the original entry for details.</p>'+
+ '<div class="split ledger"><section class="panel"><label class="search">'+icon('search')+'<input id="find" aria-label="Search by batch, product or manufacturer" placeholder="Batch, product or manufacturer"></label><div id="matches"></div></section><section class="panel"><div class="over">Manufacturer groups</div><h2>Repeated entries</h2><p>Counts show batch records in this sample. Spurious reports with an unknown maker are excluded.</p><div id="groups"></div><div class="sep"></div><h3>Saved CDSCO tables</h3><p>23 monthly NSQ tables · Jan 2025 – Nov 2026. Check the reporting month and batch on the official portal. Row order can change.</p><a class="link" target="_blank" rel="noopener noreferrer" href="'+portal+'">Browse official reports</a><div class="sep"></div><h3>Offline documents</h3><p>NSQ means Not of Standard Quality. Read the original entry for details.</p>'+
  Object.entries(source).map(([d,s])=>'<a class="doc" target="_blank" rel="noopener" href="docs/'+d+'.pdf">'+icon('file-text')+nameDoc(d)+'<small>'+s.rows+' rows</small></a>').join('')+'</section></div>'+safety();
  const groups={};for(const r of records.filter(x=>!x.doc.startsWith('spurious'))){
   const name=r.maker.split(',')[0].split(/ Pvt| Priv| Ltd| Limited| Unit | Plot |[0-9]/i)[0].trim();if(name.length<4)continue;
@@ -160,10 +214,11 @@ function ledgerPage(){
  $('#groups').innerHTML=list.map(r=>'<button class="bar" data-do="group" data-group="'+escape(r.name)+'"><span>'+escape(r.name)+'</span><b>'+r.count+'</b><i style="width:'+(100*r.count/list[0].count)+'%"></i></button>').join('');
  $('#find').oninput=drawMatches;drawMatches()
 }
-function drawMatches(){
+function drawMatches(limit=40){
+ if(typeof limit!=='number')limit=40;
  const q=term($('#find').value);
- const matches=records.filter(r=>[r.code,r.name,r.maker].some(t=>term(t).includes(q))).reverse();
- $('#matches').innerHTML='<p>'+matches.length+' records · '+period()+'</p><div class="results">'+matches.map(r=>'<details><summary><b class="mono">'+escape(r.code)+'</b><small>'+escape(r.name)+'</small></summary>'+evidence(r)+'</details>').join('')+'</div>'
+ const matches=records.filter(r=>[r.code,r.name,r.brand,r.maker].some(t=>term(t).includes(q))).reverse();
+ $('#matches').innerHTML='<p>'+matches.length+' records · '+period()+'</p><div class="results">'+matches.slice(0,limit).map(r=>'<details><summary><b class="mono">'+escape(r.code)+'</b><small>'+escape(r.name)+'</small></summary>'+evidence(r)+'</details>').join('')+'</div>'+(matches.length>limit?btn('more','Show more','','soft','data-limit="'+(limit+40)+'"'):'')
 }
 async function applyFile(file){
  if(!file)return;
@@ -187,7 +242,7 @@ function labPage(){
  main.innerHTML=title('Evaluation &nbsp; / &nbsp; FH-2','Test bench',btn('five','Run five scans','play','outline'))+
  '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','April field accuracy')+metric(a.recall.toFixed(0)+'%','Recall at ≤1% false alerts')+metric(time(r.ms),'Median of five sample scans')+metric(time(r.total),'Ten scans · recorded run')+'</div>'+
  '<div class="split lab"><section class="panel"><div class="over">10 identical codes</div><h2>PDF versus scanner</h2><p>Use Find in the June report for each code. Return here and tap Listed or Absent. The timer stops after ten answers.</p><div id="comparison"></div></section>'+
- '<section class="panel"><div class="over">300 synthetic images</div><h2>How many did we miss?</h2><p><b>'+ (a.n-a.tp)+' of '+a.n+' listed packs missed</b> at '+a.fp+' false alerts in '+a.m+' negatives ('+a.fpr.toFixed(1)+'%). We selected a score threshold of '+a.threshold+' on this test set.</p>'+
+ '<section class="panel"><div class="over">300 synthetic images · Original PDF test</div><h2>How many did we miss?</h2><p>The recorded numbers use the 178-record PDF set and generated labels. Camera photos and the larger index are outside this benchmark.</p><p><b>'+ (a.n-a.tp)+' of '+a.n+' listed packs missed</b> at '+a.fp+' false alerts in '+a.m+' negatives ('+a.fpr.toFixed(1)+'%). We selected a score threshold of '+a.threshold+' on this test set.</p>'+
  '<div class="sheet"><div><b>Print</b><b>Found</b><b>False alerts</b></div>'+Object.entries(r.byStyle).map(([s,v])=>'<div><span>'+({dot:'Dot matrix',clean:'Clean',blur:'Blur',glare:'Glare'})[s]+'</span><span>'+v.tp+' / '+v.n+'</span><span>'+v.fp+' / '+v.m+'</span></div>').join('')+'</div>'+
  '<div class="quiet"><strong>Repeat test · '+t.tp+'/100 listed</strong><p style="margin:5px 0 0">Fixed cutoff of 73. On 300 regenerated labels, '+t.fp+'/200 false alerts. Of '+(100-t.tp)+' missed alerts, '+t.listedRetry+' asked for a retry and '+t.listedAbsent+' returned not listed. The same template and source pool were used.</p></div>'+
  '<details><summary>Method and baseline</summary><p>Batch-only lookup at the same 1% ceiling found '+r.fuzzy.tp+' of 100 with '+r.fuzzy.fp+' false alerts. The app uses a separate cautious review rule. Counting both MATCH and NEAR MATCH gives '+r.app.tp+'/100 and '+r.app.fp+'/200 false alerts, with '+r.retries+' retries counted as non-alerts.</p><p>Fixed template, 100 listed and 200 mutated codes, Chromium '+escape(r.chromium)+'. Median across all 300 was '+time(r.allMedian)+'. No physical-phone accuracy claim.</p></details>'+
@@ -213,7 +268,7 @@ async function runTen(){
   for(const [i,p] of packs.entries()){
    if(tab!=='lab')return;
    $('#progress').textContent='Reading pack '+(i+1)+' of 10…';
-   const x=await scan(await renderLabel(p,modes[i%5],i+1),records);
+   const x=await scan(await renderLabel(p,modes[i%5],i+1),pdfRecords);
    results.push({code:x.input.code,status:x.status,ms:x.ms,exact:norm(p.code)===norm(x.input.code)});
    if($('#scanTime'))$('#scanTime').textContent=time(results.reduce((a,b)=>a+b.ms,0))
   }
@@ -231,9 +286,9 @@ function answer(val){
  save('manual',manual);drawComparison()
 }
 function about(){
- main.innerHTML=title('Documentation','Sources & limits')+'<div class="split"><div class="panel"><h2>Before going offline</h2><p>Open in Safari or Chrome. Wait for Offline ready, then reload once and test with the network disabled. Camera access requires HTTPS or localhost. On iPhone, use Share → Add to Home Screen, then open the installed app online once.</p><p>'+icon('hard-drive')+' '+(cacheReady?'App and offline files cached.':'Offline cache is not confirmed.')+' &nbsp; '+(ocrReady?'OCR loaded.':'OCR loads on demand.')+'</p><h3>Privacy</h3><p>Use synthetic packs only. Camera pixels stay in memory on this device. Only explicitly saved stock, log entries, updates and test settings persist. Keep personal information out of all fields.</p><div class="options">'+btn('reset','Clear saved user data','trash-2')+'</div></div>'+
- '<div class="panel"><h2>Historical sample</h2><p>This educational prototype checks selected central NSQ and spurious bulletins from April to June 2025. It cannot establish safety, approval, authenticity, current recall status or suitability for use. Have a pharmacist verify the original source.</p><p>Three May rows without batch IDs were excluded. The demo signs the extracted records. These signatures do not represent CDSCO endorsement.</p><p>OCR reads Latin batch text best. English, Hindi and Marathi prompts use local audio. The QR reader accepts selected GS1 fields, not all packaging formats.</p>'+
- Object.entries(source).map(([k,v])=>'<a class="doc" href="'+escape(v.url)+'" target="_blank" rel="noopener">'+nameDoc(k)+'<small>CDSCO</small></a>').join('')+'</div></div>'
+ main.innerHTML=title('Documentation','Sources & limits')+'<div class="split"><div class="panel"><h2>Before going offline</h2><p>Open in Safari or Chrome. Wait for Offline ready, then reload once and test with the network disabled. Camera access requires HTTPS or localhost. On iPhone, use Share → Add to Home Screen, then open the installed app online once.</p><p>'+icon('hard-drive')+' '+(cacheReady?'App and offline files cached.':'Offline cache is not confirmed.')+' &nbsp; '+(ocrReady?'OCR loaded.':'OCR loads on demand.')+'</p><h3>Privacy</h3><p>Use synthetic labels for tests. Keep patient names and prescriptions outside the frame. Camera pixels stay in memory on this device. Only explicitly saved stock, log entries, updates and test settings persist. Keep personal information out of all fields.</p><div class="options">'+btn('reset','Clear saved user data','trash-2')+'</div></div>'+
+ '<div class="panel"><h2>Historical sample</h2><p>This training prototype searches '+records.length+' records from public CDSCO NSQ tables (Jan 2025 to Nov 2026) and five historical PDFs (Apr–Jun 2025). Records are a saved selection. They can change after download. It cannot establish safety, approval, authenticity, current recall status or suitability for use. Have a pharmacist verify the original source.</p><p>The portal import skips 58 unusable rows and 166 central lab overlaps. Three May PDF rows without batch IDs were excluded. The demo signs the extracted records. These signatures do not represent CDSCO endorsement.</p><p>Photos are read locally. Printed names and amounts are unverified text, never dosage advice. Date warnings compare the month to this device clock. OCR reads Latin batch text best. English, Hindi and Marathi prompts use local audio. The QR reader accepts selected GS1 fields, not all packaging formats.</p>'+
+ '<a class="doc" target="_blank" rel="noopener noreferrer" href="'+portal+'">NSQ Drugs · CDSCO online</a><a class="doc" target="_blank" rel="noopener" href="data/nsq.json">Monthly sources and exclusions</a>'+Object.entries(source).map(([k,v])=>'<a class="doc" href="'+escape(v.url)+'" target="_blank" rel="noopener">'+nameDoc(k)+'<small>CDSCO</small></a>').join('')+'</div></div>'
 }
 function route(){
  if(!records.length)return;
@@ -256,7 +311,10 @@ async function handle(a,b){
   case 'info':location.hash='about';break;
   case 'scan':if(customView?.title==='Typed code'){entry(res?.input);return}if($('#view canvas'))await check($('#view canvas'));break;
   case 'type':entry();break;
-  case 'edit':entry(res.input);break;
+  case 'edit':entry(res.input,!!res.pack);break;
+  case 'more':drawMatches(Number(b.dataset.limit));break;
+  case 'clearphoto':res=null;customView=null;scanPage();main.scrollIntoView({block:'start'});break;
+  case 'rotate':{if(!customView||!res?.pack)break;const c=turnLeft(customView.c);replaceView(c,'Photo');await check(c);break}
   case 'example':entry({...packs[0],code:'TLL-50?'});break;
   case 'upload':if(modal.open)modal.close();$('#photo').click();break;
   case 'camera':await openCamera();break;
@@ -292,9 +350,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
  if(f.id==='edit'){
-  if(d.exp&&!expiry(d.exp)){notify('Enter a valid expiry as MM/YYYY.');return}
-  if(!/^[A-Za-z0-9 .?\/-]+$/.test(d.code)||!/[0-9]/.test(d.code)){notify('Enter a batch with a number.');return}
-  d.code=d.code.trim().toUpperCase();const t=performance.now(),decision=decide(d,records);res={input:d,...decision,method:'Typed',ms:performance.now()-t};
+  if(d.exp&&!/^(?:0?[1-9]|1[0-2])\/20\d\d$/.test(d.exp)){notify('Enter a valid expiry as MM/YYYY.');return}
+  if(norm(d.code).length<3||norm(d.code).length>32||!/^[A-Za-z0-9 .?\/-]+$/.test(d.code)||!/[0-9]/.test(d.code)){notify('Enter a 3–32 character batch including a digit.');return}
+  d.code=d.code.trim().toUpperCase();d.exp=expiry(d.exp);
+  const t=performance.now(),decision=decide(d,records);
+  if(f.dataset.correct==='yes'&&res?.pack){
+   const input={...res.input,...d,uncertain:false,photo:false};
+   res={...decision,input,pack:true,method:'Edited',raw:res.raw,ms:performance.now()-t};
+   modal.close();result();$('#out').scrollIntoView({block:'start'});return
+  }
+  res={input:d,...decision,method:'Typed',ms:performance.now()-t};
   const c=document.createElement('canvas');c.width=920;c.height=468;
   const ctx=c.getContext('2d');ctx.fillStyle='#fdfbf4';ctx.fillRect(0,0,920,468);ctx.fillStyle='#103f38';ctx.font='500 28px Mono';ctx.fillText('ENTERED BY HAND',55,95);ctx.font='500 72px Mono';ctx.fillText(d.code,54,248,805);ctx.font='500 32px Mono';ctx.fillText([d.name,d.maker,d.exp].filter(Boolean).join('  /  '),55,369,805);
   replaceView(c,'Typed code');$('[data-do=scan]').innerHTML=icon('keyboard')+'Edit text';
@@ -318,7 +383,7 @@ $('#photo').onchange=async e=>{
  const url=URL.createObjectURL(file);
  try{
  const im=new Image();im.src=url;await im.decode();const c=frame(im,im.naturalWidth,im.naturalHeight);if(!$('#view'))return;replaceView(c,'Photo');await check(c)
- }catch{notify('Choose a readable PNG or JPEG.')}finally{URL.revokeObjectURL(url);e.target.value=''}
+ }catch{if(tab==='check'){res=null;customView=null;scanPage()}notify('Choose a readable photo or type the batch.')}finally{URL.revokeObjectURL(url);e.target.value=''}
 };
 $('#packet').onchange=async e=>{try{await applyFile(e.target.files[0])}catch{notify('Invalid, out-of-order or older file. Ledger unchanged.')}finally{e.target.value=''}};
 $('#lang').onchange=e=>{lang=e.target.value;save('lang',lang);if(!busy){route();if(tab==='check'&&res&&innerWidth<=760)$('#out').scrollIntoView({block:'center'})}};
@@ -332,7 +397,15 @@ async function boot(){
  try{
  [source,report,accuracy,...packets]=await Promise.all(['sources','report','accuracy','april','may','june'].map(load));
  const newRows=[];for(const packet of [...packets,...extra]){const p=await verify(packet,version);version=p.version;newRows.push(...p.records)}
- records=newRows;route();startOCR().then(()=>{ocrReady=true}).catch(()=>notify('Scanner unavailable. Use manual entry.'))
+ pdfRecords=newRows.slice(0,packets.reduce((n,p)=>n+p.payload.records.length,0));
+ const index=await load('nsq');
+ const more=await verifyIndex(index,async name=>{
+  const response=await fetch('data/'+name+'.json');
+  if(!response.ok)throw Error('Missing index data');
+  return response.arrayBuffer()
+ });
+ indexInfo=index.manifest;
+ records=newRows.concat(more);route();startOCR().then(()=>{ocrReady=true}).catch(()=>notify('Scanner unavailable. Use manual entry.'))
  }catch(e){
  console.error(e);main.innerHTML='<div class="panel"><h2>Could not verify local files</h2><p>Open the original app over HTTPS or localhost. Reload online before checking any code.</p><a class="link" href="docs/june.pdf">View the June central report</a></div>'
  }

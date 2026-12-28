@@ -11,11 +11,11 @@ BatchEcho — Offline medicine batch checks and automatic shelf rechecks
 
 ## Description
 
-A batch can reach a pharmacy before it appears in a quality alert. BatchEcho lets a pharmacist or ASHA worker check a printed code against locally saved CDSCO reports, then records the shelf if the user chooses. When a new signed list arrives, the app rechecks saved stock and identifies shelves that need a second look. In our replay, one June alert points straight to shelf B2 without a new scan. The prototype uses historical public reports and synthetic packs. A missing entry cannot establish medicine safety.
+A batch can reach a pharmacy before it appears in a quality alert. BatchEcho lets a pharmacist or ASHA worker check a printed code against locally saved CDSCO reports, then records the shelf if the user chooses. When a new signed list arrives, the app rechecks saved stock and identifies shelves that need a second look. In our replay, one June alert points straight to shelf B2 without a new scan. Even an unlisted strip can show the printed batch, manufacturer and dates. The prototype checks 4,370 records from selected historical CDSCO reports. A missing entry cannot establish medicine safety.
 
 ## Features
 
-Offline camera, photo, GS1 QR and manual lookup. Conflicting or uncertain reads prompt review. Matches link to the PDF page and row. English, Hindi and Marathi voice prompts run locally. Signed monthly updates recheck saved stock. A shelf replay, manufacturer groups, CSV quarantine log, five-pack trial and ten-code comparison let judges inspect the workflow.
+Offline camera, photo, GS1 QR and manual lookup. A second photo pass reads small print. Rotate, correct or rescan unclear labels. Conflicting or uncertain reads prompt review. Matches cite a PDF page and row or a monthly CDSCO table. English, Hindi and Marathi voice prompts run locally. Signed monthly updates recheck saved stock. A shelf replay, manufacturer groups, CSV quarantine log, five-pack trial and ten-code comparison let judges inspect the workflow.
 
 ## Technology stack
 
@@ -23,11 +23,11 @@ JavaScript, CSS, Canvas, Web Workers, WebAssembly, Tesseract.js, jsQR, service w
 
 ## Architecture
 
-The extraction script normalises dates, joins split cells and retains PDF page and row references. Node signs each monthly packet. The browser verifies it before adding records to the local ledger. Camera frames go through GS1 decoding or local OCR. A candidate search compares the batch, product, maker and expiry. Each update reruns the same decision rules over saved shelves. Staff can record actions and export a CSV. Images stay in browser memory.
+The extraction script normalises dates, joins split cells and retains PDF page and row references. Node signs the PDF packets and a separate index of monthly CDSCO tables. The browser verifies it before adding records to the local ledger. Camera frames go through GS1 decoding or local OCR. A candidate search compares the batch, product, maker and expiry. Each update reruns the same decision rules over saved shelves. Staff can record actions and export a CSV. Images stay in browser memory.
 
 ## Data source and evaluation
 
-Five CDSCO PDFs from April–June 2025 yielded 178 searchable records. The development set used 100 listed and 200 generated non-listed images. At a score of 73, 91 of 100 listed examples triggered review and 0 of 200 negatives triggered an alert. Retries count as misses on listed packs. Results describe a controlled browser test with a fixed label template. On a second set with the threshold fixed, 87 of 100 triggered review and 0 of 200 negatives triggered an alert. The README documents limitations and pending human validation.
+The app combines 4,192 records from 23 public NSQ tables (Jan 2025–Nov 2026) with 178 records from five CDSCO PDFs. The original PDF-only benchmark used 100 listed and 200 generated non-listed images. At a score of 73, 91 of 100 listed examples triggered review and 0 of 200 negatives triggered an alert. Retries count as misses on listed packs. Results describe a controlled browser test with a fixed label template. On a second set with the threshold fixed, 87 of 100 triggered review and 0 of 200 negatives triggered an alert. The README documents limitations and pending human validation.
 
 ## Links
 

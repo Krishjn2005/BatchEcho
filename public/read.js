@@ -67,3 +67,44 @@ export async function scan(source,records,qr=true){
  const result=decide(input,records);
  return {...result,input,method,raw,confidence,ms:Math.round(performance.now()-t)}
 }
+
+import {combinePack,packText} from './pack.js';
+
+export function turnLeft(source){
+ const c=document.createElement('canvas');
+ c.width=source.height;c.height=source.width;
+ const ctx=c.getContext('2d');
+ ctx.translate(0,c.height);ctx.rotate(-Math.PI/2);ctx.drawImage(source,0,0);
+ return c
+}
+
+// The reader used for camera and photo imports keeps the printed text
+// independent of batch matches, including when a GS1 code was detected.
+export async function readPack(source,records){
+ const t=performance.now(),reads=[];
+ let qr;
+ try{
+  const first=await scan(source,records);
+  if(first.method==='GS1 QR')qr=first.input;
+  else reads.push({text:first.raw.split('\nSecond read:')[0],confidence:first.confidence});
+ }catch(e){console.warn('Initial read unavailable',e)}
+ try{
+  const worker=await startOCR();
+  const sparse=async image=>{
+   const {data}=await worker.recognize(image,{tessedit_pageseg_mode:'11'},{text:true});
+   return {text:data.text,confidence:data.confidence}
+  };
+  // Re-read small scattered type at the full capture resolution. This pass
+  // leaves ink and foil unmodified so faint text can survive the contrast filter.
+  const second=await sparse(source);
+  reads.unshift(second);
+  if(!qr&&!reads.some(r=>packText(r.text).code)&&source.height>source.width){
+   const side=await sparse(turnLeft(source));
+   const x=packText(side.text);
+   if(x.code||x.exp||x.maker)reads.unshift(side)
+  }
+ }catch(e){console.warn('Detailed read unavailable',e)}
+ const pack=combinePack(reads,records,qr);
+ if(!reads.length&&!qr)pack.reason='unavailable';
+ return {...pack,ms:Math.round(performance.now()-t)}
+}

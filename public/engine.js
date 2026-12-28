@@ -59,7 +59,9 @@ export function rank(input,records){
   const d=distance(c,actual);
   if(d>1)continue;
   if(c.includes('?')&&(actual.length!==c.length||![...c].every((x,i)=>x==='?'||x===actual[i])))continue;
-  const checks=[same(input.name,r.name),same(input.maker,r.maker),input.exp&&r.exp?(expiry(input.exp)===r.exp?1:-1):0];
+  const byName=same(input.name,r.name);
+  const product=r.brand&&same(input.name,r.brand)===1?1:byName;
+  const checks=[product,same(input.maker,r.maker),input.exp&&r.exp?(expiry(input.exp)===r.exp?1:-1):0];
   const n=checks.filter(x=>x===1).length,bad=checks.includes(-1);
   // Scores order plausible records. They are not probabilities.
   const optical=s=>s.replace(/[OQ6]/g,'0').replace(/[I1L]/g,'1').replace(/[ZS]/g,x=>x==='Z'?'2':'5').replace(/B/g,'8');

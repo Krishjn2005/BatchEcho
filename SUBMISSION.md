@@ -1,0 +1,42 @@
+# BatchEcho | INCURSION 2027
+
+Team Hustlers · Pune · Round 2
+
+**Track 03** — Final Hour (Open Innovation)  
+**FH-2** — Last-Mile Recall: Offline Batch Check for Substandard Medicines
+
+## Project title
+
+BatchEcho — Offline medicine batch checks and automatic shelf rechecks
+
+## Description
+
+A batch can reach a pharmacy before it appears in a quality alert. BatchEcho lets a pharmacist or ASHA worker check a printed code against locally saved CDSCO reports, then records the shelf if the user chooses. When a new signed list arrives, the app rechecks saved stock and identifies shelves that need a second look. In our replay, one June alert points straight to shelf B2 without a new scan. The prototype uses historical public reports and synthetic packs. A missing entry cannot establish medicine safety.
+
+## Features
+
+Offline camera, photo, GS1 QR and manual lookup. Conflicting or uncertain reads prompt review. Matches link to the PDF page and row. English, Hindi and Marathi voice prompts run locally. Signed monthly updates recheck saved stock. A shelf replay, manufacturer groups, CSV quarantine log, five-pack trial and ten-code comparison let judges inspect the workflow.
+
+## Technology stack
+
+JavaScript, CSS, Canvas, Web Workers, WebAssembly, Tesseract.js, jsQR, service workers, Cache Storage and localStorage. Node.js builds the app and signs monthly data with Ed25519. Python and pdfplumber extract PDF tables. Playwright and Chromium run the synthetic image benchmark. Vercel serves static files. No cloud OCR or paid API key is required.
+
+## Architecture
+
+The extraction script normalises dates, joins split cells and retains PDF page and row references. Node signs each monthly packet. The browser verifies it before adding records to the local ledger. Camera frames go through GS1 decoding or local OCR. A candidate search compares the batch, product, maker and expiry. Each update reruns the same decision rules over saved shelves. Staff can record actions and export a CSV. Images stay in browser memory.
+
+## Data source and evaluation
+
+Five CDSCO PDFs from April–June 2025 yielded 178 searchable records. The development set used 100 listed and 200 generated non-listed images. At a score of 73, 91 of 100 listed examples triggered review and 0 of 200 negatives triggered an alert. Retries count as misses on listed packs. Results describe a controlled browser test with a fixed label template. On a second set with the threshold fixed, 87 of 100 triggered review and 0 of 200 negatives triggered an alert. The README documents limitations and pending human validation.
+
+## Links
+
+- [Working prototype](https://batchecho-hustlers.vercel.app/)
+- [Video with captions](https://batchecho-hustlers.vercel.app/video.html)
+- [Training labels](https://batchecho-hustlers.vercel.app/labels.html)
+- [GitHub repository](https://github.com/Krishjn2005/BatchEcho)
+- [Downloadable source](https://batchecho-hustlers.vercel.app/source.zip)
+
+## Opening pitch
+
+A pharmacist puts a pack on shelf B2 in May. In June, a report flags its batch. How do you find the pack that is already on the shelf? Watch what happens when we apply the update.

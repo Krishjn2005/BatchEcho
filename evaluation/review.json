@@ -1,0 +1,38 @@
+[
+  {
+    "doc": "may",
+    "page": 5,
+    "row": 42,
+    "name": "Azithromycin Tablets IP 250 mg (RICK-250 TABLETS)",
+    "code": "NOTMENTIONED",
+    "exp": "",
+    "made": "",
+    "maker": "Paradox Pharmaceuticals, Kachpura, Baddi, Nalagarh Road Tehsil Nalagarh Dist. Solan (HP)- 174103",
+    "reason": "Identification, Dissolution and Assay of Azithromycin Dihydrate Calculated as Anhydrous Azithromycin",
+    "lab": "RDTL, Chandigarh"
+  },
+  {
+    "doc": "may",
+    "page": 6,
+    "row": 47,
+    "name": "Injection Oxytocin Vet. 100 ml Vial",
+    "code": "NOTMENTIONED",
+    "exp": "",
+    "made": "",
+    "maker": "Not mentioned",
+    "reason": "pH and Sterility",
+    "lab": "RDTL, Chandigarh"
+  },
+  {
+    "doc": "may",
+    "page": 6,
+    "row": 48,
+    "name": "Injection Oxytocin Vet. 50 ml Vial",
+    "code": "NOTMENTIONED",
+    "exp": "",
+    "made": "",
+    "maker": "Not mentioned",
+    "reason": "pH and Sterility",
+    "lab": "RDTL, Chandigarh"
+  }
+]

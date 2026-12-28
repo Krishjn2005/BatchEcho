@@ -1,0 +1,6127 @@
+{
+ "ten": [
+  {
+   "code": "TLL-504",
+   "style": "clean",
+   "first": null,
+   "read": "TLL-504",
+   "observed": "MATCH",
+   "ms": 1494,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "code": "RX78263",
+   "style": "glare",
+   "first": null,
+   "read": "RX78263",
+   "observed": "NOT LISTED",
+   "ms": 1367,
+   "score": 0,
+   "correct": true,
+   "confidence": 84,
+   "baseline": 0
+  },
+  {
+   "code": "AZ72098",
+   "style": "blur",
+   "first": null,
+   "read": "AZ72098",
+   "observed": "NOT LISTED",
+   "ms": 1569,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "code": "DP2143",
+   "style": "dot",
+   "first": null,
+   "read": "DP2143",
+   "observed": "MATCH",
+   "ms": 861,
+   "score": 114,
+   "correct": true,
+   "confidence": 94,
+   "baseline": 2
+  },
+  {
+   "code": "KT86572",
+   "style": "clean",
+   "first": null,
+   "read": "KT86572",
+   "observed": "NOT LISTED",
+   "ms": 1092,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "code": "P25L269",
+   "style": "clean",
+   "first": null,
+   "read": "P25L269",
+   "observed": "MATCH",
+   "ms": 701,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "code": "DS87316",
+   "style": "glare",
+   "first": null,
+   "read": "DS87316",
+   "observed": "NOT LISTED",
+   "ms": 1055,
+   "score": 0,
+   "correct": true,
+   "confidence": 83,
+   "baseline": 0
+  },
+  {
+   "code": "AYC-2407",
+   "style": "blur",
+   "first": null,
+   "read": "AYC-2407",
+   "observed": "MATCH",
+   "ms": 643,
+   "score": 114,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 2
+  },
+  {
+   "code": "MV13397",
+   "style": "dot",
+   "first": null,
+   "read": "MV13397",
+   "observed": "NOT LISTED",
+   "ms": 843,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "code": "NFDT1201",
+   "style": "clean",
+   "first": null,
+   "read": "NFDT1201",
+   "observed": "MATCH",
+   "ms": 800,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  }
+ ],
+ "output": [
+  {
+   "item": {
+    "name": "SITAGLIPTIN  METFOR",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2026",
+    "code": "T-2672"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 782149974,
+   "code": "T-2672",
+   "first": null,
+   "read": "T-2672",
+   "observed": "MATCH",
+   "ms": 801,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN IP 40 M",
+    "maker": "SOHAM HEALHCAR",
+    "exp": "03/2026",
+    "code": "ST211"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1026624019,
+   "code": "ST211",
+   "first": null,
+   "read": "ST211",
+   "observed": "MATCH",
+   "ms": 785,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM ASPARTATE C",
+    "maker": "OVERSEAS HEALT",
+    "exp": "04/2027",
+    "code": "EZF-2107"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1068299443,
+   "code": "EZF-2107",
+   "first": null,
+   "read": "EZF-2107",
+   "observed": "MATCH",
+   "ms": 1153,
+   "score": 114,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "ASCORBIC ACID INJEC",
+    "maker": "PAKSONS PHARMA",
+    "exp": "01/2027",
+    "code": "P25L269"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 688319436,
+   "code": "P25L269",
+   "first": null,
+   "read": "P25L269",
+   "observed": "MATCH",
+   "ms": 998,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "BETAMETHASONE SODIU",
+    "maker": "PAKSONS PHARMA",
+    "exp": "07/2026",
+    "code": "P24L107"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2089427223,
+   "code": "P24L107",
+   "first": null,
+   "read": "P24L107",
+   "observed": "MATCH",
+   "ms": 1041,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CEFIXIME AND LACTIC",
+    "maker": "MAXCEL LIFE CA",
+    "exp": "10/2026",
+    "code": "CFL2411001"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 902785773,
+   "code": "CFL2411001",
+   "first": "CFL24116001",
+   "read": "CFL2411001",
+   "observed": "NEAR MATCH",
+   "ms": 1322,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "04/2026",
+    "code": "23051904"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1872280516,
+   "code": "23051904",
+   "first": null,
+   "read": "230519064",
+   "observed": "RETRY",
+   "ms": 958,
+   "score": 63,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "TRANEXAMIC ACID INJ",
+    "maker": "ZEE LABORATORI",
+    "exp": "01/2026",
+    "code": "Z24-185"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 2048078774,
+   "code": "Z24-185",
+   "first": null,
+   "read": "Z24-185",
+   "observed": "MATCH",
+   "ms": 925,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1316"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 78316538,
+   "code": "GTL1316",
+   "first": null,
+   "read": "GTL1316",
+   "observed": "MATCH",
+   "ms": 1191,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "OFLOXACIN TABLETS I",
+    "maker": "DUTCH FORMULAT",
+    "exp": "09/2026",
+    "code": "DL-55"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1643314279,
+   "code": "DL-55",
+   "first": null,
+   "read": "DL-55",
+   "observed": "MATCH",
+   "ms": 1085,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN AND POT",
+    "maker": "PUSHKAR PHARMA",
+    "exp": "08/2025",
+    "code": "ACP-738A"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 239581943,
+   "code": "ACP-738A",
+   "first": null,
+   "read": "ACP-738A",
+   "observed": "NEAR MATCH",
+   "ms": 714,
+   "score": 80,
+   "correct": true,
+   "confidence": 64,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "BUPIVACAINE HYDROCH",
+    "maker": "RADIANT PARENT",
+    "exp": "08/2026",
+    "code": "17B24005"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 780539200,
+   "code": "17B24005",
+   "first": null,
+   "read": "17B24605",
+   "observed": "NEAR MATCH",
+   "ms": 884,
+   "score": 73,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "PASCHIM BANGA ",
+    "exp": "02/2027",
+    "code": "01BF2354"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2060940283,
+   "code": "01BF2354",
+   "first": null,
+   "read": "01BF2354",
+   "observed": "MATCH",
+   "ms": 1048,
+   "score": 114,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SITAGLIPTIN  METFOR",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2026",
+    "code": "T-2916"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 117930113,
+   "code": "T-2916",
+   "first": null,
+   "read": "T-2916",
+   "observed": "MATCH",
+   "ms": 952,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "3 SODIUM CHLORIDE I",
+    "maker": "INVEN PHARMACE",
+    "exp": "01/2027",
+    "code": "G25B016"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 944661577,
+   "code": "G25B016",
+   "first": null,
+   "read": "G25B016",
+   "observed": "MATCH",
+   "ms": 865,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE GASTRO",
+    "maker": "MANCARE LABORA",
+    "exp": "07/2026",
+    "code": "MT240578"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 22370922,
+   "code": "MT240578",
+   "first": null,
+   "read": "MT240578",
+   "observed": "MATCH",
+   "ms": 979,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1302"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 101102366,
+   "code": "GTL1302",
+   "first": null,
+   "read": "GTL1302",
+   "observed": "MATCH",
+   "ms": 969,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "VITAMIN BCOMPLEX WI",
+    "maker": "JACKSON LABORA",
+    "exp": "10/2026",
+    "code": "C-3465"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 367475003,
+   "code": "C-3465",
+   "first": null,
+   "read": "C-3465",
+   "observed": "MATCH",
+   "ms": 973,
+   "score": 114,
+   "correct": true,
+   "confidence": 94,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1304"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1923041722,
+   "code": "GTL1304",
+   "first": null,
+   "read": "GTL1304",
+   "observed": "NEAR MATCH",
+   "ms": 718,
+   "score": 94,
+   "correct": true,
+   "confidence": 70,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CLOTRIMAZOLE EAR DR",
+    "maker": "PUSHKAR PHARMA",
+    "exp": "07/2026",
+    "code": "CLT-214A"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 452881716,
+   "code": "CLT-214A",
+   "first": null,
+   "read": "CLT-214A",
+   "observed": "MATCH",
+   "ms": 976,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "INFUSION SETNV",
+    "maker": "MEDIVISION HEA",
+    "exp": "10/2027",
+    "code": "KT-071"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 114500448,
+   "code": "KT-071",
+   "first": null,
+   "read": "KT-071",
+   "observed": "MATCH",
+   "ms": 1018,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "DEXAMETHASONE SODIU",
+    "maker": "ZYDUS HEALTHCA",
+    "exp": "11/2025",
+    "code": "N400726"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 192231573,
+   "code": "N400726",
+   "first": null,
+   "read": "N400726",
+   "observed": "MATCH",
+   "ms": 1032,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "MULTIPLE ELECTROLYT",
+    "maker": "SHREE KRISHNAK",
+    "exp": "11/2027",
+    "code": "1227421S"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1851596108,
+   "code": "1227421S",
+   "first": null,
+   "read": "12274218",
+   "observed": "RETRY",
+   "ms": 1239,
+   "score": 43,
+   "correct": false,
+   "confidence": 54,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "AMPICILLIN SODIUM I",
+    "maker": "T  G MEDICARE ",
+    "exp": "07/2025",
+    "code": "TGDI08231904"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 791697310,
+   "code": "TGDI08231904",
+   "first": null,
+   "read": "TGDI08231964",
+   "observed": "NEAR MATCH",
+   "ms": 878,
+   "score": 73,
+   "correct": false,
+   "confidence": 83,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN AND POT",
+    "maker": "PARADOX PHARMA",
+    "exp": "11/2026",
+    "code": "PL2406001"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1427916481,
+   "code": "PL2406001",
+   "first": null,
+   "read": "PL2406001",
+   "observed": "MATCH",
+   "ms": 854,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "RIFAMPICIN ISONIAZI",
+    "maker": "CENTURION REME",
+    "exp": "06/2026",
+    "code": "TR-820008"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 500633743,
+   "code": "TR-820008",
+   "first": null,
+   "read": "TR-820008",
+   "observed": "MATCH",
+   "ms": 1008,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "IRON SUCROSE INJECT",
+    "maker": "SAI PARENTERAL",
+    "exp": "01/2026",
+    "code": "24RS06"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1892462846,
+   "code": "24RS06",
+   "first": null,
+   "read": "24RS06",
+   "observed": "MATCH",
+   "ms": 667,
+   "score": 108,
+   "correct": true,
+   "confidence": 75,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SUCRALFATE  OXETACA",
+    "maker": "TIDAL LABORATO",
+    "exp": "12/2026",
+    "code": "RBLS-02501"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 806732712,
+   "code": "RBLS-02501",
+   "first": null,
+   "read": "RBLS-62501",
+   "observed": "NEAR MATCH",
+   "ms": 1055,
+   "score": 73,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "GLIPIZIDE  METFORMI",
+    "maker": "ZEE LABORATORI",
+    "exp": "12/2026",
+    "code": "Z24-011"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1455996739,
+   "code": "Z24-011",
+   "first": "724-011",
+   "read": "Z24-011",
+   "observed": "NEAR MATCH",
+   "ms": 946,
+   "score": 114,
+   "correct": true,
+   "confidence": 85,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "TENELIGLIPTIN  METF",
+    "maker": "ASTONEA LABS P",
+    "exp": "02/2026",
+    "code": "AOT244-00B"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 810482473,
+   "code": "AOT244-00B",
+   "first": "AOT244-060B",
+   "read": "AOT244-00B",
+   "observed": "NEAR MATCH",
+   "ms": 1057,
+   "score": 114,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL INTRAVE",
+    "maker": "DJ LABORATORIE",
+    "exp": "01/2028",
+    "code": "E25B026"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 291960529,
+   "code": "E25B026",
+   "first": null,
+   "read": "E25B026",
+   "observed": "MATCH",
+   "ms": 669,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "LV4985"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 557775698,
+   "code": "LV4985",
+   "first": null,
+   "read": "LV4985",
+   "observed": "MATCH",
+   "ms": 826,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE FOR IN",
+    "maker": "ANG LIFESCIENC",
+    "exp": "07/2025",
+    "code": "AA013043"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1906855653,
+   "code": "AA013043",
+   "first": null,
+   "read": "AA013043",
+   "observed": "MATCH",
+   "ms": 900,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SILDENAFIL CITRATE ",
+    "maker": "MS BANSON PHAR",
+    "exp": "01/2028",
+    "code": "25005"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 666227299,
+   "code": "25005",
+   "first": null,
+   "read": "25005",
+   "observed": "MATCH",
+   "ms": 860,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "DOBUTAMINE HYDROCHL",
+    "maker": "NANDANI MEDICA",
+    "exp": "07/2026",
+    "code": "DBA12404"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 537592003,
+   "code": "DBA12404",
+   "first": null,
+   "read": "DBA124064",
+   "observed": "RETRY",
+   "ms": 978,
+   "score": 57,
+   "correct": false,
+   "confidence": 81,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "SC25/048M/24"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 875292828,
+   "code": "SC25/048M/24",
+   "first": null,
+   "read": "SC25/048M/24",
+   "observed": "MATCH",
+   "ms": 761,
+   "score": 114,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "DOCETAXEL ANHYDROUS",
+    "maker": "SANGHAI JINHE ",
+    "exp": "12/2026",
+    "code": "DXT202412040"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2054543271,
+   "code": "DXT202412040",
+   "first": null,
+   "read": "DXT202412040",
+   "observed": "MATCH",
+   "ms": 1121,
+   "score": 114,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "BUPIVACAINE HYDROCH",
+    "maker": "THEMIS MEDICAR",
+    "exp": "10/2026",
+    "code": "BPC24007"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1502941245,
+   "code": "BPC24007",
+   "first": null,
+   "read": "BPC24007",
+   "observed": "MATCH",
+   "ms": 883,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "ACECLOFENAC  PARACE",
+    "maker": "PROCHEM PHARMA",
+    "exp": "02/2026",
+    "code": "PC24021"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 626000085,
+   "code": "PC24021",
+   "first": null,
+   "read": "PC24021",
+   "observed": "MATCH",
+   "ms": 792,
+   "score": 114,
+   "correct": true,
+   "confidence": 82,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "RABERPAZOLE EC  DOM",
+    "maker": "SUNVIJ DRUGS P",
+    "exp": "09/2027",
+    "code": "SC-15114"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 2021004678,
+   "code": "SC-15114",
+   "first": null,
+   "read": "SC-15114",
+   "observed": "MATCH",
+   "ms": 865,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2026",
+    "code": "IEW-1487B"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1660509065,
+   "code": "IEW-1487B",
+   "first": null,
+   "read": "IEW-1487B",
+   "observed": "MATCH",
+   "ms": 865,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "MD23H23"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1877003959,
+   "code": "MD23H23",
+   "first": null,
+   "read": "MD23H23",
+   "observed": "MATCH",
+   "ms": 984,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "04/2026",
+    "code": "23051806"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 251087111,
+   "code": "23051806",
+   "first": null,
+   "read": "23051806",
+   "observed": "NEAR MATCH",
+   "ms": 609,
+   "score": 94,
+   "correct": true,
+   "confidence": 77,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1317"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 161131536,
+   "code": "GTL1317",
+   "first": null,
+   "read": "GTL1317",
+   "observed": "MATCH",
+   "ms": 824,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL 250 MG ",
+    "maker": "IPCA LABORATOR",
+    "exp": "03/2026",
+    "code": "INC014022R"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 155843724,
+   "code": "INC014022R",
+   "first": null,
+   "read": "INCO14022R",
+   "observed": "RETRY",
+   "ms": 1293,
+   "score": 59,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "MD23H27"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 995215313,
+   "code": "MD23H27",
+   "first": null,
+   "read": "MD23H27",
+   "observed": "MATCH",
+   "ms": 910,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "04/2026",
+    "code": "23051903"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 981355353,
+   "code": "23051903",
+   "first": null,
+   "read": "23051963",
+   "observed": "RETRY",
+   "ms": 958,
+   "score": 53,
+   "correct": false,
+   "confidence": 56,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "FLUCONAZOLE TABLETS",
+    "maker": "SPEN FORMULATI",
+    "exp": "12/2025",
+    "code": "TSF-C0116"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1147434554,
+   "code": "TSF-C0116",
+   "first": null,
+   "read": "TSF-CB8116",
+   "observed": "RETRY",
+   "ms": 1191,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "LEVAMISOLE  OXYCLOZ",
+    "maker": "EVENTS CORPORA",
+    "exp": "09/2026",
+    "code": "EMVB-24162"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 707787950,
+   "code": "EMVB-24162",
+   "first": null,
+   "read": "EMVB-24162",
+   "observed": "MATCH",
+   "ms": 944,
+   "score": 114,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "AMIKACIN SULPHATE I",
+    "maker": "INMAC LABORATO",
+    "exp": "10/2026",
+    "code": "L-24K-31H"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 241128843,
+   "code": "L-24K-31H",
+   "first": null,
+   "read": "L-24K-31H",
+   "observed": "MATCH",
+   "ms": 1135,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "TRANEXAMIC ACID TAB",
+    "maker": "MACLEODS PHARM",
+    "exp": "07/2027",
+    "code": "18242021A"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 802200011,
+   "code": "18242021A",
+   "first": null,
+   "read": "18242021A",
+   "observed": "NEAR MATCH",
+   "ms": 965,
+   "score": 94,
+   "correct": true,
+   "confidence": 65,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE GASTRO",
+    "maker": "PARADOX PHARMA",
+    "exp": "12/2026",
+    "code": "PZD242206"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 771087876,
+   "code": "PZD242206",
+   "first": null,
+   "read": "PZD242206",
+   "observed": "MATCH",
+   "ms": 1870,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "DICYCLOMINE HYDROCH",
+    "maker": "OM BIOMEDIC PV",
+    "exp": "10/2026",
+    "code": "TK24-08"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 413580784,
+   "code": "TK24-08",
+   "first": null,
+   "read": "TK24-08",
+   "observed": "MATCH",
+   "ms": 1311,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "OFLOXACIN AND ORNID",
+    "maker": "DUTCH FORMULAT",
+    "exp": "11/2026",
+    "code": "DL-136"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1524199909,
+   "code": "DL-136",
+   "first": null,
+   "read": "DL-136",
+   "observed": "NEAR MATCH",
+   "ms": 1331,
+   "score": 100,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM  VITAMIN D3",
+    "maker": "SUNLIFE SCIENC",
+    "exp": "05/2026",
+    "code": "T-240267"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 2115626588,
+   "code": "T-240267",
+   "first": null,
+   "read": "T-240267",
+   "observed": "NEAR MATCH",
+   "ms": 671,
+   "score": 94,
+   "correct": true,
+   "confidence": 83,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "MD23H12"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1450372462,
+   "code": "MD23H12",
+   "first": null,
+   "read": "MD23H12",
+   "observed": "MATCH",
+   "ms": 886,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SPORLAC TABLETS TAB",
+    "maker": "JB CHEMICALS  ",
+    "exp": "05/2026",
+    "code": "MS024004"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2088682065,
+   "code": "MS024004",
+   "first": null,
+   "read": "MS024004",
+   "observed": "MATCH",
+   "ms": 921,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "FOSFOMYCIN PHENYL E",
+    "maker": "SHAYAMG QINJIA",
+    "exp": "09/2026",
+    "code": "20240901"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1814214367,
+   "code": "20240901",
+   "first": "206240901",
+   "read": "20240901",
+   "observed": "NEAR MATCH",
+   "ms": 1235,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "METRONIDAZOLE TABLE",
+    "maker": "MARTIN  BROWN ",
+    "exp": "03/2026",
+    "code": "MT-24D03"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1287127822,
+   "code": "MT-24D03",
+   "first": "KT-240D03",
+   "read": "MT-24D03",
+   "observed": "NEAR MATCH",
+   "ms": 980,
+   "score": 94,
+   "correct": true,
+   "confidence": 54,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METHYLCOBALAMIN 150",
+    "maker": "JANYA BIOCARE ",
+    "exp": "01/2026",
+    "code": "JIN24-041"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 558583416,
+   "code": "JIN24-041",
+   "first": null,
+   "read": "JIN24-041",
+   "observed": "MATCH",
+   "ms": 880,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "METHYCOBALAMIN CALC",
+    "maker": "HEALTHWISE PHA",
+    "exp": "09/2026",
+    "code": "HPDJ24170"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2048895955,
+   "code": "HPDJ24170",
+   "first": null,
+   "read": "HPDJ24176",
+   "observed": "NEAR MATCH",
+   "ms": 1125,
+   "score": 73,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "METRONIDAZOLE TABLE",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "04/2027",
+    "code": "B240578"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 940203641,
+   "code": "B240578",
+   "first": null,
+   "read": "B240578",
+   "observed": "MATCH",
+   "ms": 1013,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE SODIUM",
+    "maker": "VELLINTON HEAL",
+    "exp": "11/2026",
+    "code": "GD24L-27H"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1380770272,
+   "code": "GD24L-27H",
+   "first": null,
+   "read": "GD24L-27H",
+   "observed": "MATCH",
+   "ms": 847,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "SC42/048M/24"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 2099530530,
+   "code": "SC42/048M/24",
+   "first": null,
+   "read": "SC42/048M/24",
+   "observed": "MATCH",
+   "ms": 883,
+   "score": 114,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN  HYDROC",
+    "maker": "JACKSON LABORA",
+    "exp": "02/2026",
+    "code": "T-20560"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1164590197,
+   "code": "T-20560",
+   "first": null,
+   "read": "T-20560",
+   "observed": "MATCH",
+   "ms": 997,
+   "score": 114,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "BUPRENORPHIN INJECT",
+    "maker": "COOPER PHARMA ",
+    "exp": "10/2028",
+    "code": "LM18898"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1615217331,
+   "code": "LM18898",
+   "first": null,
+   "read": "LM18598",
+   "observed": "RETRY",
+   "ms": 1426,
+   "score": 49,
+   "correct": false,
+   "confidence": 81,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "VISION PARENTA",
+    "exp": "12/2027",
+    "code": "G250146001"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 66098387,
+   "code": "G250146001",
+   "first": null,
+   "read": "G250146001",
+   "observed": "NEAR MATCH",
+   "ms": 828,
+   "score": 94,
+   "correct": true,
+   "confidence": 69,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1294"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 895667564,
+   "code": "GTL1294",
+   "first": null,
+   "read": "GTL1294",
+   "observed": "MATCH",
+   "ms": 837,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "04/2026",
+    "code": "23051901"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1102730807,
+   "code": "23051901",
+   "first": "230651901",
+   "read": "23051901",
+   "observed": "NEAR MATCH",
+   "ms": 1333,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "BUPRENORPHINE INJEC",
+    "maker": "INDUS PHARMA P",
+    "exp": "05/2026",
+    "code": "BUP324002"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 512548237,
+   "code": "BUP324002",
+   "first": null,
+   "read": "BUP324002",
+   "observed": "MATCH",
+   "ms": 867,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2026",
+    "code": "IEW-1480B"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1854098916,
+   "code": "IEW-1480B",
+   "first": null,
+   "read": "IEW-14808",
+   "observed": "RETRY",
+   "ms": 829,
+   "score": 53,
+   "correct": false,
+   "confidence": 74,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "KETOCONAZOLE  ZINC ",
+    "maker": "OM SAI PHARMA ",
+    "exp": "02/2027",
+    "code": "L25Y2002"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 659906390,
+   "code": "L25Y2002",
+   "first": null,
+   "read": "L25Y2602",
+   "observed": "NEAR MATCH",
+   "ms": 1228,
+   "score": 73,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE FOR IN",
+    "maker": "ANG LIFESCIENC",
+    "exp": "08/2025",
+    "code": "AA013047"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1896413977,
+   "code": "AA013047",
+   "first": null,
+   "read": "AA013047",
+   "observed": "MATCH",
+   "ms": 1505,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "DEXAMETHASONE SODIU",
+    "maker": "PAKSONS PHARMA",
+    "exp": "11/2026",
+    "code": "P24L220"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1968130311,
+   "code": "P24L220",
+   "first": null,
+   "read": "P24L2260",
+   "observed": "RETRY",
+   "ms": 1179,
+   "score": 63,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "ADRENALINE BITARTRA",
+    "maker": "PAKSONS PHARMA",
+    "exp": "07/2026",
+    "code": "P25L262"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1277124374,
+   "code": "P25L262",
+   "first": "P2S5L262",
+   "read": "P25L262",
+   "observed": "NEAR MATCH",
+   "ms": 1075,
+   "score": 94,
+   "correct": true,
+   "confidence": 56,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CEFIXIME TABLETS IP",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "05/2026",
+    "code": "B240875"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1157507808,
+   "code": "B240875",
+   "first": null,
+   "read": "B240875",
+   "observed": "MATCH",
+   "ms": 978,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "ONDANSETRON INJECTI",
+    "maker": "PAKSONS PHARMA",
+    "exp": "10/2026",
+    "code": "P24L189"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 338578716,
+   "code": "P24L189",
+   "first": null,
+   "read": "P24L189",
+   "observed": "MATCH",
+   "ms": 921,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "GENTAMICIN INJECTIO",
+    "maker": "PAKSONS PHARMA",
+    "exp": "11/2026",
+    "code": "P24L199"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 521355041,
+   "code": "P24L199",
+   "first": null,
+   "read": "P24L199",
+   "observed": "MATCH",
+   "ms": 1019,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "COLESTYRAMINE BP",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "SB43/001M/24"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 128662121,
+   "code": "SB43/001M/24",
+   "first": null,
+   "read": "SB43/001M/24",
+   "observed": "NEAR MATCH",
+   "ms": 957,
+   "score": 94,
+   "correct": true,
+   "confidence": 72,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "NIMESULIDE  PARACET",
+    "maker": "PROPHARMA CARE",
+    "exp": "12/2026",
+    "code": "TTX0093"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1870461450,
+   "code": "TTX0093",
+   "first": null,
+   "read": "TTX0093",
+   "observed": "MATCH",
+   "ms": 1205,
+   "score": 114,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EG PHARMACEUTI",
+    "exp": "06/2026",
+    "code": "IEW1433B"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2118356541,
+   "code": "IEW1433B",
+   "first": null,
+   "read": "IEW1433B",
+   "observed": "MATCH",
+   "ms": 954,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1299"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1449990619,
+   "code": "GTL1299",
+   "first": null,
+   "read": "GTL1",
+   "observed": "NOT LISTED",
+   "ms": 1756,
+   "score": 0,
+   "correct": false,
+   "confidence": 72,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ONDANSETRON ORAL SO",
+    "maker": "WINGS BIOTECH ",
+    "exp": "08/2026",
+    "code": "ONES-1004"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 9138651,
+   "code": "ONES-1004",
+   "first": null,
+   "read": "ONES-1004",
+   "observed": "NEAR MATCH",
+   "ms": 1293,
+   "score": 94,
+   "correct": true,
+   "confidence": 63,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "HEALERS LAB UN",
+    "exp": "12/2026",
+    "code": "TLL-503"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1394161364,
+   "code": "TLL-503",
+   "first": null,
+   "read": "TLL-563",
+   "observed": "NEAR MATCH",
+   "ms": 1448,
+   "score": 73,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "METHYLCOBALAMIN INJ",
+    "maker": "ARION HEALTHCA",
+    "exp": "01/2026",
+    "code": "S4H046"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1025843328,
+   "code": "S4H046",
+   "first": null,
+   "read": "S4H046",
+   "observed": "MATCH",
+   "ms": 1271,
+   "score": 114,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "SC27/048M/24"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 815387445,
+   "code": "SC27/048M/24",
+   "first": null,
+   "read": "SC27/048M/24",
+   "observed": "MATCH",
+   "ms": 961,
+   "score": 114,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PIOGLITAZONE HYDROC",
+    "maker": "MEDLEY PHARMAC",
+    "exp": "04/2027",
+    "code": "D40292"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 7649133,
+   "code": "D40292",
+   "first": null,
+   "read": "D46292",
+   "observed": "RETRY",
+   "ms": 1052,
+   "score": 53,
+   "correct": false,
+   "confidence": 73,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "IRON SUCROSE INJECT",
+    "maker": "SAI PARENTERAL",
+    "exp": "11/2026",
+    "code": "24RS15"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 250342206,
+   "code": "24RS15",
+   "first": null,
+   "read": "24RS15",
+   "observed": "MATCH",
+   "ms": 1035,
+   "score": 114,
+   "correct": true,
+   "confidence": 94,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "AZITHROMYCIN TABLET",
+    "maker": "APPLE FORMULAT",
+    "exp": "12/2025",
+    "code": "AYC-2407"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 1494517217,
+   "code": "AYC-2407",
+   "first": null,
+   "read": "AYC-2407",
+   "observed": "MATCH",
+   "ms": 1402,
+   "score": 114,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2026",
+    "code": "MO24H21"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1689847087,
+   "code": "MO24H21",
+   "first": null,
+   "read": "M024H21",
+   "observed": "NEAR MATCH",
+   "ms": 1167,
+   "score": 73,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "BETAHISTINE DIHYDRO",
+    "maker": "CMG BIOTECH PV",
+    "exp": "04/2026",
+    "code": "CT24250284A"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 1969085726,
+   "code": "CT24250284A",
+   "first": "CT242506284A",
+   "read": "CT24250284A",
+   "observed": "NEAR MATCH",
+   "ms": 1217,
+   "score": 114,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "DISPOSABLE SYRINGES",
+    "maker": "MS HINDUSTAN U",
+    "exp": "10/2027",
+    "code": "4051124S11"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 304726344,
+   "code": "4051124S11",
+   "first": null,
+   "read": "4051124811",
+   "observed": "RETRY",
+   "ms": 2040,
+   "score": 63,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "04/2026",
+    "code": "23051902"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 226123876,
+   "code": "23051902",
+   "first": null,
+   "read": "23051902",
+   "observed": "MATCH",
+   "ms": 1334,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CHOLESTYRAMINE RESI",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "SB45/001M/24"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 2040981961,
+   "code": "SB45/001M/24",
+   "first": null,
+   "read": "SB45/001M/24",
+   "observed": "MATCH",
+   "ms": 1455,
+   "score": 114,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "045  WV SODIUM CHLO",
+    "maker": "SWAROOP PHARMA",
+    "exp": "10/2026",
+    "code": "S3BX05"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 563205361,
+   "code": "S3BX05",
+   "first": null,
+   "read": "S38X0S",
+   "observed": "RETRY",
+   "ms": 1879,
+   "score": 0,
+   "correct": false,
+   "confidence": 54,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN TABLE",
+    "maker": "CADILA PHARMAC",
+    "exp": "01/2027",
+    "code": "CT24001"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 957154034,
+   "code": "CT24001",
+   "first": null,
+   "read": "CT24001",
+   "observed": "MATCH",
+   "ms": 1913,
+   "score": 114,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2026",
+    "code": "MO24H22"
+   },
+   "listed": true,
+   "style": "clean",
+   "seed": 2093511173,
+   "code": "MO24H22",
+   "first": null,
+   "read": "M024H22",
+   "observed": "NEAR MATCH",
+   "ms": 1704,
+   "score": 73,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "ALBENDAZOLE TABLETS",
+    "maker": "AFFY PARENTERA",
+    "exp": "06/2027",
+    "code": "PGT24407"
+   },
+   "listed": true,
+   "style": "glare",
+   "seed": 1953913603,
+   "code": "PGT24407",
+   "first": null,
+   "read": "PGT24407",
+   "observed": "NEAR MATCH",
+   "ms": 1042,
+   "score": 86,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "GLIMEPIRIDE TABLETS",
+    "maker": "KARNATAKA ANTI",
+    "exp": "07/2026",
+    "code": "12801124"
+   },
+   "listed": true,
+   "style": "blur",
+   "seed": 333557987,
+   "code": "12801124",
+   "first": null,
+   "read": "12801124",
+   "observed": "NEAR MATCH",
+   "ms": 1408,
+   "score": 94,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL TABLET ",
+    "maker": "KARNATAKA ANTI",
+    "exp": "11/2026",
+    "code": "KA1334"
+   },
+   "listed": true,
+   "style": "dot",
+   "seed": 1398774332,
+   "code": "KA1334",
+   "first": null,
+   "read": "KA1334",
+   "observed": "MATCH",
+   "ms": 1292,
+   "score": 114,
+   "correct": true,
+   "confidence": 94,
+   "baseline": 2
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "ZV4979"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1575260592,
+   "code": "ZV4979",
+   "first": null,
+   "read": "ZV4979",
+   "observed": "RETRY",
+   "ms": 2231,
+   "score": 63,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "LVH982"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 773617572,
+   "code": "LVH982",
+   "first": null,
+   "read": "LVHO32",
+   "observed": "NOT LISTED",
+   "ms": 1224,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFTRIAXONE AND SUL",
+    "maker": "MMG HEALTHCARE",
+    "exp": "07/2026",
+    "code": "24DH93V"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 494722292,
+   "code": "24DH93V",
+   "first": null,
+   "read": "24DH93V",
+   "observed": "RETRY",
+   "ms": 996,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "LVV978"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1524476759,
+   "code": "LVV978",
+   "first": null,
+   "read": "LVV978",
+   "observed": "RETRY",
+   "ms": 1159,
+   "score": 49,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SULPHAMETHOXAZOLE A",
+    "maker": "MAYASHA LIFESC",
+    "exp": "09/2026",
+    "code": "MJ386"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1266802816,
+   "code": "MJ386",
+   "first": null,
+   "read": "MJ386",
+   "observed": "RETRY",
+   "ms": 1271,
+   "score": 63,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "SIGNOVA HEALTH",
+    "exp": "08/2031",
+    "code": "TEZC2J001"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1578398092,
+   "code": "TEZC2J001",
+   "first": null,
+   "read": "TEZC2J061",
+   "observed": "RETRY",
+   "ms": 1661,
+   "score": 0,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GT51298"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2025368210,
+   "code": "GT51298",
+   "first": null,
+   "read": "GTS51298",
+   "observed": "RETRY",
+   "ms": 1124,
+   "score": 0,
+   "correct": false,
+   "confidence": 71,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "GENTAMICIN INJECTIO",
+    "maker": "REGAIN LABORAT",
+    "exp": "08/2031",
+    "code": "IG4G418"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1839696329,
+   "code": "IG4G418",
+   "first": null,
+   "read": "1G4G418",
+   "observed": "NOT LISTED",
+   "ms": 1503,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMIKACIN SULPHATE I",
+    "maker": "SAI PARENTERAL",
+    "exp": "09/2026",
+    "code": "24AMJ8"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1256452845,
+   "code": "24AMJ8",
+   "first": null,
+   "read": "24AMJ8",
+   "observed": "RETRY",
+   "ms": 1312,
+   "score": 63,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN TABLE",
+    "maker": "NESTOR PHARMAC",
+    "exp": "08/2031",
+    "code": "CNTB02"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 2079424657,
+   "code": "CNTB02",
+   "first": null,
+   "read": "CNTBO2",
+   "observed": "NOT LISTED",
+   "ms": 1528,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ENZOX LIQUID DIGEST",
+    "maker": "TIDAL LABORATO",
+    "exp": "05/2026",
+    "code": "ES24011R1"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1124167852,
+   "code": "ES24011R1",
+   "first": null,
+   "read": "ES24011R1",
+   "observed": "RETRY",
+   "ms": 1309,
+   "score": 63,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "LM4987"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1672558112,
+   "code": "LM4987",
+   "first": null,
+   "read": "LM4987",
+   "observed": "RETRY",
+   "ms": 1326,
+   "score": 49,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "ACECLOFENAC TABLETS",
+    "maker": "ZEST PHARAMA 2",
+    "exp": "04/2026",
+    "code": "H4167"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 52830747,
+   "code": "H4167",
+   "first": null,
+   "read": "H4167",
+   "observed": "RETRY",
+   "ms": 1656,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "DOXYCYCLINE CAPSULE",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "08/2031",
+    "code": "B249705"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 72129672,
+   "code": "B249705",
+   "first": null,
+   "read": "B249705",
+   "observed": "RETRY",
+   "ms": 1610,
+   "score": 49,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "FEXOFENADINE TABLET",
+    "maker": "JACKSON LABORA",
+    "exp": "12/2026",
+    "code": "TB029"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1550414114,
+   "code": "TB029",
+   "first": null,
+   "read": "TBO29",
+   "observed": "RETRY",
+   "ms": 984,
+   "score": 0,
+   "correct": false,
+   "confidence": 49,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "ATHENS LIFE SC",
+    "exp": "08/2031",
+    "code": "CG280372F"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 676457393,
+   "code": "CG280372F",
+   "first": null,
+   "read": "CG288372F",
+   "observed": "NOT LISTED",
+   "ms": 1331,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ADRENALINE INJECTIO",
+    "maker": "ASTER MEDICINE",
+    "exp": "04/2026",
+    "code": "A992"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1828227812,
+   "code": "A992",
+   "first": null,
+   "read": "A992",
+   "observed": "RETRY",
+   "ms": 1473,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GTL1283"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 249863988,
+   "code": "GTL1283",
+   "first": null,
+   "read": "GTL1283",
+   "observed": "RETRY",
+   "ms": 1801,
+   "score": 49,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2026",
+    "code": "ZEW1487C"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 96715845,
+   "code": "ZEW1487C",
+   "first": null,
+   "read": "ZEW1487C",
+   "observed": "RETRY",
+   "ms": 3508,
+   "score": 57,
+   "correct": true,
+   "confidence": 81,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "COLESTYRAMINE EP",
+    "maker": "PHAEX POLYMERS",
+    "exp": "08/2031",
+    "code": "SB48001M84"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1611967034,
+   "code": "SB48001M84",
+   "first": null,
+   "read": "SB48061M84",
+   "observed": "NOT LISTED",
+   "ms": 1460,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "LL4988"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 829301119,
+   "code": "LL4988",
+   "first": null,
+   "read": "LL4988",
+   "observed": "RETRY",
+   "ms": 4393,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "ALBENDAZOLE TABLETS",
+    "maker": "LIFE MAX CANCE",
+    "exp": "08/2031",
+    "code": "LMTM41100"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 73390781,
+   "code": "LMTM41100",
+   "first": null,
+   "read": "LMTM41100",
+   "observed": "RETRY",
+   "ms": 5049,
+   "score": 49,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL1903"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 904045529,
+   "code": "GTL1903",
+   "first": null,
+   "read": "GTL1963",
+   "observed": "NOT LISTED",
+   "ms": 4423,
+   "score": 0,
+   "correct": false,
+   "confidence": 82,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "VIDIT HEALTHCA",
+    "exp": "08/2031",
+    "code": "VH5034047"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1737460063,
+   "code": "VH5034047",
+   "first": null,
+   "read": "VH5034047",
+   "observed": "RETRY",
+   "ms": 4325,
+   "score": 49,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2026",
+    "code": "MO24V27"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 67917139,
+   "code": "MO24V27",
+   "first": null,
+   "read": "M024V27",
+   "observed": "NOT LISTED",
+   "ms": 4843,
+   "score": 0,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ZINC SULPHATE DISPE",
+    "maker": "LIFE MAX CANCE",
+    "exp": "08/2031",
+    "code": "LMTB40804"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 222337441,
+   "code": "LMTB40804",
+   "first": null,
+   "read": "LMTB40804",
+   "observed": "RETRY",
+   "ms": 5463,
+   "score": 49,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN INJEC",
+    "maker": "OTSUKA PHARMAC",
+    "exp": "01/2028",
+    "code": "N250946"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 962879469,
+   "code": "N250946",
+   "first": null,
+   "read": "N250946",
+   "observed": "RETRY",
+   "ms": 3628,
+   "score": 57,
+   "correct": true,
+   "confidence": 85,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GTLB289"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 187523442,
+   "code": "GTLB289",
+   "first": null,
+   "read": "GTLB289",
+   "observed": "RETRY",
+   "ms": 4062,
+   "score": 49,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "SWISS GARNIER ",
+    "exp": "11/2026",
+    "code": "251TTF836"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 659295655,
+   "code": "251TTF836",
+   "first": null,
+   "read": "251TTF836",
+   "observed": "RETRY",
+   "ms": 5077,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM  VITAMIN D3",
+    "maker": "QUEST LABORATO",
+    "exp": "08/2031",
+    "code": "QT231M6"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 437460516,
+   "code": "QT231M6",
+   "first": null,
+   "read": "QT231M6",
+   "observed": "RETRY",
+   "ms": 4649,
+   "score": 49,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "LEVETIRACETAM TABLE",
+    "maker": "LIFE MAX CANCE",
+    "exp": "11/2026",
+    "code": "YMT241488"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 428263553,
+   "code": "YMT241488",
+   "first": null,
+   "read": "YNT241488",
+   "observed": "RETRY",
+   "ms": 4421,
+   "score": 0,
+   "correct": false,
+   "confidence": 74,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "HEALERS LAB UN",
+    "exp": "08/2031",
+    "code": "TLL5M4"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1218054276,
+   "code": "TLL5M4",
+   "first": null,
+   "read": "TLL5M4",
+   "observed": "RETRY",
+   "ms": 4876,
+   "score": 49,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM ASPARTATE C",
+    "maker": "OVERSEAS HEALT",
+    "exp": "03/2027",
+    "code": "KZF2067"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 170358826,
+   "code": "KZF2067",
+   "first": null,
+   "read": "KZF2067",
+   "observed": "RETRY",
+   "ms": 4819,
+   "score": 63,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "LV4S84"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1040592222,
+   "code": "LV4S84",
+   "first": null,
+   "read": "V4S84",
+   "observed": "RETRY",
+   "ms": 5072,
+   "score": 0,
+   "correct": false,
+   "confidence": 79,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTV1306"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1325007269,
+   "code": "GTV1306",
+   "first": null,
+   "read": "GTV1306",
+   "observed": "RETRY",
+   "ms": 6576,
+   "score": 63,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "LV49L3"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 323053130,
+   "code": "LV49L3",
+   "first": null,
+   "read": "LV49L3",
+   "observed": "RETRY",
+   "ms": 4298,
+   "score": 49,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GTL12B5"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 586275147,
+   "code": "GTL12B5",
+   "first": null,
+   "read": "GTL12B5S",
+   "observed": "RETRY",
+   "ms": 5063,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GTL1307"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1661815758,
+   "code": "GTL1307",
+   "first": null,
+   "read": "GTL1307",
+   "observed": "RETRY",
+   "ms": 4805,
+   "score": 49,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CLOPIDOGREL  ASPIRI",
+    "maker": "THEON PHARMACE",
+    "exp": "06/2026",
+    "code": "GT245288"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 992818424,
+   "code": "GT245288",
+   "first": null,
+   "read": "GT245288",
+   "observed": "RETRY",
+   "ms": 3940,
+   "score": 57,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GTW1305"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 132318945,
+   "code": "GTW1305",
+   "first": null,
+   "read": "GTW1365",
+   "observed": "NOT LISTED",
+   "ms": 4514,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "SWISS GARNIER ",
+    "exp": "11/2027",
+    "code": "251TTF02U"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1978245281,
+   "code": "251TTF02U",
+   "first": null,
+   "read": "251TTFO2U",
+   "observed": "NOT LISTED",
+   "ms": 5324,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "NITROFURANTOIN TABL",
+    "maker": "UNICURE INDIA ",
+    "exp": "08/2031",
+    "code": "NFDT1206"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 610431395,
+   "code": "NFDT1206",
+   "first": null,
+   "read": "NFDT1206",
+   "observed": "RETRY",
+   "ms": 3378,
+   "score": 49,
+   "correct": true,
+   "confidence": 80,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN TRIHYDR",
+    "maker": "LABORATE PHARM",
+    "exp": "04/2026",
+    "code": "Z5MC2407"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1622441067,
+   "code": "Z5MC2407",
+   "first": null,
+   "read": "Z5MC2467",
+   "observed": "RETRY",
+   "ms": 1672,
+   "score": 0,
+   "correct": false,
+   "confidence": 84,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SUCRALFATE ORAL SUS",
+    "maker": "ZEE LABORATORI",
+    "exp": "08/2031",
+    "code": "6244S0"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 205601232,
+   "code": "6244S0",
+   "first": null,
+   "read": "624456",
+   "observed": "NOT LISTED",
+   "ms": 1480,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "GUL1292"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 753874137,
+   "code": "GUL1292",
+   "first": null,
+   "read": "GUL1292",
+   "observed": "RETRY",
+   "ms": 1607,
+   "score": 63,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE TABLET",
+    "maker": "ORISON PHARMA ",
+    "exp": "08/2031",
+    "code": "23WT1503"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1481773238,
+   "code": "23WT1503",
+   "first": null,
+   "read": "23WT1503",
+   "observed": "RETRY",
+   "ms": 3080,
+   "score": 49,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "DICLOFENAC SODIUM I",
+    "maker": "PAKSONS PHARMA",
+    "exp": "01/2027",
+    "code": "PV5L265"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 959253534,
+   "code": "PV5L265",
+   "first": null,
+   "read": "PV5L265",
+   "observed": "RETRY",
+   "ms": 1702,
+   "score": 63,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "DEXTROSE INJECTION ",
+    "maker": "TAMBRAN PHARMA",
+    "exp": "08/2031",
+    "code": "1309Q"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1654289566,
+   "code": "1309Q",
+   "first": null,
+   "read": "1369Q",
+   "observed": "NOT LISTED",
+   "ms": 2181,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ONDANSETRON INJECTI",
+    "maker": "NANDANI MEDICA",
+    "exp": "12/2026",
+    "code": "O4A12515"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1330878307,
+   "code": "O4A12515",
+   "first": null,
+   "read": "04A12515",
+   "observed": "NOT LISTED",
+   "ms": 1447,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GYL1300"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1150839302,
+   "code": "GYL1300",
+   "first": null,
+   "read": "GYL1300",
+   "observed": "RETRY",
+   "ms": 2222,
+   "score": 49,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 1
+  },
+  {
+   "item": {
+    "name": "AZITHROMYCIN TABLET",
+    "maker": "DUTCH FORMULAT",
+    "exp": "09/2026",
+    "code": "D75M"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 780294795,
+   "code": "D75M",
+   "first": null,
+   "read": "D7SM",
+   "observed": "NOT LISTED",
+   "ms": 1685,
+   "score": 0,
+   "correct": false,
+   "confidence": 75,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE GASRRO",
+    "maker": "NEXKEM PHARMAC",
+    "exp": "08/2031",
+    "code": "N22H004"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1484733304,
+   "code": "N22H004",
+   "first": null,
+   "read": "N22H064",
+   "observed": "NOT LISTED",
+   "ms": 1386,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "HEPARIN INJECTION I",
+    "maker": "DIVINE LABORAT",
+    "exp": "06/2025",
+    "code": "CPD143"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 401375032,
+   "code": "CPD143",
+   "first": null,
+   "read": "CPD143",
+   "observed": "NOT LISTED",
+   "ms": 2051,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM GLUCONATE I",
+    "maker": "MARTIN  BROWN ",
+    "exp": "08/2031",
+    "code": "MV24X3A"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1101425512,
+   "code": "MV24X3A",
+   "first": null,
+   "read": "MV24X3A",
+   "observed": "NOT LISTED",
+   "ms": 1958,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "DYCOTT HEALTHC",
+    "exp": "03/2026",
+    "code": "DYCM4M07"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 495397423,
+   "code": "DYCM4M07",
+   "first": null,
+   "read": "DYCM4MO7",
+   "observed": "NOT LISTED",
+   "ms": 1291,
+   "score": 0,
+   "correct": false,
+   "confidence": 80,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "IRON SUCROSE INJECT",
+    "maker": "SAI PARENTERAL",
+    "exp": "08/2031",
+    "code": "94R703"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1708372450,
+   "code": "94R703",
+   "first": null,
+   "read": "94R703",
+   "observed": "NOT LISTED",
+   "ms": 1123,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN AND POT",
+    "maker": "REXTUSE PHARMA",
+    "exp": "10/2026",
+    "code": "6UM241100A"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1590747866,
+   "code": "6UM241100A",
+   "first": null,
+   "read": "6UM241100A",
+   "observed": "NOT LISTED",
+   "ms": 1673,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ONDANSERTRON ORALLY",
+    "maker": "RIVPRA FORMULA",
+    "exp": "08/2031",
+    "code": "RAB4012"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1577492607,
+   "code": "RAB4012",
+   "first": null,
+   "read": "RAB4012",
+   "observed": "NOT LISTED",
+   "ms": 1392,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "OXCARBAZEPINE TABLE",
+    "maker": "BAJAJ HEALTHCA",
+    "exp": "08/2026",
+    "code": "OXF02L24"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 958977112,
+   "code": "OXF02L24",
+   "first": null,
+   "read": "O0XFO2L24",
+   "observed": "NOT LISTED",
+   "ms": 1737,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFPODOXIME PROXETI",
+    "maker": "SUNVIJ DRUGS P",
+    "exp": "08/2031",
+    "code": "GT2Y456"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1084776840,
+   "code": "GT2Y456",
+   "first": null,
+   "read": "GT2Y456",
+   "observed": "NOT LISTED",
+   "ms": 1657,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2026",
+    "code": "TDW1480C"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 507035343,
+   "code": "TDW1480C",
+   "first": null,
+   "read": "TDW1480C",
+   "observed": "NOT LISTED",
+   "ms": 1493,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE FOR IN",
+    "maker": "ANG LIFESCIENC",
+    "exp": "08/2031",
+    "code": "AA013VY6"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 381430504,
+   "code": "AA013VY6",
+   "first": null,
+   "read": "AA013VY6",
+   "observed": "NOT LISTED",
+   "ms": 1552,
+   "score": 0,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "MG23HH9"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 722790553,
+   "code": "MG23HH9",
+   "first": null,
+   "read": "MG23HH9",
+   "observed": "NOT LISTED",
+   "ms": 814,
+   "score": 0,
+   "correct": true,
+   "confidence": 83,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFPODOXIME DISPERS",
+    "maker": "XPERIA CREATIO",
+    "exp": "08/2031",
+    "code": "XC72H078C"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 238057144,
+   "code": "XC72H078C",
+   "first": null,
+   "read": "XC72H",
+   "observed": "NOT LISTED",
+   "ms": 1066,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "HAEMATINIC CAPSULES",
+    "maker": "MEDLEY PHARMAC",
+    "exp": "10/2026",
+    "code": "DX065L"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 142100856,
+   "code": "DX065L",
+   "first": null,
+   "read": "DX065L",
+   "observed": "NOT LISTED",
+   "ms": 1577,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AZITHROMYCIN TABLET",
+    "maker": "PARADOX PHARMA",
+    "exp": "08/2031",
+    "code": "AZRB41G010"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1620328475,
+   "code": "AZRB41G010",
+   "first": null,
+   "read": "AZRB41G010",
+   "observed": "NOT LISTED",
+   "ms": 1571,
+   "score": 0,
+   "correct": true,
+   "confidence": 77,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "ALIFECARE PHAR",
+    "exp": "06/2026",
+    "code": "ALP80D1"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1256786312,
+   "code": "ALP80D1",
+   "first": null,
+   "read": "ALP80D1",
+   "observed": "RETRY",
+   "ms": 830,
+   "score": 0,
+   "correct": true,
+   "confidence": 56,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "OXYTOCIN INJECTION ",
+    "maker": "SYSTOCHEM LABO",
+    "exp": "08/2031",
+    "code": "AOX2MB2"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 801033501,
+   "code": "AOX2MB2",
+   "first": null,
+   "read": "AOX2MB2",
+   "observed": "NOT LISTED",
+   "ms": 1251,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "COMPOUND SODIUM LAC",
+    "maker": "ACULIFE HEALTH",
+    "exp": "08/2027",
+    "code": "JI285476"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1888581389,
+   "code": "JI285476",
+   "first": null,
+   "read": "JI285476",
+   "observed": "NOT LISTED",
+   "ms": 1379,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SITAGLIPTIN  METFOR",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2031",
+    "code": "TW67R"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1282377905,
+   "code": "TW67R",
+   "first": null,
+   "read": "TW67R",
+   "observed": "NOT LISTED",
+   "ms": 1032,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN IP 40 M",
+    "maker": "SOHAM HEALHCAR",
+    "exp": "03/2026",
+    "code": "SH21F"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2094255829,
+   "code": "SH21F",
+   "first": null,
+   "read": "SH21F",
+   "observed": "NOT LISTED",
+   "ms": 766,
+   "score": 0,
+   "correct": true,
+   "confidence": 84,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM ASPARTATE C",
+    "maker": "OVERSEAS HEALT",
+    "exp": "08/2031",
+    "code": "CYF2107"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1548725366,
+   "code": "CYF2107",
+   "first": null,
+   "read": "CYF2167",
+   "observed": "NOT LISTED",
+   "ms": 1308,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ASCORBIC ACID INJEC",
+    "maker": "PAKSONS PHARMA",
+    "exp": "01/2027",
+    "code": "PFHL269"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 325664992,
+   "code": "PFHL269",
+   "first": null,
+   "read": "PFHL269",
+   "observed": "NOT LISTED",
+   "ms": 1933,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BETAMETHASONE SODIU",
+    "maker": "PAKSONS PHARMA",
+    "exp": "08/2031",
+    "code": "P24LH0R"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 50962513,
+   "code": "P24LH0R",
+   "first": null,
+   "read": "P24LHOR",
+   "observed": "NOT LISTED",
+   "ms": 1533,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFIXIME AND LACTIC",
+    "maker": "MAXCEL LIFE CA",
+    "exp": "10/2026",
+    "code": "CFL2411SN1"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1395699600,
+   "code": "CFL2411SN1",
+   "first": null,
+   "read": "CFL2411SN1",
+   "observed": "NOT LISTED",
+   "ms": 939,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "08/2031",
+    "code": "230519NZ"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1106124764,
+   "code": "230519NZ",
+   "first": null,
+   "read": "236519NZ",
+   "observed": "NOT LISTED",
+   "ms": 989,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TRANEXAMIC ACID INJ",
+    "maker": "ZEE LABORATORI",
+    "exp": "01/2026",
+    "code": "ZPV185"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1758570146,
+   "code": "ZPV185",
+   "first": null,
+   "read": "ZPV185",
+   "observed": "NOT LISTED",
+   "ms": 972,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "GT21F16"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 160407687,
+   "code": "GT21F16",
+   "first": null,
+   "read": "GT21F16",
+   "observed": "NOT LISTED",
+   "ms": 1350,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "OFLOXACIN TABLETS I",
+    "maker": "DUTCH FORMULAT",
+    "exp": "09/2026",
+    "code": "GL5L"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1984271293,
+   "code": "GL5L",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 836,
+   "score": 0,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN AND POT",
+    "maker": "PUSHKAR PHARMA",
+    "exp": "08/2031",
+    "code": "A6PJ38A"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1948364446,
+   "code": "A6PJ38A",
+   "first": null,
+   "read": "A6PJ38A",
+   "observed": "NOT LISTED",
+   "ms": 1436,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BUPIVACAINE HYDROCH",
+    "maker": "RADIANT PARENT",
+    "exp": "08/2026",
+    "code": "17D24008"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 229683805,
+   "code": "17D24008",
+   "first": null,
+   "read": "17D24008",
+   "observed": "NOT LISTED",
+   "ms": 1747,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "PASCHIM BANGA ",
+    "exp": "08/2031",
+    "code": "W1BF2K54"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 816721230,
+   "code": "W1BF2K54",
+   "first": null,
+   "read": "W1B",
+   "observed": "RETRY",
+   "ms": 1019,
+   "score": 0,
+   "correct": false,
+   "confidence": 81,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SITAGLIPTIN  METFOR",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2026",
+    "code": "T2H66"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 409143026,
+   "code": "T2H66",
+   "first": null,
+   "read": "T2H66",
+   "observed": "NOT LISTED",
+   "ms": 883,
+   "score": 0,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "3 SODIUM CHLORIDE I",
+    "maker": "INVEN PHARMACE",
+    "exp": "08/2031",
+    "code": "G65B01P"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1329927794,
+   "code": "G65B01P",
+   "first": null,
+   "read": "G65BO1P",
+   "observed": "NOT LISTED",
+   "ms": 954,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE GASTRO",
+    "maker": "MANCARE LABORA",
+    "exp": "07/2026",
+    "code": "MDD40578"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 705246529,
+   "code": "MDD40578",
+   "first": null,
+   "read": "MDD40578",
+   "observed": "NOT LISTED",
+   "ms": 1741,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "QT61302"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 87968350,
+   "code": "QT61302",
+   "first": null,
+   "read": "QT61302",
+   "observed": "NOT LISTED",
+   "ms": 1833,
+   "score": 0,
+   "correct": true,
+   "confidence": 80,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN BCOMPLEX WI",
+    "maker": "JACKSON LABORA",
+    "exp": "10/2026",
+    "code": "C39N5"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 566969874,
+   "code": "C39N5",
+   "first": null,
+   "read": "C39NS",
+   "observed": "NOT LISTED",
+   "ms": 1090,
+   "score": 0,
+   "correct": false,
+   "confidence": 68,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "G4L1Q04"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 2137407351,
+   "code": "G4L1Q04",
+   "first": null,
+   "read": "G4L1QE4",
+   "observed": "NOT LISTED",
+   "ms": 2066,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CLOTRIMAZOLE EAR DR",
+    "maker": "PUSHKAR PHARMA",
+    "exp": "07/2026",
+    "code": "TZT214A"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1138762948,
+   "code": "TZT214A",
+   "first": null,
+   "read": "TZT214A",
+   "observed": "NOT LISTED",
+   "ms": 2262,
+   "score": 0,
+   "correct": true,
+   "confidence": 94,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "INFUSION SETNV",
+    "maker": "MEDIVISION HEA",
+    "exp": "08/2031",
+    "code": "KN07D"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1363045688,
+   "code": "KN07D",
+   "first": null,
+   "read": "KNO7D",
+   "observed": "NOT LISTED",
+   "ms": 1223,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DEXAMETHASONE SODIU",
+    "maker": "ZYDUS HEALTHCA",
+    "exp": "11/2025",
+    "code": "NL00Q26"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1130545741,
+   "code": "NL00Q26",
+   "first": null,
+   "read": "NLOOQ26",
+   "observed": "RETRY",
+   "ms": 1529,
+   "score": 0,
+   "correct": false,
+   "confidence": 46,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "MULTIPLE ELECTROLYT",
+    "maker": "SHREE KRISHNAK",
+    "exp": "08/2031",
+    "code": "1527G21S"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 736471550,
+   "code": "1527G21S",
+   "first": null,
+   "read": "1527G21S",
+   "observed": "NOT LISTED",
+   "ms": 2401,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMPICILLIN SODIUM I",
+    "maker": "T  G MEDICARE ",
+    "exp": "07/2025",
+    "code": "TGDI082G19L4"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 563613106,
+   "code": "TGDI082G19L4",
+   "first": null,
+   "read": "TGDIO82G19L4",
+   "observed": "NOT LISTED",
+   "ms": 2251,
+   "score": 0,
+   "correct": false,
+   "confidence": 86,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMOXYCILLIN AND POT",
+    "maker": "PARADOX PHARMA",
+    "exp": "08/2031",
+    "code": "PG24060L1"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 325304432,
+   "code": "PG24060L1",
+   "first": null,
+   "read": "PG24060L1",
+   "observed": "NOT LISTED",
+   "ms": 3309,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RIFAMPICIN ISONIAZI",
+    "maker": "CENTURION REME",
+    "exp": "06/2026",
+    "code": "TL8200U8"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 734133821,
+   "code": "TL8200U8",
+   "first": null,
+   "read": "TL8200U8",
+   "observed": "NOT LISTED",
+   "ms": 2347,
+   "score": 0,
+   "correct": true,
+   "confidence": 84,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "IRON SUCROSE INJECT",
+    "maker": "SAI PARENTERAL",
+    "exp": "08/2031",
+    "code": "2GRS0S"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 872385922,
+   "code": "2GRS0S",
+   "first": null,
+   "read": "2GRS6S",
+   "observed": "NOT LISTED",
+   "ms": 2730,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SUCRALFATE  OXETACA",
+    "maker": "TIDAL LABORATO",
+    "exp": "12/2026",
+    "code": "RRUS02501"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 695889728,
+   "code": "RRUS02501",
+   "first": null,
+   "read": "RRUS02501",
+   "observed": "NOT LISTED",
+   "ms": 3415,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "GLIPIZIDE  METFORMI",
+    "maker": "ZEE LABORATORI",
+    "exp": "08/2031",
+    "code": "Z24J91"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 363459936,
+   "code": "Z24J91",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 2636,
+   "score": 0,
+   "correct": false,
+   "confidence": 72,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TENELIGLIPTIN  METF",
+    "maker": "ASTONEA LABS P",
+    "exp": "02/2026",
+    "code": "AOT24H80B"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 439451878,
+   "code": "AOT24H80B",
+   "first": null,
+   "read": "AOT24H808",
+   "observed": "RETRY",
+   "ms": 2587,
+   "score": 0,
+   "correct": false,
+   "confidence": 56,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL INTRAVE",
+    "maker": "DJ LABORATORIE",
+    "exp": "08/2031",
+    "code": "EJ5BR26"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 851544839,
+   "code": "EJ5BR26",
+   "first": null,
+   "read": "EJ5BR26",
+   "observed": "NOT LISTED",
+   "ms": 1616,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "5L2S9B"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1060906862,
+   "code": "5L2S9B",
+   "first": null,
+   "read": "5L2S9B",
+   "observed": "NOT LISTED",
+   "ms": 1088,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE FOR IN",
+    "maker": "ANG LIFESCIENC",
+    "exp": "08/2031",
+    "code": "CBAJ8GYR"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 2147029767,
+   "code": "CBAJ8GYR",
+   "first": null,
+   "read": "CBAJ8SGYR",
+   "observed": "NOT LISTED",
+   "ms": 1695,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SILDENAFIL CITRATE ",
+    "maker": "MS BANSON PHAR",
+    "exp": "01/2028",
+    "code": "NM7A6"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1722675839,
+   "code": "NM7A6",
+   "first": null,
+   "read": "NM7A6",
+   "observed": "NOT LISTED",
+   "ms": 1441,
+   "score": 0,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DOBUTAMINE HYDROCHL",
+    "maker": "NANDANI MEDICA",
+    "exp": "08/2031",
+    "code": "3LX3UZEB"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 964426973,
+   "code": "3LX3UZEB",
+   "first": null,
+   "read": "3LX3UZEB",
+   "observed": "NOT LISTED",
+   "ms": 1116,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "AXSR82NJXY"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 886146841,
+   "code": "AXSR82NJXY",
+   "first": null,
+   "read": "AXSR82NJXY",
+   "observed": "NOT LISTED",
+   "ms": 1422,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DOCETAXEL ANHYDROUS",
+    "maker": "SANGHAI JINHE ",
+    "exp": "08/2031",
+    "code": "6UVHU8TMGWSB"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1583420300,
+   "code": "6UVHU8TMGWSB",
+   "first": null,
+   "read": "6UVHUSTMGWSB",
+   "observed": "NOT LISTED",
+   "ms": 1102,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BUPIVACAINE HYDROCH",
+    "maker": "THEMIS MEDICAR",
+    "exp": "10/2026",
+    "code": "KX8KDXMD"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1473013446,
+   "code": "KX8KDXMD",
+   "first": null,
+   "read": "KX8KDXMD",
+   "observed": "NOT LISTED",
+   "ms": 1659,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ACECLOFENAC  PARACE",
+    "maker": "PROCHEM PHARMA",
+    "exp": "08/2031",
+    "code": "4UMXCD7"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 548338845,
+   "code": "4UMXCD7",
+   "first": null,
+   "read": "4UMXCD7",
+   "observed": "NOT LISTED",
+   "ms": 1391,
+   "score": 0,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABERPAZOLE EC  DOM",
+    "maker": "SUNVIJ DRUGS P",
+    "exp": "09/2027",
+    "code": "UDK7EBU"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1307692237,
+   "code": "UDK7EBU",
+   "first": null,
+   "read": "UDK7EBU",
+   "observed": "NOT LISTED",
+   "ms": 1381,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2031",
+    "code": "5HVS5D6U"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 2032856492,
+   "code": "5HVS5D6U",
+   "first": null,
+   "read": "5HVSS5D6U",
+   "observed": "NOT LISTED",
+   "ms": 1916,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "G5KWJYT"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1901421085,
+   "code": "G5KWJYT",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1344,
+   "score": 0,
+   "correct": false,
+   "confidence": 80,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "08/2031",
+    "code": "HUUECSLL"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 2140726972,
+   "code": "HUUECSLL",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1182,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "XW7SDT3"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1935875949,
+   "code": "XW7SDT3",
+   "first": null,
+   "read": "XW7SDT3",
+   "observed": "NOT LISTED",
+   "ms": 1426,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL 250 MG ",
+    "maker": "IPCA LABORATOR",
+    "exp": "08/2031",
+    "code": "65MKYRVTRG"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 704009256,
+   "code": "65MKYRVTRG",
+   "first": null,
+   "read": "65MKYRVTRG",
+   "observed": "NOT LISTED",
+   "ms": 1580,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "52JQYDH"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1929976710,
+   "code": "52JQYDH",
+   "first": null,
+   "read": "52JQYDH",
+   "observed": "NOT LISTED",
+   "ms": 1051,
+   "score": 0,
+   "correct": true,
+   "confidence": 78,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "08/2031",
+    "code": "V49UWHH7"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1409294072,
+   "code": "V49UWHH7",
+   "first": null,
+   "read": "V49UWHH7",
+   "observed": "NOT LISTED",
+   "ms": 1044,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "FLUCONAZOLE TABLETS",
+    "maker": "SPEN FORMULATI",
+    "exp": "12/2025",
+    "code": "JN84SJ9Q"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 2058322843,
+   "code": "JN84SJ9Q",
+   "first": null,
+   "read": "JN84SJ9Q",
+   "observed": "NOT LISTED",
+   "ms": 1415,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "LEVAMISOLE  OXYCLOZ",
+    "maker": "EVENTS CORPORA",
+    "exp": "08/2031",
+    "code": "V35CM6WWG"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1580391282,
+   "code": "V35CM6WWG",
+   "first": null,
+   "read": "V35CM",
+   "observed": "NOT LISTED",
+   "ms": 1166,
+   "score": 0,
+   "correct": false,
+   "confidence": 78,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMIKACIN SULPHATE I",
+    "maker": "INMAC LABORATO",
+    "exp": "10/2026",
+    "code": "3KEFWUA"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1576365048,
+   "code": "3KEFWUA",
+   "first": null,
+   "read": "3KEFWUA",
+   "observed": "NOT LISTED",
+   "ms": 899,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TRANEXAMIC ACID TAB",
+    "maker": "MACLEODS PHARM",
+    "exp": "08/2031",
+    "code": "J5C2HK3PK"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1436260210,
+   "code": "J5C2HK3PK",
+   "first": null,
+   "read": "JSC2HK3PK",
+   "observed": "NOT LISTED",
+   "ms": 1240,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE GASTRO",
+    "maker": "PARADOX PHARMA",
+    "exp": "12/2026",
+    "code": "A5PWLALLU"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 481901581,
+   "code": "A5PWLALLU",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1408,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DICYCLOMINE HYDROCH",
+    "maker": "OM BIOMEDIC PV",
+    "exp": "08/2031",
+    "code": "2FD2E7"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 398895208,
+   "code": "2FD2E7",
+   "first": null,
+   "read": "2FD2E7",
+   "observed": "NOT LISTED",
+   "ms": 1282,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "OFLOXACIN AND ORNID",
+    "maker": "DUTCH FORMULAT",
+    "exp": "11/2026",
+    "code": "3X844"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2134207994,
+   "code": "3X844",
+   "first": null,
+   "read": "3X844",
+   "observed": "NOT LISTED",
+   "ms": 919,
+   "score": 0,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM  VITAMIN D3",
+    "maker": "SUNLIFE SCIENC",
+    "exp": "08/2031",
+    "code": "CZXAA32"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1015691425,
+   "code": "CZXAA32",
+   "first": null,
+   "read": "CZXAA32",
+   "observed": "NOT LISTED",
+   "ms": 984,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2025",
+    "code": "V8LK5WT"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 101740769,
+   "code": "V8LK5WT",
+   "first": null,
+   "read": "V8SLKSWT",
+   "observed": "NOT LISTED",
+   "ms": 1044,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SPORLAC TABLETS TAB",
+    "maker": "JB CHEMICALS  ",
+    "exp": "08/2031",
+    "code": "AJKDKNNG"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1461488560,
+   "code": "AJKDKNNG",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1061,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "FOSFOMYCIN PHENYL E",
+    "maker": "SHAYAMG QINJIA",
+    "exp": "09/2026",
+    "code": "H6LZM6JZ"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 509688974,
+   "code": "H6LZM6JZ",
+   "first": null,
+   "read": "H6LZM6JZ",
+   "observed": "NOT LISTED",
+   "ms": 958,
+   "score": 0,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METRONIDAZOLE TABLE",
+    "maker": "MARTIN  BROWN ",
+    "exp": "08/2031",
+    "code": "TMTW5NU"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 421972610,
+   "code": "TMTW5NU",
+   "first": null,
+   "read": "TMTWS5NU",
+   "observed": "NOT LISTED",
+   "ms": 1169,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METHYLCOBALAMIN 150",
+    "maker": "JANYA BIOCARE ",
+    "exp": "01/2026",
+    "code": "UR7E9DQT"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1327024187,
+   "code": "UR7E9DQT",
+   "first": null,
+   "read": "UR7E9DQT",
+   "observed": "NOT LISTED",
+   "ms": 1173,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METHYCOBALAMIN CALC",
+    "maker": "HEALTHWISE PHA",
+    "exp": "08/2031",
+    "code": "RFX5SCHLJ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 778817341,
+   "code": "RFX5SCHLJ",
+   "first": null,
+   "read": "RFXS5SCHLJ",
+   "observed": "NOT LISTED",
+   "ms": 1700,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METRONIDAZOLE TABLE",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "04/2027",
+    "code": "P3PSLDS"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 398096624,
+   "code": "P3PSLDS",
+   "first": null,
+   "read": "P3PSLDS",
+   "observed": "NOT LISTED",
+   "ms": 1112,
+   "score": 0,
+   "correct": true,
+   "confidence": 79,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE SODIUM",
+    "maker": "VELLINTON HEAL",
+    "exp": "08/2031",
+    "code": "LBRBXE6S"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1844508246,
+   "code": "LBRBXE6S",
+   "first": null,
+   "read": "LBRBXE6S",
+   "observed": "NOT LISTED",
+   "ms": 1184,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "YBH63AECL7"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 546359497,
+   "code": "YBH63AECL7",
+   "first": null,
+   "read": "YBH63AECL7",
+   "observed": "NOT LISTED",
+   "ms": 1394,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN  HYDROC",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2031",
+    "code": "HCQC9S"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1274175526,
+   "code": "HCQC9S",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1253,
+   "score": 0,
+   "correct": false,
+   "confidence": 85,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BUPRENORPHIN INJECT",
+    "maker": "COOPER PHARMA ",
+    "exp": "10/2028",
+    "code": "JQD2RGG"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 951052927,
+   "code": "JQD2RGG",
+   "first": null,
+   "read": "JQD2RGG",
+   "observed": "NOT LISTED",
+   "ms": 971,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "VISION PARENTA",
+    "exp": "08/2031",
+    "code": "6H3K42XS2S"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1492697992,
+   "code": "6H3K42XS2S",
+   "first": null,
+   "read": "6H3K42XS2S",
+   "observed": "NOT LISTED",
+   "ms": 948,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "PR9V7CL"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1143756649,
+   "code": "PR9V7CL",
+   "first": null,
+   "read": "PR9V7CL",
+   "observed": "NOT LISTED",
+   "ms": 1108,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "08/2031",
+    "code": "4B3NYAVZ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 318762106,
+   "code": "4B3NYAVZ",
+   "first": null,
+   "read": "4B3NYAVZ",
+   "observed": "NOT LISTED",
+   "ms": 1468,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BUPRENORPHINE INJEC",
+    "maker": "INDUS PHARMA P",
+    "exp": "05/2026",
+    "code": "ZJZ6VF2NA"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2041362450,
+   "code": "ZJZ6VF2NA",
+   "first": null,
+   "read": "ZJZ6VF2NA",
+   "observed": "NOT LISTED",
+   "ms": 1403,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2031",
+    "code": "F9Y48SU7"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1747563967,
+   "code": "F9Y48SU7",
+   "first": null,
+   "read": "F9Y48SU7",
+   "observed": "NOT LISTED",
+   "ms": 1233,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "KETOCONAZOLE  ZINC ",
+    "maker": "OM SAI PHARMA ",
+    "exp": "02/2027",
+    "code": "3DBC54VQ"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1561589533,
+   "code": "3DBC54VQ",
+   "first": null,
+   "read": "3DBC54VQ",
+   "observed": "NOT LISTED",
+   "ms": 1519,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PANTOPRAZOLE FOR IN",
+    "maker": "ANG LIFESCIENC",
+    "exp": "08/2031",
+    "code": "WSTHCU5M"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1473034172,
+   "code": "WSTHCU5M",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1879,
+   "score": 0,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DEXAMETHASONE SODIU",
+    "maker": "PAKSONS PHARMA",
+    "exp": "11/2026",
+    "code": "DQE2MNQ"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1555446070,
+   "code": "DQE2MNQ",
+   "first": null,
+   "read": "DQE2MNQ",
+   "observed": "NOT LISTED",
+   "ms": 1751,
+   "score": 0,
+   "correct": true,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ADRENALINE BITARTRA",
+    "maker": "PAKSONS PHARMA",
+    "exp": "08/2031",
+    "code": "CDSR3VW"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 162184478,
+   "code": "CDSR3VW",
+   "first": null,
+   "read": "CDSR3VW",
+   "observed": "NOT LISTED",
+   "ms": 3702,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFIXIME TABLETS IP",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "05/2026",
+    "code": "A9PFDLL"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 215546965,
+   "code": "A9PFDLL",
+   "first": null,
+   "read": "A9PFDLL",
+   "observed": "NOT LISTED",
+   "ms": 2658,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ONDANSETRON INJECTI",
+    "maker": "PAKSONS PHARMA",
+    "exp": "08/2031",
+    "code": "ZNH6C6F"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1715428197,
+   "code": "ZNH6C6F",
+   "first": null,
+   "read": "ZNH6C6F",
+   "observed": "NOT LISTED",
+   "ms": 1834,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "GENTAMICIN INJECTIO",
+    "maker": "PAKSONS PHARMA",
+    "exp": "11/2026",
+    "code": "DB5GARE"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1163191735,
+   "code": "DB5GARE",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1286,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "COLESTYRAMINE BP",
+    "maker": "PHAEX POLYMERS",
+    "exp": "08/2031",
+    "code": "MJMW7LJBEZ"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1118662814,
+   "code": "MJMW7LJBEZ",
+   "first": null,
+   "read": "MJMW7LJBEZ",
+   "observed": "NOT LISTED",
+   "ms": 1279,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "NIMESULIDE  PARACET",
+    "maker": "PROPHARMA CARE",
+    "exp": "12/2026",
+    "code": "P3BUYEK"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 342445271,
+   "code": "P3BUYEK",
+   "first": null,
+   "read": "P3BUYEK",
+   "observed": "NOT LISTED",
+   "ms": 1073,
+   "score": 0,
+   "correct": true,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EG PHARMACEUTI",
+    "exp": "08/2031",
+    "code": "9789XLQZ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1018139311,
+   "code": "9789XLQZ",
+   "first": null,
+   "read": "9789XLQZ",
+   "observed": "NOT LISTED",
+   "ms": 991,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "FXRW5SV"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2037995190,
+   "code": "FXRW5SV",
+   "first": null,
+   "read": "FXRWS5SV",
+   "observed": "RETRY",
+   "ms": 890,
+   "score": 0,
+   "correct": false,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ONDANSETRON ORAL SO",
+    "maker": "WINGS BIOTECH ",
+    "exp": "08/2031",
+    "code": "U6ZTLZ6C"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 191257704,
+   "code": "U6ZTLZ6C",
+   "first": null,
+   "read": "U6ZTLZ6C",
+   "observed": "NOT LISTED",
+   "ms": 801,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "HEALERS LAB UN",
+    "exp": "12/2026",
+    "code": "HC8GNM"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1066832202,
+   "code": "HC8GNM",
+   "first": null,
+   "read": "HC8GNM",
+   "observed": "NOT LISTED",
+   "ms": 927,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "METHYLCOBALAMIN INJ",
+    "maker": "ARION HEALTHCA",
+    "exp": "08/2031",
+    "code": "REYDBG"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 626315429,
+   "code": "REYDBG",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1130,
+   "score": 0,
+   "correct": false,
+   "confidence": 82,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM POLYSTYRENE ",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "5DMGWZNW5U"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 470858455,
+   "code": "5DMGWZNW5U",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 775,
+   "score": 0,
+   "correct": false,
+   "confidence": 85,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PIOGLITAZONE HYDROC",
+    "maker": "MEDLEY PHARMAC",
+    "exp": "08/2031",
+    "code": "HJVXTU"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 2002966526,
+   "code": "HJVXTU",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 753,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "IRON SUCROSE INJECT",
+    "maker": "SAI PARENTERAL",
+    "exp": "11/2026",
+    "code": "SGJTYC"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 456513160,
+   "code": "SGJTYC",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 875,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AZITHROMYCIN TABLET",
+    "maker": "APPLE FORMULAT",
+    "exp": "08/2031",
+    "code": "6B9TPP8"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 262412388,
+   "code": "6B9TPP8",
+   "first": null,
+   "read": "6B9TPP",
+   "observed": "NOT LISTED",
+   "ms": 1014,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "07/2026",
+    "code": "GVEQGGF"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1837037746,
+   "code": "GVEQGGF",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 823,
+   "score": 0,
+   "correct": false,
+   "confidence": 70,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "BETAHISTINE DIHYDRO",
+    "maker": "CMG BIOTECH PV",
+    "exp": "08/2031",
+    "code": "DBF7S6BHYH6"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1833624387,
+   "code": "DBF7S6BHYH6",
+   "first": null,
+   "read": "DBF7S6BHYH6",
+   "observed": "NOT LISTED",
+   "ms": 1231,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DISPOSABLE SYRINGES",
+    "maker": "MS HINDUSTAN U",
+    "exp": "10/2027",
+    "code": "AR7GTKGYEN"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 282814859,
+   "code": "AR7GTKGYEN",
+   "first": null,
+   "read": "AR7GTKGYEN",
+   "observed": "NOT LISTED",
+   "ms": 1325,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULBACTAM SODIUM ST",
+    "maker": "REYOUNG PHARMA",
+    "exp": "08/2031",
+    "code": "AS92WZLQ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1971755218,
+   "code": "AS92WZLQ",
+   "first": null,
+   "read": "AS92WZLQ",
+   "observed": "NOT LISTED",
+   "ms": 1280,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CHOLESTYRAMINE RESI",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "WXMHAX7TFL"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 104357694,
+   "code": "WXMHAX7TFL",
+   "first": null,
+   "read": "WXMHAX7TFL",
+   "observed": "NOT LISTED",
+   "ms": 892,
+   "score": 0,
+   "correct": true,
+   "confidence": 86,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "045  WV SODIUM CHLO",
+    "maker": "SWAROOP PHARMA",
+    "exp": "08/2031",
+    "code": "DUGCNZ"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1789280455,
+   "code": "DUGCNZ",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1114,
+   "score": 0,
+   "correct": false,
+   "confidence": 87,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN TABLE",
+    "maker": "CADILA PHARMAC",
+    "exp": "01/2027",
+    "code": "8GTL7K5"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1658187535,
+   "code": "8GTL7K5",
+   "first": null,
+   "read": "8GTL7KS",
+   "observed": "NOT LISTED",
+   "ms": 1544,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "08/2031",
+    "code": "L9YN87D"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 436241164,
+   "code": "L9YN87D",
+   "first": null,
+   "read": "L9YN87D",
+   "observed": "NOT LISTED",
+   "ms": 1506,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ALBENDAZOLE TABLETS",
+    "maker": "AFFY PARENTERA",
+    "exp": "06/2027",
+    "code": "Q28SBFN4"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1181770197,
+   "code": "Q28SBFN4",
+   "first": null,
+   "read": "Q28SBFN4",
+   "observed": "NOT LISTED",
+   "ms": 3071,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "GLIMEPIRIDE TABLETS",
+    "maker": "KARNATAKA ANTI",
+    "exp": "08/2031",
+    "code": "ENFDSEDM"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 549955861,
+   "code": "ENFDSEDM",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 3994,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "PARACETAMOL TABLET ",
+    "maker": "KARNATAKA ANTI",
+    "exp": "11/2026",
+    "code": "5BDF8G"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1704191300,
+   "code": "5BDF8G",
+   "first": null,
+   "read": "5BDF8G",
+   "observed": "NOT LISTED",
+   "ms": 1931,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "DQSMZJ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 75572918,
+   "code": "DQSMZJ",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 2674,
+   "score": 0,
+   "correct": false,
+   "confidence": 90,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "DC9VP6"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 66814049,
+   "code": "DC9VP6",
+   "first": null,
+   "read": "DC9VP6",
+   "observed": "NOT LISTED",
+   "ms": 1116,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CEFTRIAXONE AND SUL",
+    "maker": "MMG HEALTHCARE",
+    "exp": "08/2031",
+    "code": "M9UT95D"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 772351652,
+   "code": "M9UT95D",
+   "first": null,
+   "read": "M9OUT9SD",
+   "observed": "NOT LISTED",
+   "ms": 965,
+   "score": 0,
+   "correct": false,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "PMPFDE"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 302192791,
+   "code": "PMPFDE",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1674,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SULPHAMETHOXAZOLE A",
+    "maker": "MAYASHA LIFESC",
+    "exp": "08/2031",
+    "code": "QUWHJ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1605790031,
+   "code": "QUWHJ",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1384,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "SIGNOVA HEALTH",
+    "exp": "03/2027",
+    "code": "V2A6R2E96"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1885410870,
+   "code": "V2A6R2E96",
+   "first": null,
+   "read": "V2AGR2E96",
+   "observed": "RETRY",
+   "ms": 1417,
+   "score": 0,
+   "correct": false,
+   "confidence": 53,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "NX54YSH"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 254642637,
+   "code": "NX54YSH",
+   "first": null,
+   "read": "NX54YSH",
+   "observed": "NOT LISTED",
+   "ms": 1295,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "GENTAMICIN INJECTIO",
+    "maker": "REGAIN LABORAT",
+    "exp": "06/2026",
+    "code": "L6FXERR"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1579036349,
+   "code": "L6FXERR",
+   "first": null,
+   "read": "L6FXERR",
+   "observed": "NOT LISTED",
+   "ms": 1688,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "AMIKACIN SULPHATE I",
+    "maker": "SAI PARENTERAL",
+    "exp": "08/2031",
+    "code": "P6PAQF"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 727137867,
+   "code": "P6PAQF",
+   "first": null,
+   "read": "P6PAQF",
+   "observed": "NOT LISTED",
+   "ms": 1034,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN TABLE",
+    "maker": "NESTOR PHARMAC",
+    "exp": "06/2026",
+    "code": "3A9SJK"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 388652450,
+   "code": "3A9SJK",
+   "first": null,
+   "read": "3A9SJK",
+   "observed": "NOT LISTED",
+   "ms": 1406,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ENZOX LIQUID DIGEST",
+    "maker": "TIDAL LABORATO",
+    "exp": "08/2031",
+    "code": "68F9SZCP9"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 1372608090,
+   "code": "68F9SZCP9",
+   "first": null,
+   "read": "68F9SZCP9",
+   "observed": "NOT LISTED",
+   "ms": 1501,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "10/2026",
+    "code": "SFGBAU"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 249058674,
+   "code": "SFGBAU",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1379,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ACECLOFENAC TABLETS",
+    "maker": "ZEST PHARAMA 2",
+    "exp": "08/2031",
+    "code": "PBY7M"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 810848679,
+   "code": "PBY7M",
+   "first": null,
+   "read": "PBY7M",
+   "observed": "NOT LISTED",
+   "ms": 2151,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "DOXYCYCLINE CAPSULE",
+    "maker": "BOCHEM HEALTHC",
+    "exp": "04/2026",
+    "code": "SU3FV8V"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 94888447,
+   "code": "SU3FV8V",
+   "first": null,
+   "read": "SU3FV8V",
+   "observed": "NOT LISTED",
+   "ms": 1315,
+   "score": 0,
+   "correct": true,
+   "confidence": 88,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "FEXOFENADINE TABLET",
+    "maker": "JACKSON LABORA",
+    "exp": "08/2031",
+    "code": "DEZH4"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 2094457815,
+   "code": "DEZH4",
+   "first": null,
+   "read": "DEZH4",
+   "observed": "NOT LISTED",
+   "ms": 1637,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "RABEPRAZOLE SODIUM ",
+    "maker": "ATHENS LIFE SC",
+    "exp": "08/2025",
+    "code": "VBZ6BT9UY"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 156672350,
+   "code": "VBZ6BT9UY",
+   "first": null,
+   "read": "VBZ6BT9UY",
+   "observed": "NOT LISTED",
+   "ms": 1238,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ADRENALINE INJECTIO",
+    "maker": "ASTER MEDICINE",
+    "exp": "08/2031",
+    "code": "SGCF"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 839148966,
+   "code": "SGCF",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1622,
+   "score": 0,
+   "correct": false,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "RK7QEKL"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 2070725485,
+   "code": "RK7QEKL",
+   "first": null,
+   "read": "RK7QEXL",
+   "observed": "RETRY",
+   "ms": 1181,
+   "score": 0,
+   "correct": false,
+   "confidence": 55,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "EGPHARMACEUTIC",
+    "exp": "08/2031",
+    "code": "B7BHMRSJ"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 803010963,
+   "code": "B7BHMRSJ",
+   "first": null,
+   "read": "B7BHMRSJ",
+   "observed": "NOT LISTED",
+   "ms": 1283,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "COLESTYRAMINE EP",
+    "maker": "PHAEX POLYMERS",
+    "exp": "07/2029",
+    "code": "V4Q7YW6D9R"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 111146238,
+   "code": "V4Q7YW6D9R",
+   "first": null,
+   "read": "V4Q7YW6D9R",
+   "observed": "NOT LISTED",
+   "ms": 1385,
+   "score": 0,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "SODIUM CHLORIDE INJ",
+    "maker": "CAPTAB BIOTEC ",
+    "exp": "08/2031",
+    "code": "5DXHLR"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1765965703,
+   "code": "5DXHLR",
+   "first": null,
+   "read": "5DXHLR",
+   "observed": "NOT LISTED",
+   "ms": 1065,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ALBENDAZOLE TABLETS",
+    "maker": "LIFE MAX CANCE",
+    "exp": "08/2026",
+    "code": "NLHDD5ANX"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1588738766,
+   "code": "NLHDD5ANX",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1827,
+   "score": 0,
+   "correct": false,
+   "confidence": 61,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "08/2031",
+    "code": "6F8B26H"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 731975877,
+   "code": "6F8B26H",
+   "first": null,
+   "read": "6F8B26H",
+   "observed": "NOT LISTED",
+   "ms": 1267,
+   "score": 0,
+   "correct": true,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "VITAMIN C INJECTION",
+    "maker": "VIDIT HEALTHCA",
+    "exp": "07/2026",
+    "code": "H3LZK3ZQ4"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 1150621182,
+   "code": "H3LZK3ZQ4",
+   "first": null,
+   "read": "H3LZK3ZQ4",
+   "observed": "NOT LISTED",
+   "ms": 1149,
+   "score": 0,
+   "correct": true,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CARBOXYMETHYL CELLU",
+    "maker": "MARTIN  BROWN ",
+    "exp": "08/2031",
+    "code": "S8YASVP"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 539019191,
+   "code": "S8YASVP",
+   "first": null,
+   "read": "S8YASVP",
+   "observed": "NOT LISTED",
+   "ms": 1157,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "ZINC SULPHATE DISPE",
+    "maker": "LIFE MAX CANCE",
+    "exp": "06/2026",
+    "code": "PKLM9TJRV"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1329912019,
+   "code": "PKLM9TJRV",
+   "first": null,
+   "read": "PKLM9TJRV",
+   "observed": "RETRY",
+   "ms": 1151,
+   "score": 0,
+   "correct": true,
+   "confidence": 61,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CIPROFLOXACIN INJEC",
+    "maker": "OTSUKA PHARMAC",
+    "exp": "08/2031",
+    "code": "BV9LNFE"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 394136544,
+   "code": "BV9LNFE",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1368,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM CARBONATE 5",
+    "maker": "GIDSHA PHARMAC",
+    "exp": "11/2026",
+    "code": "NN56ERV"
+   },
+   "listed": false,
+   "style": "clean",
+   "seed": 371581512,
+   "code": "NN56ERV",
+   "first": null,
+   "read": "NNS6ERV",
+   "observed": "NOT LISTED",
+   "ms": 1343,
+   "score": 0,
+   "correct": false,
+   "confidence": 91,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "TELMISARTAN TABLETS",
+    "maker": "SWISS GARNIER ",
+    "exp": "08/2031",
+    "code": "KS4W3M2UJ"
+   },
+   "listed": false,
+   "style": "glare",
+   "seed": 1011066489,
+   "code": "KS4W3M2UJ",
+   "first": null,
+   "read": "KS4W3M2UJ",
+   "observed": "NOT LISTED",
+   "ms": 1462,
+   "score": 0,
+   "correct": true,
+   "confidence": 89,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "CALCIUM  VITAMIN D3",
+    "maker": "QUEST LABORATO",
+    "exp": "10/2026",
+    "code": "GHQMRMZ"
+   },
+   "listed": false,
+   "style": "blur",
+   "seed": 1048765977,
+   "code": "GHQMRMZ",
+   "first": null,
+   "read": "",
+   "observed": "RETRY",
+   "ms": 1090,
+   "score": 0,
+   "correct": false,
+   "confidence": 93,
+   "baseline": 0
+  },
+  {
+   "item": {
+    "name": "LEVETIRACETAM TABLE",
+    "maker": "LIFE MAX CANCE",
+    "exp": "08/2031",
+    "code": "JNKNXG7PF"
+   },
+   "listed": false,
+   "style": "dot",
+   "seed": 539182686,
+   "code": "JNKNXG7PF",
+   "first": null,
+   "read": "JNKNXG7PF",
+   "observed": "NOT LISTED",
+   "ms": 1212,
+   "score": 0,
+   "correct": true,
+   "confidence": 92,
+   "baseline": 0
+  }
+ ],
+ "chromium": "138.0.7204.0"
+}

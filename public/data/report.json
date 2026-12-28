@@ -1,0 +1,223 @@
+{
+  "chromium": "138.0.7204.0",
+  "ten": [
+    {
+      "code": "TLL-504",
+      "style": "clean",
+      "first": null,
+      "read": "TLL-504",
+      "observed": "MATCH",
+      "ms": 1170,
+      "score": 114,
+      "correct": true,
+      "confidence": 93,
+      "baseline": 2
+    },
+    {
+      "code": "RX78263",
+      "style": "glare",
+      "first": null,
+      "read": "RX78263",
+      "observed": "NOT LISTED",
+      "ms": 1016,
+      "score": 0,
+      "correct": true,
+      "confidence": 84,
+      "baseline": 0
+    },
+    {
+      "code": "AZ72098",
+      "style": "blur",
+      "first": null,
+      "read": "AZ72098",
+      "observed": "NOT LISTED",
+      "ms": 747,
+      "score": 0,
+      "correct": true,
+      "confidence": 92,
+      "baseline": 0
+    },
+    {
+      "code": "DP2143",
+      "style": "dot",
+      "first": null,
+      "read": "DP2143",
+      "observed": "MATCH",
+      "ms": 692,
+      "score": 114,
+      "correct": true,
+      "confidence": 94,
+      "baseline": 2
+    },
+    {
+      "code": "KT86572",
+      "style": "clean",
+      "first": null,
+      "read": "KT86572",
+      "observed": "NOT LISTED",
+      "ms": 956,
+      "score": 0,
+      "correct": true,
+      "confidence": 93,
+      "baseline": 0
+    },
+    {
+      "code": "P25L269",
+      "style": "clean",
+      "first": null,
+      "read": "P25L269",
+      "observed": "MATCH",
+      "ms": 715,
+      "score": 114,
+      "correct": true,
+      "confidence": 91,
+      "baseline": 2
+    },
+    {
+      "code": "DS87316",
+      "style": "glare",
+      "first": null,
+      "read": "DS87316",
+      "observed": "NOT LISTED",
+      "ms": 976,
+      "score": 0,
+      "correct": true,
+      "confidence": 83,
+      "baseline": 0
+    },
+    {
+      "code": "AYC-2407",
+      "style": "blur",
+      "first": null,
+      "read": "AYC-2407",
+      "observed": "MATCH",
+      "ms": 509,
+      "score": 114,
+      "correct": true,
+      "confidence": 87,
+      "baseline": 2
+    },
+    {
+      "code": "MV13397",
+      "style": "dot",
+      "first": null,
+      "read": "MV13397",
+      "observed": "NOT LISTED",
+      "ms": 703,
+      "score": 0,
+      "correct": true,
+      "confidence": 93,
+      "baseline": 0
+    },
+    {
+      "code": "NFDT1201",
+      "style": "clean",
+      "first": null,
+      "read": "NFDT1201",
+      "observed": "MATCH",
+      "ms": 733,
+      "score": 114,
+      "correct": true,
+      "confidence": 90,
+      "baseline": 2
+    }
+  ],
+  "ms": 956,
+  "total": 8217,
+  "allMedian": 1061.5,
+  "at1": {
+    "threshold": 73,
+    "tp": 91,
+    "fp": 0,
+    "n": 100,
+    "m": 200,
+    "recall": 91,
+    "fpr": 0
+  },
+  "fuzzy": {
+    "threshold": 2,
+    "tp": 74,
+    "fp": 0,
+    "n": 100,
+    "m": 200,
+    "recall": 74,
+    "fpr": 0
+  },
+  "app": {
+    "tp": 91,
+    "fp": 0,
+    "n": 100,
+    "m": 200,
+    "recall": 91,
+    "fpr": 0
+  },
+  "retries": 74,
+  "byStyle": {
+    "clean": {
+      "tp": 25,
+      "fp": 0,
+      "n": 25,
+      "m": 50,
+      "recall": 100,
+      "fpr": 0,
+      "exact": 64
+    },
+    "blur": {
+      "tp": 23,
+      "fp": 0,
+      "n": 25,
+      "m": 50,
+      "recall": 92,
+      "fpr": 0,
+      "exact": 56
+    },
+    "glare": {
+      "tp": 22,
+      "fp": 0,
+      "n": 25,
+      "m": 50,
+      "recall": 88,
+      "fpr": 0,
+      "exact": 53
+    },
+    "dot": {
+      "tp": 21,
+      "fp": 0,
+      "n": 25,
+      "m": 50,
+      "recall": 84,
+      "fpr": 0,
+      "exact": 50
+    }
+  },
+  "repeat": {
+    "seed": 925147,
+    "threshold": 73,
+    "tp": 87,
+    "fp": 0,
+    "n": 100,
+    "m": 200,
+    "recall": 87,
+    "fpr": 0,
+    "baseline": {
+      "tp": 71,
+      "fp": 0,
+      "n": 100,
+      "m": 200,
+      "recall": 71,
+      "fpr": 0
+    },
+    "app": {
+      "tp": 87,
+      "fp": 0,
+      "n": 100,
+      "m": 200,
+      "recall": 87,
+      "fpr": 0
+    },
+    "retry": 82,
+    "listedRetry": 12,
+    "listedAbsent": 1,
+    "medianMs": 1271
+  }
+}

@@ -1,0 +1,163 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.097
+A pharmacist puts a pack on shelf B two in May. In June, a report flags
+
+00:00:05.097 --> 00:00:08.953
+that batch. How does anyone find the pack that's already on the shelf?
+
+00:00:08.953 --> 00:00:11.623
+We're Team Hustlers from Pune. This is Batch Echo.
+
+00:00:12.623 --> 00:00:17.068
+We took five public drug alerts from India's central regulator. We joined
+
+00:00:17.068 --> 00:00:21.143
+wrapped lines, standardised dates, and set aside three rows without batch
+
+00:00:21.143 --> 00:00:24.477
+numbers. Each record links back to the original page.
+
+00:00:25.477 --> 00:00:29.610
+Once the app says offline ready, we disable the browser network and
+
+00:00:29.610 --> 00:00:33.055
+reload. For this recording, a simulated camera feeds synthetic packs
+
+00:00:33.055 --> 00:00:35.810
+through the real capture and text recognition code.
+
+00:00:36.810 --> 00:00:40.482
+First, the reader finds a match. The batch, product, manufacturer, and
+
+00:00:40.482 --> 00:00:44.821
+expiry agree. The link takes a pharmacist straight to row thirty nine of
+
+00:00:44.821 --> 00:00:48.826
+the June report. You can also inspect exactly what the camera read.
+
+00:00:49.826 --> 00:00:54.222
+Next, glare across the foil. The code comes back as not listed. That only
+
+00:00:54.222 --> 00:00:57.048
+means we couldn't find it in these saved reports.
+
+00:00:58.048 --> 00:01:01.701
+The third label has blurred print. The scanner checks the batch line
+
+00:01:01.701 --> 00:01:03.528
+again. This code is also absent.
+
+00:01:04.528 --> 00:01:08.802
+Pack four uses dot matrix lettering. We adjust contrast locally, read the
+
+00:01:08.802 --> 00:01:13.076
+code, and find a second match. Check the linked source before taking
+
+00:01:13.076 --> 00:01:13.432
+action.
+
+00:01:14.432 --> 00:01:19.321
+The last pack comes back as not listed. Each displayed time covers reading
+
+00:01:19.321 --> 00:01:21.201
+and lookup, excluding camera positioning.
+
+00:01:22.201 --> 00:01:26.775
+What if a digit rubs off? Enter a question mark. Here, two real batches
+
+00:01:26.775 --> 00:01:30.696
+share the other details. Batch Echo shows both candidates and asks for
+
+00:01:30.696 --> 00:01:31.350
+another look.
+
+00:01:32.350 --> 00:01:37.081
+A supported G S one code skips text recognition. Without one, the camera
+
+00:01:37.081 --> 00:01:41.448
+falls back to printed text. The result and spoken instructions work in
+
+00:01:41.448 --> 00:01:42.903
+English, Marathi, and Hindi.
+
+00:01:43.553 --> 00:01:47.257
+[Marathi audio] This batch is listed. Check with a pharmacist.
+
+00:01:48.007 --> 00:01:52.651
+Back to shelf B two. At the end of May, none of these three codes appear
+
+00:01:52.651 --> 00:01:56.714
+in our sample. Change one entry in June's signed file, and the app rejects
+
+00:01:56.714 --> 00:01:57.004
+it.
+
+00:01:58.004 --> 00:02:01.465
+Now apply the authentic demo update. One shelf changes immediately. The
+
+00:02:01.465 --> 00:02:05.869
+same pack that was absent in May appears in June, without anyone having to
+
+00:02:05.869 --> 00:02:07.757
+find it and scan it again.
+
+00:02:08.757 --> 00:02:13.900
+We log the batch for pharmacist review, export a C S V, and group repeat
+
+00:02:13.900 --> 00:02:18.015
+entries by manufacturer. This helps the next shift see exactly what needs
+
+00:02:18.015 --> 00:02:18.358
+checking.
+
+00:02:19.358 --> 00:02:23.553
+On three hundred synthetic images, we found ninety one of a hundred listed
+
+00:02:23.553 --> 00:02:27.426
+batches with no false alerts among two hundred negatives. The single pass
+
+00:02:27.426 --> 00:02:31.298
+baseline found seventy four. We tuned on this set, so these are
+
+00:02:31.298 --> 00:02:31.943
+development results.
+
+00:02:32.943 --> 00:02:37.050
+Eight of the nine misses asked for a retry. One listed code slipped
+
+00:02:37.050 --> 00:02:41.158
+through as absent. That matters. We counted every retry as a non alert,
+
+00:02:41.158 --> 00:02:43.369
+and we make no field accuracy claim.
+
+00:02:44.369 --> 00:02:48.822
+The median for five benchmark scans was zero point nine six seconds. Ten
+
+00:02:48.822 --> 00:02:53.616
+took eight point two two. Ten agent operated P D F searches took twenty
+
+00:02:53.616 --> 00:02:57.384
+seven point nine two seconds including tool delays. A human comparison
+
+00:02:57.384 --> 00:02:58.754
+still needs this timer.
+
+00:02:59.754 --> 00:03:03.546
+Separately, all one hundred eighty reference fields matched on the held
+
+00:03:03.546 --> 00:03:07.338
+out April report. That measures three extracted fields per row, separate
+
+00:03:07.338 --> 00:03:08.717
+from reading a pack.
+
+00:03:09.717 --> 00:03:14.509
+The moment to watch is the change from May to June. The pack never moves.
+
+00:03:14.509 --> 00:03:18.023
+The evidence changes, and the pharmacist knows which shelf to review.
+
+00:03:18.023 --> 00:03:18.982
+That's Batch Echo.

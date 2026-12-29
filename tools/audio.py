@@ -11,9 +11,9 @@ def callback(w,n,e):
 lib.espeak_SetSynthCallback(callback)
 lib.espeak_SetParameter(1,145,0)
 texts={
- 'en':['Batch alert. Check the original report with a pharmacist.','Possible match. Check the printed code again.','No entry in the saved list. Safety is unknown.','Unable to read. Please try again.'],
- 'hi':['बैच सूची में है। फार्मासिस्ट से जाँच कराएँ।','संभावित मिलान। बैच नंबर दोबारा जाँचें।','सूची में नहीं मिला। सुरक्षा की पुष्टि नहीं हुई है।','नंबर साफ़ नहीं है। दोबारा स्कैन करें।'],
- 'mr':['बॅच यादीत आहे. फार्मासिस्टकडून तपासून घ्या.','संभाव्य जुळणी. बॅच क्रमांक पुन्हा तपासा.','यादीत आढळले नाही. सुरक्षिततेची खात्री नाही.','क्रमांक स्पष्ट नाही. पुन्हा स्कॅन करा.']}
+ 'en':['Batch alert. Check the original report with a pharmacist.','Possible match. Check the printed code again.','No entry in the saved list. Safety is unknown. Check the original source with a pharmacist.','Unable to read. Please try again.'],
+ 'hi':['बैच सूची में है। फार्मासिस्ट से जाँच कराएँ।','संभावित मिलान। बैच नंबर दोबारा जाँचें।','सूची में नहीं मिला। सुरक्षा की पुष्टि नहीं हुई है। फ़ार्मासिस्ट के साथ मूल सूचना जाँचें।','नंबर साफ़ नहीं है। दोबारा स्कैन करें।'],
+ 'mr':['बॅच यादीत आहे. फार्मासिस्टकडून तपासून घ्या.','संभाव्य जुळणी. बॅच क्रमांक पुन्हा तपासा.','यादीत आढळले नाही. सुरक्षिततेची खात्री नाही. फार्मासिस्टसोबत मूळ सूचना तपासा.','क्रमांक स्पष्ट नाही. पुन्हा स्कॅन करा.']}
 for code,lines in texts.items():
  assert lib.espeak_SetVoiceByName(code.encode())==0
  for i,line in enumerate(lines):

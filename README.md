@@ -33,7 +33,9 @@ Use **Camera** or **Open photo**. Fill the frame with the printed side of a sing
 
 **Can a listed batch slip through?** Yes. Each synthetic run had one listed batch labelled NOT LISTED. Glare shortened CG23-0372F to CG2 in the first run and GTL1299 to GTL1 in the repeat. The new rule sends unmatched photo reads of four characters or fewer to RETRY. The original benchmark counts remain unchanged. A longer misread or an alert outside the saved period can still be missed. Check the printed code and the original CDSCO source with a pharmacist.
 
-**Do real foils work?** In a [15-image stress test](evaluation/foil-check.csv), all 15 unedited public blister photos returned RETRY. One showed a candidate code. Several labels were angled, incomplete, obscured or missing a printed lot. This is a completion check on web images, not a field accuracy estimate. In a separate check of 13 public packaging photos, five reached a lookup and eight required a retry. Neither set establishes safety or alert recall. Use a clear label close-up, check the transcribed characters and use manual entry for difficult foils.
+**How well does it read foil?** Foil reading is weak. We opened each image in the [15-image log](evaluation/foil-check.csv) and recorded one offline photo result per image. All 15 returned RETRY. The log records the initial response before correction. One early attempt on `blist1` exceeded the 205-second automation limit. The rerun took about 262 seconds on a shared test machine. We counted one completed result for that file. These public web images show medicine strips in mixed lighting, sizes and orientations. Some lack a legible batch stamp. This measures whether a lookup finished, not whether a batch was correctly identified.
+
+**Show manual entry.** On RETRY, choose Enter batch (or Edit & check), copy the code from the physical strip and tap Check batch. If the print is illegible, leave it unresolved. For a reproducible demo, open **Offline batch → Type batch**, enter `TLL-504` from the June training example, then open the matching source row. Never use the sample code for a different pack. NOT LISTED cannot rule out a missed alert. Check the original report with a pharmacist.
 
 **What still needs measurement?** The submitted timings are automated. A physical phone trial and a timed human comparison are pending. Run these separately.
 
@@ -128,6 +130,10 @@ node tools/report.mjs
 npm run build
 npm test
 ```
+
+**Replay the foil test.** Run `python tools/check-foils.py --download` after setup. The Python runner uses curl to fetch the original public files. The browser is offline after caching the app. Each file goes through Open photo without cropping, rotating, correcting or rescanning. A changed hash or unavailable URL counts as untested and fails the replay. To use local copies instead, pass `--local DIR` with files named by case and format, e.g. `blist0.png`.
+
+We replaced five sources. Three showed strips but came from a video, a homework site and a machine vendor. One strip had blank batch fields and one URL returned 404. We downloaded all 15 files directly for this run. Their sizes and hashes can differ from earlier search previews. The CSV links to public sources and records SHA-256 values for the exact bytes used. Photos are not redistributed.
 
 The photo test imports six synthetic PNGs through the mobile file input offline, checks read-back, manual correction and the new portal lookup, and makes no claim of physical-device validation. The two full runs overwrite the local measurement files. Performance and observed OCR can vary by device and browser. The benchmark browser fulfils requests from local files. The separate smoke test reloads the app from a service worker with network access disabled, checks the five verdicts, QR, ambiguity, update rejection, source PDF, CSV export, timer and language switches.
 

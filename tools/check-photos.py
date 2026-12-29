@@ -60,6 +60,9 @@ try:
      click('edit');page.locator('#edit [name=code]').fill('ZK72984');page.locator('#edit .primary').click()
      page.wait_for_selector('.packfields')
      assert 'NOT LISTED' in page.locator('#out').inner_text()
+     for lang,warning in [('hi','फ़ार्मासिस्ट के साथ मूल सूचना'),('mr','फार्मासिस्टसोबत मूळ सूचना'),('en','original source with a pharmacist')]:
+      page.locator('#lang').select_option(lang)
+      assert warning in page.locator('#out .explain').inner_text()
    elif mode=='clear':
     for token in ['SAMPLEX','25 MG','ZK72984','NOT LISTED','05/2028','06/2025','EXAMPLE LABS','92.00']:assert token in out,token
    else:assert 'ZK72984' in out or 'RETRY' in out

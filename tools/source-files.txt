@@ -76,6 +76,7 @@ tools/audio.py
 tools/bench.py
 tools/cache.mjs
 tools/check-browser.py
+tools/check-foils.py
 tools/check-photos.py
 tools/detail.mjs
 tools/expand.mjs

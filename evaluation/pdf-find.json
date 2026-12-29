@@ -1,6 +1,6 @@
 {
-  "status": "pending",
-  "description": "Human stopwatch comparison. Use Tests > Time PDF search. Open the June PDF before starting the clock. Record ten responses including time spent switching tabs.",
+  "status": "team_reported",
+  "description": "One manual run of Tests > Time PDF search in BatchEcho. The in-app clock includes finding each code in the June PDF, switching tabs and entering Listed or Absent.",
   "source": "public/docs/june.pdf",
   "batches": [
     "TLL-504",
@@ -14,6 +14,28 @@
     "MV13397",
     "NFDT1201"
   ],
-  "elapsed_seconds": null,
-  "correct_out_of_ten": null
+  "elapsed_seconds": 204.41,
+  "correct_out_of_ten": 10,
+  "manual_runs": 1,
+  "phone_scan": {
+    "elapsed_seconds": 3.49,
+    "exact_codes_out_of_ten": 10,
+    "method": "Tests > Scan ten sums OCR and lookup time on generated labels for the same codes. Excludes image capture, label rendering, engine startup and operator review.",
+    "displayed_time_ratio": 58.5
+  },
+  "recorded_browser_reference": {
+    "source": "evaluation/results.json",
+    "elapsed_seconds": 8.217,
+    "displayed_seconds": 8.22,
+    "displayed_time_ratio": 24.9
+  },
+  "evidence": {
+    "source": "Team phone screenshots. Both show the same manual time and score. The local scan screenshot appears in the video at 02:54.",
+    "video": "https://batchecho-hustlers.vercel.app/demo.mp4#t=174",
+    "screenshot_sha256": {
+      "phone_scan": "0a92c7bf5e1732da0577e4e6fa68aa958766a6a2fe2489c01765f9c12fad8a04",
+      "browser_reference": "ea7f980c8387c7e223c2665393778915da779fc711a1d1d777f524bc3bdd191d"
+    }
+  },
+  "limitations": "An airplane icon is visible. The screenshots do not document a full offline reload or a real foil scan. The ratios compare different tasks and cannot establish an end-to-end speedup."
 }

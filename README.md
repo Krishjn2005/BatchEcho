@@ -4,7 +4,7 @@
 
 A pack is on shelf B2 in May. A June report flags its batch. Can a pharmacist find it without scanning the entire shelf again?
 
-[Open BatchEcho](https://batchecho-hustlers.vercel.app/) · [Watch the 3:15 walkthrough](https://batchecho-hustlers.vercel.app/video.html) · [Print the training labels](https://batchecho-hustlers.vercel.app/training.pdf) · [Project details](SUBMISSION.md)
+[Open BatchEcho](https://batchecho-hustlers.vercel.app/) · [Watch the walkthrough](https://batchecho-hustlers.vercel.app/video.html) · [Print the training labels](https://batchecho-hustlers.vercel.app/training.pdf) · [Project details](SUBMISSION.md)
 
 ![Mobile browser showing Offline batch and a synthetic training label](public/poster.jpg)
 
@@ -39,10 +39,10 @@ Choose **Check batch & expiry** when you want to continue. Compare the editable 
 
 **Show manual entry.** On RETRY, choose Enter batch (or Edit & check), copy the code from the physical strip and tap Check batch. If the print is illegible, leave it unresolved. For a reproducible demo, open **Offline batch → Type batch**, enter `TLL-504` from the June training example, then open the matching source row. Never use the sample code for a different pack. NOT LISTED cannot rule out a missed alert. Check the original report with a pharmacist.
 
-**What still needs measurement?** The video shows an offline mobile browser run. The physical phone test and the timed human PDF comparison are pending.
+**Phone evidence.** [At 2:54 in the video](https://batchecho-hustlers.vercel.app/demo.mp4#t=174), a team screenshot shows the timed PDF search and local scan with the airplane icon visible. The offline reload and shelf replay were filmed in a mobile browser simulation. A continuous recording of those steps on a physical phone is still pending.
 
 1. Load the app on a phone until Offline ready appears. Close the app. Enable airplane mode and turn Wi-Fi off. Reload **Offline batch**. Film the airplane indicator and a real strip without personal information. Type its batch, show the result, then open **Stock → Apply June update**. Explain that B2 is a separate training example. Record the device, browser and any failed reads. Online identification needs a connection.
-2. Ask a person to open [Tests](https://batchecho-hustlers.vercel.app/#lab) → **Time PDF search** → **Open the June PDF**. Return and tap **Start clock**. Search each code with Find and answer Listed or Absent. Save the final screen with elapsed seconds and score out of ten. The timer includes tab switching.
+2. To repeat the timing comparison, open [Tests](https://batchecho-hustlers.vercel.app/#lab) → **Time PDF search** → **Open the June PDF**. Return and tap **Start clock**. Search each code with Find and answer Listed or Absent. Save the final screen with elapsed seconds and score out of ten. The timer includes tab switching.
 
 ## Try it in two minutes
 
@@ -64,7 +64,7 @@ npm test
 npm start
 ```
 
-Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Deploy the repository root using the included Vercel configuration. It serves **public** and the Node function in **api**. Static-only hosting supports the offline checker only. The local development server handles both modes. The repository includes the 3:15 video. The build generates public/source.zip from tools/source-files.txt, including the video. When adding a new source file, include it in that manifest. The video and ZIP stay outside the offline cache.
+Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Deploy the repository root using the included Vercel configuration. It serves **public** and the Node function in **api**. Static-only hosting supports the offline checker only. The local development server handles both modes. The repository includes the demo video. The build generates public/source.zip from tools/source-files.txt, including the video. When adding a new source file, include it in that manifest. The video and ZIP stay outside the offline cache.
 
 ## How it works
 
@@ -93,12 +93,15 @@ The PDF extraction check covers 180 fields. The synthetic label benchmarks below
 | Regenerated synthetic labels at the fixed threshold | **87/100** listed alerted, **0/200** non-listed alerted. Twelve listed retries and one listed code returned NOT LISTED. There were 82 total retries. |
 | First-read batch-only baseline at the same 1% ceiling | 74/100 in development and 71/100 on repeat, with zero false alerts observed in either set |
 | First five warm browser scans, development run | **0.956 s** median. All 300 images had a median of **1.062 s**. |
-| Ten pre-positioned images | **8.217 s** summed recognition and lookup. All ten codes read exactly. |
-| Ten PDF lookups by a person | Pending. Report elapsed seconds and correct answers out of ten together. No speedup claim. |
+| Manual search of the June PDF, one team run | **204.41 s** on the in-app timer, including switching tabs and recording responses. **10/10** answers correct. |
+| Local phone scan of the same ten codes | **3.49 s** for OCR and lookup on synthetic labels. **10/10** codes read exactly. |
+| Previously recorded browser benchmark | **8.217 s** (displayed as 8.22 s). **10/10** codes read exactly. The app shows this reference until a local scan runs. |
+
+The [timing record](evaluation/pdf-find.json) covers one manual test. Both screenshots show that same result. The displayed 58.5× ratio compares the manual task with processing time alone. The scanner timer excludes photo capture, label generation, OCR startup and operator review. This comparison cannot predict how fast a person can check ten physical strips.
 
 The 1% ceiling allows up to two false alerts per 200 non-listed images. The score sweep maximises recall under that ceiling, then prefers fewer false alerts. The selected cutoff was 73. Zero observed false alerts does not imply zero underlying risk. MATCH and NEAR MATCH both count as alerts. A RETRY on a listed batch counts as a miss. The app preserves uncertain cases for review. Scores are ranks, not probabilities.
 
-The development run was used to refine the reader. After observing a truncated three-character read, we added a short-read retry guard before the second run. The repeat uses a different seed with the same template and source pool. It is a reproducibility check with overlapping products, not an independent clinical study. A truncated four-character read still slipped through in the repeat. Short or partial codes need human confirmation. The video presents the development benchmark and a separate, edited offline Chromium session with a simulated video input. The visible camera-path times in that session were 2.00, 1.51, 1.26, 1.25 and 1.09 seconds, median 1.26 seconds. Compute times exclude model startup, camera positioning and user decisions. A physical airplane-mode run and human timing remain to be recorded.
+The development run was used to refine the reader. After observing a truncated three-character read, we added a short-read retry guard before the second run. The repeat uses a different seed with the same template and source pool. It is a reproducibility check with overlapping products, not an independent clinical study. A truncated four-character read still slipped through in the repeat. Short or partial codes need human confirmation. The video presents the development benchmark and a separate, edited offline Chromium session with a simulated video input. The visible camera-path times in that session were 2.00, 1.51, 1.26, 1.25 and 1.09 seconds, median 1.26 seconds. Compute times exclude model startup, camera positioning and user decisions.
 
 ## Data and generation
 

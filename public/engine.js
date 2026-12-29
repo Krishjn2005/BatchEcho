@@ -24,24 +24,52 @@ export function parseLabel(text){
  const name=lines.find(x=>/^(?:RX|DRUG|PRODUCT)\b/.test(x))?.replace(/^(?:RX|DRUG|PRODUCT)\b[. :]+/,'')||'';
  return {code,name,maker,exp}
 }
+function validGTIN(s){
+ if(!/^\d{14}$/.test(s)||/^0+$/.test(s))return false;
+ return Array.from(s).reduce((n,v,i)=>n+Number(v)*(i%2?1:3),0)%10===0
+}
+function gs1Month(s){
+ if(!/^\d{6}$/.test(s))return '';
+ const m=+s.slice(2,4),y=2000+Number(s.slice(0,2)),d=+s.slice(4);
+ if(m<1||m>12||d>new Date(Date.UTC(y,m,0)).getUTCDate())return '';
+ return s.slice(2,4)+'/'+y
+}
 export function parseGS1(s){
- let code='',exp='',gtin='';
+ if(typeof s!=='string'||s.length>2048)return null;
+ const fields=new Map(),fixed={'01':14,'02':14,'11':6,'17':6};
+ const put=(k,v)=>{
+  if(!v||fields.has(k))throw Error('Missing or duplicate identifier');
+  fields.set(k,v);
+ };
  try{
-  if(/^https?:/.test(s)){
-   const u=new URL(s),p=u.pathname.split('/');const val=k=>p.includes(k)?decodeURIComponent(p[p.indexOf(k)+1]||''):u.searchParams.get(k);
-   code=val('10');exp=val('17');gtin=val('01');
+  if(/^https?:\/\//i.test(s)){
+   const u=new URL(s),p=u.pathname.split('/');
+   let i=p.indexOf('01');
+   if(i===-1)return null;
+   for(;i<p.length;i+=2)if(p[i])put(p[i],decodeURIComponent(p[i+1]||''));
+   for(const [k,v] of u.searchParams)if(['01','10','17','11','21'].includes(k))put(k,v)
   }else{
-   let x=s.replace(/^\]Q3/,'').replace(/\((01|10|17|21)\)/g,'\u001d$1');
-   while(x.length){
-    x=x.replace(/^\u001d+/,'');const ai=x.slice(0,2); x=x.slice(2);
-    if(ai==='01'){gtin=x.slice(0,14);x=x.slice(14)}
-    else if(ai==='17'){exp=x.slice(0,6);x=x.slice(6)}
-    else if(ai==='10'||ai==='21'){const v=x.split('\u001d')[0];if(ai==='10')code=v;x=x.slice(v.length)}
-    else return null
+   let x=s.replace(/^\](?:Q3|d2)/,'');
+   if(x.startsWith('('))x=x.replace(/\((\d{2})\)/g,'\u001d$1');
+   while(x){
+    x=x.replace(/^\u001d+/,'');if(!x)break;
+    const ai=x.slice(0,2);x=x.slice(2);
+    if(Object.hasOwn(fixed,ai)){
+     const n=fixed[ai],v=x.slice(0,n);if(v.length!==n||!/^[0-9]+$/.test(v))return null;
+     put(ai,v);x=x.slice(n)
+    }else if(['10','21','37'].includes(ai)){
+     const v=x.split('\u001d')[0];if(v.length>20)return null;
+     put(ai,v);x=x.slice(v.length)
+    }else return null
    }
   }
-  if(!/^[A-Za-z0-9/-]{3,20}$/.test(code||'')||!/^\d{6}$/.test(exp||'')||!expiry(exp.slice(2,4)+'/'+exp.slice(0,2)))return null;
-  return {code,exp:exp.slice(2,4)+'/20'+exp.slice(0,2),name:'',maker:'',gtin}
+  const code=fields.get('10'),exp=gs1Month(fields.get('17')),made=gs1Month(fields.get('11'));
+  const gtin=fields.get('01')||fields.get('02')||'';
+  if(!code||!/^[A-Za-z0-9./-]{3,20}$/.test(code)||!/[0-9]/.test(code))return null;
+  if(gtin&&!validGTIN(gtin)||fields.has('01')&&fields.has('02'))return null;
+  if(fields.has('17')&&!exp||fields.has('11')&&!made||(!exp&&!gtin))return null;
+  if(fields.has('37')&&!/^\d{1,8}$/.test(fields.get('37')))return null;
+  return {code,exp,name:'',maker:'',gtin,...(made?{made}:{})}
  }catch{return null}
 }
 function same(a,b){

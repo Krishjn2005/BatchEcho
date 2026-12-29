@@ -1,0 +1,62 @@
+/* Two modes, one explicit upload action. */
+.reader-switch{display:flex;align-items:center;gap:3px;background:#e2eae1;border-radius:15px;width:fit-content;padding:4px;margin:0 0 23px}
+.reader-switch a{font-size:14px;line-height:1.2;font-weight:650;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:41px;padding:9px 16px;gap:7px}
+.reader-switch a[aria-current]{box-shadow:0 1px 5px #153c3520;background:white}
+.id-split [hidden]{display:none!important}
+.id-split :is(section,div)[tabindex="-1"]{scroll-margin-top:79px;outline:none}
+.online-scanner{padding:25px 27px}
+.online-scanner>p:first-child{color:#fafcf6;font-size:17px;letter-spacing:-.3px;font-weight:550}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:17px 0}
+.photo-slot{border:1px solid #a6d3bc57;padding:14px 14px 6px;border-radius:17px;background:#ffffff0a;min-width:0}
+.slot-top{display:flex;align-items:center;justify-content:space-between;min-height:26px;position:relative}
+.clear-side{min-width:40px;min-height:40px;margin:-6px -8px;padding:2px;color:white}
+.thumb{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:140px;gap:9px;font-size:13px;line-height:1.2;color:#cde8dc;margin:8px 0 14px;border:1px dashed #b6dac74f;border-radius:12px;overflow:hidden;background:#092d2821}
+.thumb .ic{color:var(--gold);stroke-width:1.55}
+.thumb img{object-fit:contain;width:100%;height:100%;background:#fff}
+.photo-slot .cam-btn,.photo-slot .library-btn,.id-split .full{width:100%;font-size:15px;padding:8px;line-height:1.2}
+.cam-btn{background:#f2f6ef;color:var(--ink)}
+.library-btn{color:#ebf6ef}
+.id-split .full{min-height:50px;font-size:16px;gap:9px;border-radius:14px}
+.upload-note,#read-note{font-size:13px;line-height:1.45;margin-top:13px;color:#d5e8db}
+#read-note:empty{display:none}
+#read-note:not(:empty){color:#ffe4b6}
+#read-note a{text-decoration:underline}
+#identity{line-height:1.46}
+#identity p{color:var(--dim);font-size:15px}
+.id-guide{display:flex;gap:16px;margin:19px 0 0;padding-top:19px;border-top:1px solid var(--line)}
+.id-guide>.ic{color:var(--green);margin-top:3px}
+.id-guide p{margin:4px 0}
+#identity>.btn,#identity>.full{margin-top:20px}
+#identity #id-name{margin-top:11px;font-size:clamp(36px,4vw,51px);overflow-wrap:anywhere}
+#identity p.id-detail{color:var(--ink);font-size:19px;margin:6px 0 13px;line-height:1.3}
+.id-data,.subtle{margin-top:12px}
+.id-data strong{display:block;color:var(--ink)}
+.id-raw details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.id-raw summary{font-size:14px;color:var(--green);font-weight:600}
+.id-raw pre{font-size:13px;white-space:pre-wrap;word-break:break-word}
+#batch-step{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+#batch-step>p,#id-verdict>*{margin:10px 0}
+#identity #add-detail{font-size:14px;min-height:44px}
+#detail-msg{font-size:14px;color:#8a5011;margin-top:8px}
+#review-form{display:grid;grid-template-columns:1fr;gap:12px;margin-top:17px}
+#review-form label{display:block;margin:0;font-size:14px;color:var(--dim)}
+#review-form input{font-size:16px;color:var(--ink);min-width:0}
+.id-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#id-verdict:not(:empty){margin:18px 0 0;border-top:1px solid var(--line);padding-top:10px}
+#id-verdict .row{flex-wrap:wrap}
+#id-verdict small{display:block}
+.id-spin{box-sizing:border-box;width:17px;height:17px;border:2px solid #55411147;border-top-color:var(--ink);border-radius:50%;animation:id-spin 1s linear infinite}
+@keyframes id-spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ .reader-switch{width:100%;margin-bottom:18px}
+ .reader-switch a{flex:1;padding:7px 5px;font-size:13px;gap:5px}
+ .id-split .online-scanner{padding:17px}
+ .online-scanner>p:first-child{font-size:15px}
+ .photo-pair{gap:11px;margin:14px 0}
+ .photo-slot{padding:10px 10px 2px}
+ .photo-slot button{font-size:14px}
+ .thumb{height:109px;margin:6px 0 10px;font-size:12px}
+ .upload-note{font-size:12px}
+ .id-split .panel{padding:19px}
+}
+@media(max-width:365px){.reader-switch .ic{display:none}.id-split .online-scanner{padding:13px}.photo-slot{padding:9px 7px 2px}.photo-pair{gap:8px}}

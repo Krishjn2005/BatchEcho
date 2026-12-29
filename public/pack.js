@@ -52,7 +52,7 @@ export function packText(text){
  }).find(Boolean)||'';
  const mrp=flat.match(/\bM\s*\.?\s*R\s*\.?\s*P\b[. :\-]*(?:\(.*?\)\s*)?(?:INR|RS\.?|₹)?\s*[:=]?\s*(\d{1,6}(?:\.\d\d?)?)(?![.\d])/i)?.[1]||'';
  const exp=dateField(flat,/\b(?:EXPIRY|EXPIRATION|EXPIRES|EXP|USE BEFORE|USE BY)(?=[. :\d/-])/);
- const made=dateField(flat,/\b(?:MFD|MFG|MANUFACTURED ON|MANUFACTURING)(?=[. :\d/-])/);
+ const made=dateField(flat,/\b(?:MFD|MFG|MANF|MANUFACTURED ON|MANUFACTURING)(?=[. :\d/-])/);
  const name=nameLine(lines);
  const strengths=[...new Set(flat.match(unit)||[])].slice(0,4);
  return {code:codes[0]||'',codes,name,maker,exp,made,mrp,units:strengths.join(' · ')}
@@ -67,15 +67,16 @@ export function expiryNote(exp,made='',now=new Date()){
  return ''
 }
 
-// Never infer a printed batch using the closest record. Disagreement requires input.
-export function combinePack(reads,records,qr){
+// A disagreement between sources does not get resolved by choosing the
+// nearest database entry. The user must check the printed label.
+export function combinePack(reads,records,qr,layout={}){
+ const symbols=Array.isArray(qr)?qr:qr?[qr]:[];
  const parsed=reads.map(r=>({...packText(r.text),confidence:r.confidence||0}));
+ for(const field of layout.fields||[])parsed.push({...field,codes:field.code?[field.code]:[]});
  const p={};
  for(const key of ['name','maker','exp','made','mrp','units']){
   const candidates=parsed.filter(r=>r[key]);
   let best=candidates[0];
-  // Sparse segmentation can split a line into pieces. Prefer a more
-  // complete printed reading of the same prefix. Never complete it from a list.
   if(key==='name'||key==='maker'){
    for(const next of candidates.slice(1)){
     const a=norm(best[key]),b=norm(next[key]);
@@ -85,20 +86,42 @@ export function combinePack(reads,records,qr){
   }
   p[key]=best?.[key]||''
  }
- const codes=new Map(),dates=new Set();
+ if(layout.title!==undefined){
+  const printed=reads.some(r=>/^(?:RX|PRODUCT(?: NAME)?|BRAND(?: NAME)?|DRUG(?: NAME)?)[ .:-]+[A-Z]{3}/im.test(r.text));
+  if(!printed)p.name=layout.title;
+  // The rupee sign is often recognised as a solitary '2'.
+  if(!/^\d+\.\d{1,2}$/.test(p.mrp))p.mrp='';
+ }
+ const codes=new Map(),dates=new Set(),products=new Set();
  for(const r of parsed){
   for(const code of r.codes)codes.set(norm(code),code);
   if(r.exp)dates.add(r.exp)
  }
- if(qr){codes.set(norm(qr.code),qr.code);if(qr.exp)dates.add(qr.exp);p.exp=qr.exp;p.gtin=qr.gtin||''}
- const conflict=codes.size>1||dates.size>1;
+ for(const symbol of symbols){
+  codes.set(norm(symbol.code),symbol.code);
+  if(symbol.exp){dates.add(symbol.exp);p.exp=symbol.exp}
+  if(symbol.made)p.made=symbol.made;
+  if(symbol.gtin){products.add(symbol.gtin);p.gtin=symbol.gtin}
+ }
+ const conflict=codes.size>1||dates.size>1||products.size>1||!!layout.conflict;
  const code=codes.size===1?[...codes.values()][0]:'';
- const trusted=!!qr||parsed.some(r=>r.code&&r.confidence>=63);
+ const trusted=!!symbols.length||parsed.some(r=>r.code&&r.confidence>=63);
  const uncertain=conflict||!trusted||norm(code).length<4||code.includes('?')||expiryNote(p.exp,p.made)==='conflict';
+ if(dates.size>1)p.exp='';
+ if(products.size>1)p.gtin='';
  const input={...p,code,photo:true,uncertain};
  const result=decide(input,records);
  if(result.status==='MATCH'&&!result.hits[0]?.n)result.status='NEAR MATCH';
+ // Unlabelled columns are never enough for a negative check or a
+ // definitive alert without both product and expiry corroboration.
+ const inferred=!!layout.inferred&&!symbols.length;
+ if(inferred){
+  if(result.status==='MATCH'&&!(result.hits[0].checks[0]===1&&result.hits[0].checks[2]===1))result.status='NEAR MATCH';
+  if(result.status==='NOT LISTED')result.status='RETRY';
+  if(result.status!=='MATCH')input.uncertain=true
+ }
  if(conflict||!code){result.status='RETRY';result.hits=[];result.score=0}
- const reason=conflict?'conflict':!code?'missing':!trusted?'faint':'';
- return {...result,input,pack:true,reason,alternatives:[...codes.values()],raw:reads.map(r=>r.text.trim()).filter(Boolean).join('\n\n'),method:qr?'GS1 + photo':'Photo'}
+ const reason=conflict?'conflict':!code?'missing':inferred&&result.status==='RETRY'?'column':!trusted?'faint':'';
+ const method=symbols[0]?.format||(symbols.length?'GS1 + photo':inferred?'Photo · column':'Photo');
+ return {...result,input,pack:true,reason,inferred,alternatives:[...codes.values()],raw:reads.map(r=>r.text.trim()).filter(Boolean).join('\n\n'),method}
 }

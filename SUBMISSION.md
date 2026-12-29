@@ -15,15 +15,15 @@ A batch can reach a pharmacy before it appears in a quality alert. BatchEcho let
 
 ## Features
 
-Offline camera, photo, GS1 QR and manual lookup. A second photo pass reads small print. Rotate, correct or rescan unclear labels. Conflicting or uncertain reads prompt review. Matches cite a PDF page and row or a monthly CDSCO table. English, Hindi and Marathi voice prompts run locally. Signed monthly updates recheck saved stock. A shelf replay, manufacturer groups, CSV quarantine log, five-pack trial and ten-code comparison let judges inspect the workflow.
+An optional online reader transcribes names from one or two sides before a batch is needed. Offline camera, photos, GS1 QR, Data Matrix and manual entry support batch lookup. A second photo pass reads small print. Rotate, correct or rescan unclear labels. Conflicting or uncertain reads prompt review. Matches cite a PDF page and row or a monthly CDSCO table. English, Hindi and Marathi voice prompts run locally. Signed monthly updates recheck saved stock. A shelf replay, manufacturer groups, CSV quarantine log, five-pack trial and ten-code comparison let judges inspect the workflow.
 
 ## Technology stack
 
-JavaScript, CSS, Canvas, Web Workers, WebAssembly, Tesseract.js, jsQR, service workers, Cache Storage and localStorage. Node.js builds the app and signs monthly data with Ed25519. Python and pdfplumber extract PDF tables. Playwright and Chromium run the synthetic image benchmark. Vercel serves static files. No cloud OCR or paid API key is required.
+JavaScript, CSS, Canvas, Web Workers, WebAssembly, Tesseract.js, jsQR, service workers, Cache Storage and localStorage. Node.js builds the app and signs monthly data with Ed25519. Python and pdfplumber extract PDF tables. Playwright and Chromium run the synthetic image benchmark. Vercel hosts the app and an optional Node function with Sharp, PP-OCRv4 and ONNX Runtime. ZXing WASM reads Data Matrix locally. No paid API key is required.
 
 ## Architecture
 
-The extraction script normalises dates, joins split cells and retains PDF page and row references. Node signs the PDF packets and a separate index of monthly CDSCO tables. The browser verifies it before adding records to the local ledger. Camera frames go through GS1 decoding or local OCR. A candidate search compares the batch, product, maker and expiry. Each update reruns the same decision rules over saved shelves. Staff can record actions and export a CSV. Images stay in browser memory.
+The extraction script normalises dates, joins split cells and retains PDF page and row references. Node signs the PDF packets and a separate index of monthly CDSCO tables. The browser verifies it before adding records to the local ledger. Offline photos use GS1 decoding or local OCR. For online identification, the browser sends resized photos to a server that returns text and coordinates. The user can review and correct the details before the local check. A candidate search compares the batch, product, maker and expiry. Each update reruns the same decision rules over saved shelves. Staff can record actions and export a CSV. The app does not save photos.
 
 ## Data source and evaluation
 

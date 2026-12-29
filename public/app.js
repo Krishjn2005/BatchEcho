@@ -1,3 +1,4 @@
+import {identifyPage,switcher} from './identify.js';
 import {icons} from './icons.js';
 import {norm,term,expiry,decide,median,recheck,alerted,csvCell} from './engine.js';
 import {expiryNote} from './pack.js';
@@ -27,7 +28,7 @@ const nameDoc=d=>(d.includes('spurious')?'Spurious review':'Central NSQ')+' · '
 function notify(s){$('#toast').textContent=s;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').hidden=true,3600)}
 function nav(){
  const items=[['check','scan-line',tr('Check','जाँच','तपासा')],['stock','boxes',tr('Stock','स्टॉक','साठा')],['alerts','book-open',tr('Alerts','सूची','यादी')],['lab','chart-no-axes-column',tr('Tests','परीक्षण','चाचणी')]];
- $('#nav').innerHTML=items.map(([k,i,s])=>'<a href="#'+k+'" '+(k===tab?'aria-current="page"':'')+'>'+icon(i)+s+'</a>').join('');
+ $('#nav').innerHTML=items.map(([k,i,s])=>'<a href="#'+k+'" '+(k===tab||k==='check'&&tab==='identify'?'aria-current="page"':'')+'>'+icon(i)+s+'</a>').join('');
  $('#lang').value=lang;document.documentElement.lang=lang;signal()
 }
 function signal(){
@@ -48,7 +49,7 @@ function title(eyebrow,headline,extra=''){
 }
 function safety(){return '<div class="scope">'+icon('info',18)+'<span>'+tr('Training only. Selected CDSCO alerts, Jan 2025–Nov 2026. A missing entry cannot establish safety.','केवल प्रशिक्षण। जनवरी 2025 से नवंबर 2026 के चुनिंदा अलर्ट। सूची में न होना सुरक्षा का प्रमाण नहीं है।','फक्त प्रशिक्षणासाठी. जानेवारी २०२५ ते नोव्हेंबर २०२६ मधील निवडक सूचना. यादीत नसणे म्हणजे सुरक्षिततेची खात्री नाही.')+'</span></div>'}
 function scanPage(){
- main.innerHTML=title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five scans','पाँच स्कैन','पाच स्कॅन'),'play','outline'))+
+ main.innerHTML=switcher(false,icon,tr)+title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five scans','पाँच स्कैन','पाच स्कॅन'),'play','outline'))+
  '<div class="split"><section class="scanner"><div class="scanhead"><span>'+icon('scan-line')+' <b id="packtitle"></b></span><span id="capturetype"></span></div><div id="view" class="view"></div><div class="rail" id="rail"></div>'+
  '<div class="ctas">'+btn('scan',tr('Scan sample','स्कैन करें','स्कॅन करा'),'scan-text','honey')+btn('camera',tr('Camera','कैमरा','कॅमेरा'),'camera','glass')+'</div>'+
  '<div class="below">'+btn('upload',tr('Open photo','फोटो चुनें','फोटो निवडा'),'image-up','flat')+btn('type',tr('Type batch','नंबर लिखें','क्रमांक लिहा'),'keyboard','flat')+btn('qr','GS1 QR','qr-code','flat')+'</div></section><section id="out" aria-live="polite" class="panel"></section></div><section id="trials"></section>'+safety();
@@ -83,6 +84,7 @@ function photoResult(o){
   unavailable:tr('Text reader unavailable. Type the batch below.','बैच नंबर लिखें।','बॅच क्रमांक लिहा.'),
   missing:tr('Include the line marked Batch, B.No. or LOT. Move the strip out of glare.','Batch, B.No. या LOT वाली लाइन दिखाएँ। चमक कम करें।','Batch, B.No. किंवा LOT ओळ दाखवा. चमक कमी करा.'),
   conflict:tr('Different codes or dates were read. Check one strip at a time.','अलग-अलग कोड या तारीखें मिलीं। एक ही स्ट्रिप जाँचें।','वेगळे कोड किंवा तारखा दिसल्या. एकच पट्टी तपासा.'),
+  column:tr('The code has no clear batch label. Confirm it by hand.','पैक पर बैच नंबर जाँचें।','पाकिटावरील बॅच क्रमांक तपासा.'),
   faint:tr('Faint print. Confirm the batch by hand.','धुंधला प्रिंट। बैच नंबर जाँचें।','अस्पष्ट छपाई. बॅच क्रमांक तपासा.')
  }[reason];
  const fields=[
@@ -111,6 +113,7 @@ function photoResult(o){
  '<div class="options">'+btn('edit',x.code?tr('Edit & check','सुधारें','दुरुस्त करा'):tr('Enter batch','बैच लिखें','बॅच लिहा'),'keyboard','primary')+
  btn('camera',tr('Retake','फिर से लें','पुन्हा घ्या'),'camera')+(customView?btn('rotate',tr('Rotate & read','घुमाएँ','फिरवा'),'rotate-ccw'):'')+btn('listen',tr('Listen','सुनें','ऐका'),'volume-2')+
  (!retry&&!x.code.includes('?')&&!x.uncertain?btn('shelf','Save to shelf','plus'):'')+(alerted(status)?btn('log','Log review','clipboard-check'):'')+'</div>'+
+ (retry&&navigator.onLine?'<a class="btn soft" href="#identify">'+icon('wifi')+tr('Read the medicine name online','ऑनलाइन नाम पढ़ें','ऑनलाइन नाव वाचा')+'</a>':'')+
  (raw?'<details class="readback"><summary>'+tr('Inspect scanned text','पढ़ा गया टेक्स्ट','वाचलेला मजकूर')+'</summary><pre>'+escape(raw)+'</pre></details>':'')+
  '<div class="prooflinks"><a class="link" rel="noopener noreferrer" target="_blank" href="'+portal+'">'+tr('CDSCO alerts online','CDSCO अलर्ट','CDSCO सूचना')+'</a>'+(customView?btn('clearphoto',tr('Clear photo','फ़ोटो हटाएँ','फोटो हटवा'),'trash-2','simple'):'')+'</div>';
 }
@@ -286,15 +289,21 @@ function answer(val){
  save('manual',manual);drawComparison()
 }
 function about(){
- main.innerHTML=title('Documentation','Sources & limits')+'<div class="split"><div class="panel"><h2>Before going offline</h2><p>Open in Safari or Chrome. Wait for Offline ready, then reload once and test with the network disabled. Camera access requires HTTPS or localhost. On iPhone, use Share → Add to Home Screen, then open the installed app online once.</p><p>'+icon('hard-drive')+' '+(cacheReady?'App and offline files cached.':'Offline cache is not confirmed.')+' &nbsp; '+(ocrReady?'OCR loaded.':'OCR loads on demand.')+'</p><h3>Privacy</h3><p>Use synthetic labels for tests. Keep patient names and prescriptions outside the frame. Camera pixels stay in memory on this device. Only explicitly saved stock, log entries, updates and test settings persist. Keep personal information out of all fields.</p><div class="options">'+btn('reset','Clear saved user data','trash-2')+'</div></div>'+
- '<div class="panel"><h2>Historical sample</h2><p>This training prototype searches '+records.length+' records from public CDSCO NSQ tables (Jan 2025 to Nov 2026) and five historical PDFs (Apr–Jun 2025). Records are a saved selection. They can change after download. It cannot establish safety, approval, authenticity, current recall status or suitability for use. Have a pharmacist verify the original source.</p><p>The portal import skips 58 unusable rows and 166 central lab overlaps. Three May PDF rows without batch IDs were excluded. The demo signs the extracted records. These signatures do not represent CDSCO endorsement.</p><p>Photos are read locally. Printed names and amounts are unverified text, never dosage advice. Date warnings compare the month to this device clock. OCR reads Latin batch text best. English, Hindi and Marathi prompts use local audio. The QR reader accepts selected GS1 fields, not all packaging formats.</p>'+
+ main.innerHTML=title('Documentation','Sources & limits')+'<div class="split"><div class="panel"><h2>Before going offline</h2><p>Open in Safari or Chrome. Wait for Offline ready, then reload once and test with the network disabled. Camera access requires HTTPS or localhost. On iPhone, use Share → Add to Home Screen, then open the installed app online once.</p><p>'+icon('hard-drive')+' '+(cacheReady?'App and offline files cached.':'Offline cache is not confirmed.')+' &nbsp; '+(ocrReady?'OCR loaded.':'OCR loads on demand.')+'</p><h3>Privacy</h3><p>Use synthetic labels for tests. Keep patient names and prescriptions outside the frame. Offline batch photos stay on this device. The online reader sends resized images to the BatchEcho server when you choose to read them. It does not save the photos or send them to a third-party OCR provider. Only explicitly saved stock, log entries, updates and test settings persist. Keep personal information out of all fields.</p><div class="options">'+btn('reset','Clear saved user data','trash-2')+'</div></div>'+
+ '<div class="panel"><h2>Historical sample</h2><p>This training prototype searches '+records.length+' records from public CDSCO NSQ tables (Jan 2025 to Nov 2026) and five historical PDFs (Apr–Jun 2025). Records are a saved selection. They can change after download. It cannot establish safety, approval, authenticity, current recall status or suitability for use. Have a pharmacist verify the original source.</p><p>The portal import skips 58 unusable rows and 166 central lab overlaps. Three May PDF rows without batch IDs were excluded. The demo signs the extracted records. These signatures do not represent CDSCO endorsement.</p><p>Batch matching is local in both modes. Printed names and amounts are unverified text, never dosage advice. Date warnings compare the month to this device clock. OCR reads Latin batch text best. English, Hindi and Marathi prompts use local audio. The QR reader accepts selected GS1 fields, not all packaging formats.</p>'+
  '<a class="doc" target="_blank" rel="noopener noreferrer" href="'+portal+'">NSQ Drugs · CDSCO online</a><a class="doc" target="_blank" rel="noopener" href="data/nsq.json">Monthly sources and exclusions</a>'+Object.entries(source).map(([k,v])=>'<a class="doc" href="'+escape(v.url)+'" target="_blank" rel="noopener">'+nameDoc(k)+'<small>CDSCO</small></a>').join('')+'</div></div>'
 }
+let destroyReader;
 function route(){
  if(!records.length)return;
  clearInterval(clock);
  if(modal.open)modal.close();
- tab=location.hash.slice(1);if(!['stock','alerts','lab','about'].includes(tab))tab='check';
+ destroyReader?.();destroyReader=null;
+ tab=location.hash.slice(1)|| (navigator.onLine?'identify':'check');
+ if(!['stock','alerts','lab','about','identify'].includes(tab))tab='check';
+ if(tab==='identify'){
+  nav();destroyReader=identifyPage({main,title,icon,escape,records,evidence,badge,message:status=>aboutStatus[lang][states.indexOf(status)],tr});window.scrollTo(0,0);return
+ }
  nav();({check:scanPage,stock:stockPage,alerts:ledgerPage,lab:labPage,about})[tab]();window.scrollTo(0,0)
 }
 function resetConfirm(action,description){show('<h2>Clear records?</h2><p>'+description+'</p>'+btn(action,'Confirm removal','trash-2','primary'))}
@@ -348,6 +357,7 @@ async function handle(a,b){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b)handle(b.dataset.do,b).catch(err=>{console.warn(err);notify('Could not complete. Retry or enter the code manually.')})});
 document.addEventListener('submit',e=>{
+ if(!['edit','shelf','log'].includes(e.target.id))return;
  e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
  if(f.id==='edit'){
   if(d.exp&&!/^(?:0?[1-9]|1[0-2])\/20\d\d$/.test(d.exp)){notify('Enter a valid expiry as MM/YYYY.');return}

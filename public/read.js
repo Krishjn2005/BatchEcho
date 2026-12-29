@@ -1,3 +1,6 @@
+import {combinePack,packText} from './pack.js';
+import {positions,readRows,lotColumns,readableTitle} from './layout.js';
+import {readMatrix} from './matrix.js';
 import {parseLabel,parseGS1,decide,norm,distance} from './engine.js';
 let ready;
 export function startOCR(){
@@ -9,7 +12,7 @@ export function startOCR(){
  })().catch(e=>{ready=null;throw e});
  return ready
 }
-export async function scan(source,records,qr=true){
+export async function scan(source,records,qr=true,pixelsOnly=false){
  const t=performance.now(), c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
  const scale=Math.min(1,850/Math.max(source.width,source.height));
  c.width=source.width*scale;c.height=source.height*scale;
@@ -36,7 +39,9 @@ export async function scan(source,records,qr=true){
   ctx.putImageData(p,0,0);
   const worker=await startOCR();
   const {data}=await worker.recognize(c,{}, {text:true,blocks:true});
-  raw=data.text;confidence=data.confidence;input=parseLabel(raw);
+  raw=data.text;confidence=data.confidence;
+  if(pixelsOnly)return {text:raw,confidence};
+  input=parseLabel(raw);
   if(confidence<63||!input.code)input.uncertain=true;
   // One optional independent crop. Keep both readings if the ink is ambiguous.
   const first=decide(input,records);
@@ -68,7 +73,7 @@ export async function scan(source,records,qr=true){
  return {...result,input,method,raw,confidence,ms:Math.round(performance.now()-t)}
 }
 
-import {combinePack,packText} from './pack.js';
+
 
 export function turnLeft(source){
  const c=document.createElement('canvas');
@@ -78,33 +83,60 @@ export function turnLeft(source){
  return c
 }
 
-// The reader used for camera and photo imports keeps the printed text
-// independent of batch matches, including when a GS1 code was detected.
+// Read only the pixels of the suspected lot. No alert data is passed to OCR.
+async function confirmLine(source,l,worker){
+ const pad=l.h*.18,zoom=44/l.h,c=document.createElement('canvas');
+ const width=l.x1-l.x0+2*pad,height=l.h+pad;
+ c.width=width*zoom+24;c.height=height*zoom+24;
+ const g=c.getContext('2d');
+ g.fillStyle='white';g.fillRect(0,0,c.width,c.height);
+ g.drawImage(source,l.x0-pad,l.y0-pad/2,width,height,12,12,c.width-24,c.height-24);
+ const {data}=await worker.recognize(c,{tessedit_pageseg_mode:'7',tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.'},{text:true});
+ return {text:data.text.trim(),confidence:data.confidence}
+}
+async function sparse(canvas,worker){
+ const {data}=await worker.recognize(canvas,{tessedit_pageseg_mode:'11'},{text:true,blocks:true});
+ const lines=positions(data.blocks);
+ return {text:data.text,confidence:data.confidence,lines,rows:readRows(lines),canvas}
+}
+
 export async function readPack(source,records){
- const t=performance.now(),reads=[];
- let qr;
+ const t=performance.now(),reads=[],layout={fields:[]};
+ const matrices=readMatrix(source).catch(e=>{console.warn('Matrix reader unavailable',e);return []});
+ let symbols=[];
  try{
-  const first=await scan(source,records);
-  if(first.method==='GS1 QR')qr=first.input;
-  else reads.push({text:first.raw.split('\nSecond read:')[0],confidence:first.confidence});
+  const first=await scan(source,[],false,true);
+  reads.push(first);
  }catch(e){console.warn('Initial read unavailable',e)}
+ symbols=await matrices;
  try{
   const worker=await startOCR();
-  const sparse=async image=>{
-   const {data}=await worker.recognize(image,{tessedit_pageseg_mode:'11'},{text:true});
-   return {text:data.text,confidence:data.confidence}
-  };
-  // Re-read small scattered type at the full capture resolution. This pass
-  // leaves ink and foil unmodified so faint text can survive the contrast filter.
-  const second=await sparse(source);
-  reads.unshift(second);
-  if(!qr&&!reads.some(r=>packText(r.text).code)&&source.height>source.width){
-   const side=await sparse(turnLeft(source));
-   const x=packText(side.text);
-   if(x.code||x.exp||x.maker)reads.unshift(side)
+  let detail=await sparse(source,worker);
+  const hasCode=r=>packText(r.text).code||r.rows?.some(f=>f.code);
+  // Try a sideways label when there is no upright batch or column.
+  if(!symbols.length&&!hasCode(detail)&&!reads.some(hasCode)&&source.height>source.width&&!lotColumns(detail.lines).length){
+   const side=await sparse(turnLeft(source),worker);
+   if(hasCode(side)||lotColumns(side.lines).length)detail=side
+  }
+  reads.unshift({text:detail.text,confidence:detail.confidence});
+  layout.title=readableTitle(detail.lines);
+  layout.fields=detail.rows;
+  // Only recover an unlabelled column if there is no explicit lot. Two
+  // candidates or a different read of the crop cannot resolve a pack.
+  if(!symbols.length&&!reads.some(hasCode)&&!layout.fields.some(v=>v.code)){
+   const groups=lotColumns(detail.lines);
+   if(groups.length>1)layout.conflict=true;
+   if(groups.length===1){
+    const {line,code,made,exp}=groups[0];
+    const crop=await confirmLine(detail.canvas,line,worker);
+    if(norm(crop.text)===norm(code)&&crop.confidence>=63){
+     layout.fields.push({code,made,exp,confidence:Math.min(line.confidence,crop.confidence)});
+     layout.inferred=true
+    }
+   }
   }
  }catch(e){console.warn('Detailed read unavailable',e)}
- const pack=combinePack(reads,records,qr);
- if(!reads.length&&!qr)pack.reason='unavailable';
+ const pack=combinePack(reads,records,symbols,layout);
+ if(!reads.length&&!symbols.length)pack.reason='unavailable';
  return {...pack,ms:Math.round(performance.now()-t)}
 }

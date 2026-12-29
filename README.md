@@ -10,7 +10,17 @@ A pack is on shelf B2 in May. A June report flags its batch. Can a pharmacist fi
 
 **Training prototype only.** This tool checks selected historical Indian quality alerts. A missing entry cannot establish safety, authenticity, approval or current recall status. Check the original source with a pharmacist. Never use this prototype to make dispensing or treatment decisions. Use synthetic packs and fictitious shelf IDs for evaluation. Keep patient and prescription information outside the camera frame.
 
-## Read a strip
+## Identify a medicine online
+
+Open [Identify medicine](https://batchecho-hustlers.vercel.app/#identify). Select **Camera** or **Photos** under either side. One side works. For two photos, use the same pack. Keep private details outside the frame and the lettering upright. Tap **Read medicine name**. Review the suggested name, any visible amounts or composition, and the expandable text from each side.
+
+Choose **Check batch & expiry** when you want to continue. Compare the editable fields with the actual pack. Add a close-up of the stamped batch or type missing details. The app can compare the expiry month alone, but requires a batch to search alerts. A date in the future gives no assurance about quality. If the sides disagree, start again with one pack.
+
+- **Online reading** sends one resized JPEG per side to the same site's `POST /api/identify`. The browser strips file metadata by redrawing the photo. The Vercel function runs Sharp and [PP-OCRv4](https://github.com/PaddlePaddle/PaddleOCR) via ONNX Runtime, with a second pass for coloured ink. The handler returns text and locations, sets no-store, and does not write photos or transcripts to a database, file or log. No third-party recognition API is called. Do not send patient labels, prescriptions or personal information.
+- **Limits** include stylised logos, ambiguous letters, glare, tiny print and unsupported scripts. Name selection favours prominent Latin text. A suggested name is a transcription to verify. The system does not look up a drug in a medicine catalogue or infer doses from a brand. Two sides with no common visible identifiers cannot be proven to belong together.
+- **Offline batch** uses the separate [on-device workflow](https://batchecho-hustlers.vercel.app/#check). The 4,370 saved records support batch lookup in both modes. A name can appear even if there is no record.
+
+## Read a strip offline
 
 Use **Camera** or **Open photo**. Fill the frame with the printed side of a single strip and avoid reflections. English or Latin lettering works best. **Scan sample** also shows the new details without a camera.
 
@@ -39,7 +49,7 @@ npm test
 npm start
 ```
 
-Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Serve the **public** directory at the root of an HTTPS origin. The included Vercel configuration covers a static deployment. The public walkthrough and ZIP are hosted separately from the core offline cache. The video page references the published MP4. Internet is needed to watch it.
+Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Deploy the repository root using the included Vercel configuration. It serves **public** and the Node function in **api**. Static-only hosting supports the offline checker only. The local development server handles both modes. The public walkthrough and ZIP are hosted separately from the core offline cache. The video page references the published MP4. Internet is needed to watch it.
 
 ## How it works
 
@@ -47,15 +57,15 @@ Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or cl
 | --- | --- |
 | Ingest | Python and pdfplumber extract ruled tables, merge split cells, handle named months and split multi-batch cells. Each record retains its PDF, page, row, product, maker, code, dates, lab and reported issue. |
 | Distribute | Node signs monthly JSON using Ed25519. The browser verifies the embedded demonstration public key, signature and next month before using a packet. Only public verification material ships. |
-| Read | Canvas captures camera or file pixels. jsQR tries supported GS1 fields for batch and expiry. If absent, a local Tesseract.js worker uses an English WebAssembly model. Local contrast correction and a second pass on the detected batch line reduce ambiguous reads. |
+| Read | Canvas captures camera or file pixels. The browser reads supported GS1 QR and Data Matrix codes via jsQR and ZXing WASM. If absent, a local Tesseract.js worker uses an English WebAssembly model. Local contrast correction and a second pass on the detected batch line reduce ambiguous reads. |
 | Decide | Normalised codes within one edit are ranked using product, manufacturer and expiry. An exact code plus conflicting details, two tied candidates or disagreeing OCR reads trigger review. Insufficient information can return RETRY. No lookup grants approval. |
-| Recheck | Stock and audit events are device-local. An accepted packet rechecks saved entries. The user can export a quoted CSV or erase local data. Files and camera frames stay in memory, outside the audit log. |
+| Recheck | Stock and audit events are device-local. An accepted packet rechecks saved entries. The user can export a quoted CSV or erase local data. No photos are added to the audit log. |
 
 The mobile web app replaces the proposed native client, ML Kit and SQLite with a browser worker, local OCR, signed JSON and device storage. This makes the prototype testable on iPhone and Android from one link. The parser and signer run at preparation time. Large-scale use would need an indexed ledger, an authorised publisher, key rotation, corrections and withdrawals, full multilingual review, and evaluation on physical packs and phones. The current signed demo chain is additive and month-by-month within 2025. A signature establishes who packaged the local data. CDSCO has not signed these extracted records or endorsed this app.
 
 ## Evidence
 
-The recorded video, OCR thresholds and timing results refer to the original 178-record PDF benchmark. The larger monthly snapshot and additional photo passes are separate. These figures do not measure accuracy on retail foil.
+The online workflow was added after the recorded walkthrough. The recorded video, OCR thresholds and timing results refer to the original 178-record PDF benchmark. The larger monthly snapshot and additional photo passes are separate. These figures do not measure accuracy on retail foil.
 
 [Machine-readable summary](public/data/report.json) · [Development records](evaluation/results.json) · [Repeat records](evaluation/repeat.json) · [PDF search trace](evaluation/pdf-find.json)
 
@@ -114,4 +124,4 @@ To re-extract the included source PDFs in a disposable copy, run `python tools/l
 
 ## Credits and scope
 
-The team used AI assistance for implementation, testing, documentation and the narrated walkthrough. Audio prompts were generated locally with eSpeak NG. Optional regeneration with `python tools/audio.py` uses espeakng-loader 0.2.4 and FFmpeg. Narration uses Piper with the Lessac English voice. The browser dependencies and bundled assets include Tesseract.js, English trained data, jsQR, @noble/ed25519, Lucide, DM Sans, Newsreader and Roboto Mono. The build copies dependency notices to public/licenses. Public PDFs and third-party assets remain attributable to their publishers.
+The team used AI assistance for implementation, testing, documentation and the narrated walkthrough. Audio prompts were generated locally with eSpeak NG. Optional regeneration with `python tools/audio.py` uses espeakng-loader 0.2.4 and FFmpeg. Narration uses Piper with the Lessac English voice. The server uses Sharp, onnxruntime-web and the PP-OCRv4 models from @gutenye/ocr-models. The browser dependencies and bundled assets include Tesseract.js, English trained data, jsQR, zxing-wasm, @noble/ed25519, Lucide, DM Sans, Newsreader and Roboto Mono. The build copies dependency notices to public/licenses. Public PDFs and third-party assets remain attributable to their publishers.

@@ -138,8 +138,44 @@ The phone read the same ten codes from prepared labels in 3½ seconds.
 00:03:03.860 --> 00:03:05.466
 That excludes taking photos.
 
-00:03:07.106 --> 00:03:11.351
+00:03:06.866 --> 00:03:08.898
+Watch this iPhone in airplane mode.
+
+00:03:08.978 --> 00:03:13.332
+We used a public photo of a medicine strip and checked the printed batch number by hand.
+
+00:03:13.412 --> 00:03:16.732
+There’s no match in the saved alerts. Safety is still unknown.
+
+00:03:21.466 --> 00:03:25.286
+For the second test, we replace the number with a code from the June report.
+
+00:03:25.366 --> 00:03:27.758
+This is a different batch from the one in the photo.
+
+00:03:33.466 --> 00:03:36.392
+The code matches a saved alert for Telmisartan tablets.
+
+00:03:36.472 --> 00:03:41.081
+The phone shows the manufacturer and the reason for the alert, even while offline.
+
+00:03:41.161 --> 00:03:45.585
+A pharmacist can check that exact entry on page four, row thirty-nine.
+
+00:03:50.666 --> 00:03:54.498
+In our stock replay, none of the three batches matches the May list.
+
+00:03:56.266 --> 00:03:58.112
+We apply the saved June update.
+
+00:03:58.192 --> 00:04:02.755
+BatchEcho verifies its signature and finds that same batch on shelf B two.
+
+00:04:02.835 --> 00:04:04.739
+Nobody had to scan the pack again.
+
+00:04:08.906 --> 00:04:13.151
 For difficult foil, type the printed code. For stock already on a shelf, let
 
-00:03:11.351 --> 00:03:14.990
+00:04:13.151 --> 00:04:16.790
 the next alert bring it back for review. That is BatchEcho.

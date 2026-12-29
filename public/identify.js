@@ -181,7 +181,7 @@ export function identifyPage({main,title,icon,escape:esc,records,evidence,badge,
    if(note==='conflict'){panel.textContent='These dates conflict. Confirm both dates on the pack.';return}
    let html=exp?`<p class="${note?'expirywarn':'quiet'}">${esc(exp)} · ${note==='past'?'Expiry month has passed.':note==='current'?'Expires this month. Check the exact date.':'Expiry month is in the future.'}</p>`:'<p>Expiry unknown. No date was entered.</p>';
    if(code){
-    const result=decide({name,code,exp,made,photo:true},records);
+    const result=decide({name,code,exp,made,photo:norm(code)===norm(x.code)},records);
     const {hits}=result;
     const status=result.status==='MATCH'&&!hits[0]?.n?'NEAR MATCH':result.status;
     html+=`<div class="row"><b>${esc(code)}</b>${badge(status)}</div><p>${esc(message(status))}</p>`;

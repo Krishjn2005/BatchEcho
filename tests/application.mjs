@@ -86,3 +86,12 @@ test('repeat run keeps the fixed cutoff and accounts for non-alerts',()=>{
  assert.equal(r.app.tp+r.listedRetry+r.listedAbsent,r.n);
  assert.equal(out.filter(x=>x.observed==='RETRY').length,r.retry)
 });
+
+test('short OCR prefixes cannot yield a negative result, manual confirmation remains available',()=>{
+ const rows=[{code:'CG23-0372F'},{code:'GTL1299'}];
+ for(const code of ['CG2','GTL1','4372']){
+  assert.equal(decide({code,photo:true},rows).status,'RETRY');
+  assert.equal(decide({code,photo:false},rows).status,'NOT LISTED')
+ }
+ assert.equal(decide({code:'ZZ90108',photo:true},rows).status,'NOT LISTED')
+})

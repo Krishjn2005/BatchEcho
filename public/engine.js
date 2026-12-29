@@ -109,6 +109,9 @@ export function decide(input,records){
    else if(!best.d||c.includes('?')||best.score>=73||(!input.photo&&(best.n>=2||input.uncertain||(!input.exp&&!input.maker&&!input.name))))status='NEAR MATCH';
    else if(best.d===1)status='RETRY';
  }
+ // Glare can truncate a longer batch to a plausible short prefix.
+ // A confirmed manual entry still supports genuinely short identifiers.
+ if(input.photo&&c.length<=4&&status==='NOT LISTED')status='RETRY';
  return {status,hits,score:best?.score||0}
 }
 export const alerted=s=>s==='MATCH'||s==='NEAR MATCH';

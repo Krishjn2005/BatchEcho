@@ -29,6 +29,17 @@ Use **Camera** or **Open photo**. Fill the frame with the printed side of a sing
 - If the print is unclear, try **Rotate & read**, **Retake** or **Edit & check**. A partial read can still show the text. RETRY means there is no conclusive result. Date warnings use the device clock. Check all fields against the package before interpreting a match.
 - The new camera path uses an additional higher-resolution read on the device. Conflicting batch codes or expiry readings require a user check. A code without supporting detail can trigger review. No photographs or queries are uploaded. The external CDSCO link opens the portal without a search term.
 
+## What to tell judges
+
+**Can a listed batch slip through?** Yes. Each synthetic run had one listed batch labelled NOT LISTED. Glare shortened CG23-0372F to CG2 in the first run and GTL1299 to GTL1 in the repeat. The new rule sends unmatched photo reads of four characters or fewer to RETRY. The original benchmark counts remain unchanged. A longer misread or an alert outside the saved period can still be missed. Check the printed code and the original CDSCO source with a pharmacist.
+
+**Do real foils work?** In a [15-image stress test](evaluation/foil-check.csv), all 15 unedited public blister photos returned RETRY. One showed a candidate code. Several labels were angled, incomplete, obscured or missing a printed lot. This is a completion check on web images, not a field accuracy estimate. In a separate check of 13 public packaging photos, five reached a lookup and eight required a retry. Neither set establishes safety or alert recall. Use a clear label close-up, check the transcribed characters and use manual entry for difficult foils.
+
+**What still needs measurement?** The submitted timings are automated. A physical phone trial and a timed human comparison are pending. Run these separately.
+
+1. Load the app on a phone until Offline ready appears. Close the app. Enable airplane mode and turn Wi-Fi off. Reopen Offline batch, scan five packs and open a linked saved PDF. Record the phone, browser, results and failed reads. Online identification needs a connection.
+2. For the human baseline, have a person open the June PDF. In Tests, select Time PDF search, then search the ten codes with Find. Record the elapsed time and correct answers out of ten. Keep this result separate from the agent trace.
+
 ## Try it in two minutes
 
 1. Use Safari or Chrome to open the app. Wait for **Offline ready**. Reload once while online. Switch on airplane mode, turn Wi-Fi off as well, and reload. A private browser or a webview may restrict storage. On iOS, launch the installed home-screen version online once before disconnecting.
@@ -49,7 +60,7 @@ npm test
 npm start
 ```
 
-Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Deploy the repository root using the included Vercel configuration. It serves **public** and the Node function in **api**. Static-only hosting supports the offline checker only. The local development server handles both modes. The public walkthrough and ZIP are hosted separately from the core offline cache. The video page references the published MP4. Internet is needed to watch it.
+Visit [localhost on port 4173](http://127.0.0.1:4173/). Use a fresh origin or clear the previous service worker when comparing builds. The first build copies locked npm assets, generates the project summary, then hashes the offline file list. Deploy the repository root using the included Vercel configuration. It serves **public** and the Node function in **api**. Static-only hosting supports the offline checker only. The local development server handles both modes. The repository includes the 3:21 video. The build generates public/source.zip from tools/source-files.txt, including the video. When adding a new source file, include it in that manifest. The video and ZIP stay outside the offline cache.
 
 ## How it works
 

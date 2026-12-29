@@ -27,7 +27,7 @@ The extraction script normalises dates, joins split cells and retains PDF page a
 
 ## Data source and evaluation
 
-The app combines 4,192 records from 23 public NSQ tables (Jan 2025–Nov 2026) with 178 records from five CDSCO PDFs. The original PDF-only benchmark used 100 listed and 200 generated non-listed images. At a score of 73, 91 of 100 listed examples triggered review and 0 of 200 negatives triggered an alert. Retries count as misses on listed packs. Results describe a controlled browser test with a fixed label template. On a second set with the threshold fixed, 87 of 100 triggered review and 0 of 200 negatives triggered an alert. The README documents limitations and pending human validation.
+The app combines 4,192 records from 23 public NSQ tables (Jan 2025–Nov 2026) with 178 records from five CDSCO PDFs. The original PDF-only benchmark used 100 listed and 200 generated non-listed images. At a score of 73, 91 of 100 listed examples triggered review and 0 of 200 negatives triggered an alert. Retries count as misses on listed packs. Results describe a controlled browser test with a fixed label template. On a second set with the threshold fixed, 87 of 100 triggered review and 0 of 200 negatives triggered an alert. In both synthetic runs one listed code returned NOT LISTED. A separate stress test with 15 real blister photos returned 15 retries. Verify uncertain readings by hand. Physical phone and human timing tests are pending.
 
 ## Links
 

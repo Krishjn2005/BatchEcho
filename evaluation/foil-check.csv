@@ -1,0 +1,16 @@
+case,public_image_url,tested_image_sha256,batch_output,expiry_output,initial_offline_result
+blist0,https://pharma.medibuddy.in/1000264159/watermark/c02cf28a-f2a5-4883-ba95-23f25987c1c2.png,617ea006a8eed10d67dec5ef761c76bf70a667e1740bdca05d63bbcbcf6fe645,Check print,—,RETRY
+blist1,https://onemg.gumlet.io/l_watermark_346%2Cw_480%2Ch_480/a_ignore%2Cw_480%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/a09bbb67-6ce0-4f6f-9de9-9ccae090980b.jpeg?dpr=3&format=auto,85421bd17e7bee44a9f1a4db947a1f2d342878fdf971a19cb84e53924559765f,Check print,—,RETRY
+blist2,https://storage.googleapis.com/dawaadost.appspot.com/blogs/77653d3a-c68c-4089-8a02-4690b19f2503.jpg,1f44eabe8435c5fce1f56509ec1c149ca84383acf4ed0808e599a959236c5733,Check print,—,RETRY
+blist3,https://images.apollo247.in/pub/media/catalog/product/H/E/HEP0250_2_1.jpg?tr=q-80,4699246bba0c52ae6ba14a39e6483b0b655c1e50fa7a9226fa8c8e8a0435d341,Check print,—,RETRY
+blist4,https://cdn01.pharmeasy.in/dam/productsnowatermark/100825/kstat-250mg-strip-of-10-tablets-back-7-1756902719-non-watermarked.jpg,f28f56ee1bda7d16bffbcaf60a74137f3089ba8038a5988f31ceb6f417ae32ef,18102208,—,RETRY
+blist5,https://onemg.gumlet.io/l_watermark_346%2Cw_480%2Ch_480/a_ignore%2Cw_480%2Ch_480%2Cc_fit%2Cq_auto%2Cf_auto/f2564dd4-a8de-4cea-8d2d-b24cdcd14342.jpeg?dpr=3&format=auto,1abe24630f65ed78e29158130f05407245aa99d94be2a6e7f636b214e5d38e12,Check print,—,RETRY
+blist6,https://images.apollo247.in/pub/media/catalog/product/s/y/syn0157_2.jpg?tr=q-80,a753a62a96fd4e0f9bfc0d79a3141b280d45f86618e5bd80c7322dcd2ac21812,Check print,—,RETRY
+blist7,https://hp-media-prod-bucket.s3.ap-south-1.amazonaws.com/media/masters/product_size_images/DSC_9695_WvfpL5X_AhSel2y.JPG,a8f5e2092f92f5daa34af877b7ba1af81b48b93e9c6632add9e5e053cf448e49,Check print,—,RETRY
+blist8,https://positrarx.com/api/positrarx/e812ed14-c429-11eb-ac66-2d8af994f7f5-image_58.jpg,98118cd4df9f32760d1dc2b4719526ac1f8b0d372a4a7bfb725a57428f44cae2,Check print,—,RETRY
+blist9,https://rigmeds-main.s3.ap-south-1.amazonaws.com/24013/Celin-New-1.jpg,6056b28acc84cdc94d99e388f7e2084275efdb62cf467f2ec182ea13ac8df49b,Check print,—,RETRY
+foils4,https://media.globalnews.ca/videostatic/955/286/EXPIRED_PRESCRIPTIONS_%28_TOR1BY0H_848x480_1164951107648.jpg,1b52c07d5412ba2c24647d9e7fe3de03053a0c563ef67d7f2d19f705f42c99df,Check print,—,RETRY
+foils5,https://www.awasthimedical.com/image/cache/catalog/TRIPLEX%20PLUS-1000x1000.jpeg,31ea020215a453279b00241d4a00cf44d5276c3349efa7a9529d00c5a781febe,Check print,—,RETRY
+foils7,https://filo-question-diagrams.cdn.askfilo.com/6989429_aEcTMg_1758289418548052792_image_crop_20b2730c-787d-49cf-8acc-8b8da466e8193074323525273929374.jpg,9601cbde0329af9f6fe520cc09a7b27b00eaa30801b071f6ddda1f5d440944d4,Check print,—,RETRY
+foils8,https://sindamachine.com/wp-content/uploads/2024/10/Strip-Packing-Machine-SPM-Series-1.jpg,5b862ecc1bb7ce682b748a1171ba03315d5b9b9af51ed998f8d9c7d4032a7297,Check print,—,RETRY
+packs8,https://d1s24u4ln0wd0i.cloudfront.net/med/14000/TRYPTOMER%20G%20100MG%20TAB%201X10_5.webp,eaea218093194400ee7bec82af9b59be8c31bea7571065c1253d685d4fa78f7e,Check print,—,RETRY

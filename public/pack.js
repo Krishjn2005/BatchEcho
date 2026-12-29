@@ -40,6 +40,9 @@ export function packText(text){
  const codes=[];
  for(const m of flat.matchAll(batch)){
   const c=m[1];
+  // A blurred photo can merge MFG or EXP and a printed date into the lot.
+  // Do not guess where the original code ended.
+  if(/(?:JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[./-]20[0-9]{2}$/.test(c))continue;
   const looksLikeDate=/^(?:\d{1,2}|[A-Z]{3})[./-](?:20)?\d\d$/.test(c)&&dateToken.test(c);
   if(!/\d/.test(c)||norm(c).length<3||looksLikeDate||/^\d+\.\d{1,2}$/.test(c)||/^\d+(?:MG|ML|MCG)$/.test(c)||/^(?:EXP|MFG|MFD|MRP|RS)[./-]/.test(c))continue;
   if(!codes.some(s=>norm(s)===norm(c)))codes.push(c)

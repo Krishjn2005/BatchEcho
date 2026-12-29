@@ -17,7 +17,7 @@ const time=ms=>(ms/1000).toFixed(2)+' s';
 const states=['MATCH','NEAR MATCH','NOT LISTED','RETRY'];
 const alerts=['circle-alert','scan-text','file-search','rotate-ccw'];
 const colors=['red','amber','slate','amber'];
-const aboutStatus={en:['Check this entry with a pharmacist before taking action.','Check the highlighted details. Read the print again or type the code.','No entry in these saved lists. This does not establish safety or approval.','Move closer, reduce glare or enter the batch code by hand.'],hi:['फार्मासिस्ट से मूल सूची की जाँच कराएँ।','बैच नंबर और विवरण फिर से जाँचें।','इस सूची में नहीं मिला। सुरक्षा या स्वीकृति की पुष्टि नहीं हुई है।','रोशनी बदलें या बैच नंबर टाइप करें।'],mr:['मूळ नोंद फार्मासिस्टकडून तपासून घ्या.','बॅच क्रमांक आणि तपशील पुन्हा तपासा.','या यादीत सापडले नाही. सुरक्षिततेची किंवा मंजुरीची खात्री नाही.','प्रकाश बदला किंवा बॅच क्रमांक टाइप करा.']};
+const aboutStatus={en:['Check this entry with a pharmacist before taking action.','Check the highlighted details. Read the print again or type the code.','No match in the saved lists. Safety is unknown. Check the original source with a pharmacist.','Move closer, reduce glare or enter the batch code by hand.'],hi:['फार्मासिस्ट से मूल सूची की जाँच कराएँ।','बैच नंबर और विवरण फिर से जाँचें।','इस सूची में नहीं मिला। सुरक्षा या स्वीकृति की पुष्टि नहीं हुई है।','रोशनी बदलें या बैच नंबर टाइप करें।'],mr:['मूळ नोंद फार्मासिस्टकडून तपासून घ्या.','बॅच क्रमांक आणि तपशील पुन्हा तपासा.','या यादीत सापडले नाही. सुरक्षिततेची किंवा मंजुरीची खात्री नाही.','प्रकाश बदला किंवा बॅच क्रमांक टाइप करा.']};
 const labels={en:states,hi:['मिलान','संभावित मिलान','सूची में नहीं','फिर प्रयास करें'],mr:['जुळणी','संभाव्य जुळणी','यादीत नाही','पुन्हा प्रयत्न करा']};
 let lang=get('lang','en'),tts,stock=get('stock',[]),log=get('log',[]),records=[],version=202503,source,packets=[],report,accuracy,idx=0,busy=false,res,tab,stream,toastTimer,cacheReady=false,ocrReady=false,five=[],manual=get('manual',null),run=get('ten',null),clock,selected,stage=0,extra=get('deltas',[]);
 const tr=(en,hi,mr)=>lang==='en'?en:lang==='hi'?hi:mr;
@@ -92,7 +92,7 @@ function photoResult(o){
   [tr('Expiry','एक्सपायरी','मुदत'),x.exp||'—'],
   [tr('Made','निर्माण','निर्मिती'),x.made],
   ['MRP',x.mrp?'₹'+x.mrp:''],
-  [tr('Printed amounts','छपी मात्रा','छापलेले प्रमाण'),x.units],
+  [tr('Printed amounts','छपी मात्रा','छापलेले प्रमाण'),retry?'':x.units],
   [tr('Manufacturer','निर्माता','उत्पादक'),x.maker],
   ['GTIN',x.gtin]
  ];
@@ -261,7 +261,7 @@ function drawComparison(){
  '<div class="options">'+btn('manual',completed?'Repeat PDF test':'Time PDF search','timer','primary')+btn('ten','Scan ten','scan-text')+'</div>')+
  (completed?'<p>PDF responses correct · '+manual.score+'/10. '+(manual.score===10?'Measured time ratio · '+(manual.ms/(run?.total??report.total)).toFixed(1)+'×.':'Review any incorrect responses before comparing.')+'</p>':'')+
  '<small id="timingnote">'+(run?'Local scan run':'Recorded browser run')+' · OCR and lookup only, excluding photo capture. PDF time includes finding and entering responses.</small>'+
- '<div id="progress"></div><details><summary>Why is the PDF time blank?</summary><p>The timer needs a person to complete ten lookups. An agent took 27.92 s to enter and check these ten codes one by one in the PDF. That includes tool delays and cannot establish human speed.</p></details><details><summary>See the ten test codes</summary><p class="mono">'+packs.map(p=>p.code).join(' · ')+'</p></details>';
+ '<div id="progress"></div><details><summary>Why is the PDF time blank?</summary><p>The timer needs a person to complete ten lookups. Open the June PDF first. Start the timer, search each code using Find and record Listed or Absent. Stop after all ten. Report the time and score together.</p></details><details><summary>See the ten test codes</summary><p class="mono">'+packs.map(p=>p.code).join(' · ')+'</p></details>';
  if(manual&&!completed)clock=setInterval(()=>{if($('#tick'))$('#tick').textContent=time(Date.now()-manual.start)},200)
 }
 async function runTen(){

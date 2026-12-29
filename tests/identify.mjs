@@ -56,3 +56,6 @@ test('photo endpoint accepts only bounded, same-site JSON image requests',async(
  assert.equal(await call('POST',{},{'sec-fetch-site':'cross-site'}),415);
  assert.equal(await call('POST',{},{'content-length':'8000000'}),413)
 })
+test('discard a fused date instead of proposing it as a lot',()=>{
+ assert.equal(extractLabel([line('B.No.CHF-874FG.DEC.2021')]).code,'')
+});

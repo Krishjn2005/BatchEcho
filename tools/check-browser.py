@@ -14,6 +14,14 @@ try:
   errors=[]
   page.on('pageerror',lambda e:errors.append(str(e)))
   page.goto(f'http://127.0.0.1:{port}/');page.wait_for_selector('#cache.online')
+  assert page.locator('.reader-switch a[aria-current=page]').get_attribute('href')=='#check'
+  for action in ('type','camera'):
+   button=page.locator('.ctas [data-do='+action+']')
+   assert button.bounding_box()['height']>=44
+  page.locator('.reader-switch a[href="#identify"]').click()
+  page.wait_for_selector('.reader-switch a[href="#identify"][aria-current=page]')
+  page.goto(f'http://127.0.0.1:{port}/')
+  page.wait_for_selector('#view canvas')
   context.set_offline(True)
   page.reload();page.wait_for_selector('#view canvas')
   assert page.evaluate('!navigator.onLine')
@@ -37,7 +45,11 @@ try:
   assert page.evaluate("async()=>{const r=await fetch('docs/june.pdf');return r.ok&&(await r.blob()).size===188795}")
   nav('alerts');page.locator('#find').fill('TLL-504')
   assert page.locator('.results summary').count()==1
-  nav('lab');click('manual');click('begin');click('yes');click('stop')
+  nav('lab')
+  page.wait_for_selector('.metric')
+  assert 'April PDF extraction' in page.locator('.metric').nth(0).inner_text()
+  assert 'synthetic labels' in page.locator('.metric').nth(1).inner_text()
+  click('manual');click('begin');click('yes');click('stop')
   nav('check')
   for lang in ['mr','hi','en']:page.locator('#lang').select_option(lang)
   assert not errors,errors

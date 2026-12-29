@@ -5,8 +5,8 @@ import {decide,norm} from './engine.js';
 
 export function switcher(online,icon,tr){
  return `<div class="reader-switch">
- <a href="#identify" ${online?'aria-current="page"':''}>${icon('scan-text',18)} ${tr('Identify medicine','दवा पहचानें','औषध ओळखा')}</a>
- <a href="#check" ${!online?'aria-current="page"':''}>${icon('wifi-off',17)} ${tr('Offline batch','ऑफ़लाइन बैच','ऑफलाइन बॅच')}</a></div>`
+ <a href="#check" ${!online?'aria-current="page"':''}>${icon('wifi-off',17)} ${tr('Offline batch','ऑफ़लाइन बैच','ऑफलाइन बॅच')}</a>
+ <a href="#identify" ${online?'aria-current="page"':''}>${icon('scan-text',18)} ${tr('Identify medicine','दवा पहचानें','औषध ओळखा')}</a></div>`
 }
 
 // Decode in the browser. Canvas exports just the label pixels, not EXIF or a filename.

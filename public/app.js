@@ -51,8 +51,8 @@ function safety(){return '<div class="scope">'+icon('info',18)+'<span>'+tr('Trai
 function scanPage(){
  main.innerHTML=switcher(false,icon,tr)+title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five scans','पाँच स्कैन','पाच स्कॅन'),'play','outline'))+
  '<div class="split"><section class="scanner"><div class="scanhead"><span>'+icon('scan-line')+' <b id="packtitle"></b></span><span id="capturetype"></span></div><div id="view" class="view"></div><div class="rail" id="rail"></div>'+
- '<div class="ctas">'+btn('scan',tr('Scan sample','स्कैन करें','स्कॅन करा'),'scan-text','honey')+btn('camera',tr('Camera','कैमरा','कॅमेरा'),'camera','glass')+'</div>'+
- '<div class="below">'+btn('upload',tr('Open photo','फोटो चुनें','फोटो निवडा'),'image-up','flat')+btn('type',tr('Type batch','नंबर लिखें','क्रमांक लिहा'),'keyboard','flat')+btn('qr','GS1 QR','qr-code','flat')+'</div></section><section id="out" aria-live="polite" class="panel"></section></div><section id="trials"></section>'+safety();
+ '<div class="ctas">'+btn('type',tr('Type batch','नंबर लिखें','क्रमांक लिहा'),'keyboard','honey')+btn('camera',tr('Camera','कैमरा','कॅमेरा'),'camera','glass')+'</div>'+
+ '<div class="below">'+btn('scan',tr('Scan sample','स्कैन करें','स्कॅन करा'),'scan-text','flat')+btn('upload',tr('Open photo','फोटो चुनें','फोटो निवडा'),'image-up','flat')+btn('qr','GS1 QR','qr-code','flat')+'</div></section><section id="out" aria-live="polite" class="panel"></section></div><section id="trials"></section>'+safety();
  if(customView)replaceView(customView.c,customView.title);else sample(idx);
  result();fiveList()
 }
@@ -243,7 +243,7 @@ function labPage(){
  const r=report,a=r.at1,acc=accuracy,t=r.repeat;
  const metric=(n,s)=>'<div class="metric"><strong>'+n+'</strong><span>'+s+'</span></div>';
  main.innerHTML=title('Evaluation &nbsp; / &nbsp; FH-2','Test bench',btn('five','Run five scans','play','outline'))+
- '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','April field accuracy')+metric(a.recall.toFixed(0)+'%','Recall at ≤1% false alerts')+metric(time(r.ms),'Median of five sample scans')+metric(time(r.total),'Ten scans · recorded run')+'</div>'+
+ '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','April PDF extraction · 180 fields')+metric(a.recall.toFixed(0)+'%','Recall on synthetic labels')+metric(time(r.ms),'Median of five synthetic scans')+metric(time(r.total),'Ten synthetic scans · recorded')+'</div>'+
  '<div class="split lab"><section class="panel"><div class="over">10 identical codes</div><h2>PDF versus scanner</h2><p>Use Find in the June report for each code. Return here and tap Listed or Absent. The timer stops after ten answers.</p><div id="comparison"></div></section>'+
  '<section class="panel"><div class="over">300 synthetic images · Original PDF test</div><h2>How many did we miss?</h2><p>The recorded numbers use the 178-record PDF set and generated labels. Camera photos and the larger index are outside this benchmark.</p><p><b>'+ (a.n-a.tp)+' of '+a.n+' listed packs missed</b> at '+a.fp+' false alerts in '+a.m+' negatives ('+a.fpr.toFixed(1)+'%). We selected a score threshold of '+a.threshold+' on this test set.</p>'+
  '<div class="sheet"><div><b>Print</b><b>Found</b><b>False alerts</b></div>'+Object.entries(r.byStyle).map(([s,v])=>'<div><span>'+({dot:'Dot matrix',clean:'Clean',blur:'Blur',glare:'Glare'})[s]+'</span><span>'+v.tp+' / '+v.n+'</span><span>'+v.fp+' / '+v.m+'</span></div>').join('')+'</div>'+
@@ -256,7 +256,7 @@ function drawComparison(){
  clearInterval(clock);
  const o=$('#comparison');if(!o)return;
  const completed=manual?.ms!=null;const count=manual?.answers?.length||0;
- o.innerHTML='<div class="times"><div><small>PDF lookup</small><strong id="tick">'+(completed?time(manual.ms):'—')+'</strong></div><div><small>Scan time</small><strong id="scanTime">'+time(run?.total??report.total)+'</strong></div></div>'+
+ o.innerHTML='<div class="times"><div><small>Human PDF lookup</small><strong id="tick">'+(completed?time(manual.ms):'—')+'</strong></div><div><small>Scan time</small><strong id="scanTime">'+time(run?.total??report.total)+'</strong></div></div>'+
  (manual&&!completed?'<div class="active"><small>Lookup '+(count+1)+' of 10 &nbsp; · &nbsp; Timer running</small><h2 class="mono">'+packs[count].code+'</h2><a href="docs/june.pdf" class="link" target="_blank" rel="noopener">Open June PDF</a><div class="options">'+btn('yes','Listed','check','primary')+btn('no','Absent','x')+btn('stop','Cancel','','simple')+'</div></div>':
  '<div class="options">'+btn('manual',completed?'Repeat PDF test':'Time PDF search','timer','primary')+btn('ten','Scan ten','scan-text')+'</div>')+
  (completed?'<p>PDF responses correct · '+manual.score+'/10. '+(manual.score===10?'Measured time ratio · '+(manual.ms/(run?.total??report.total)).toFixed(1)+'×.':'Review any incorrect responses before comparing.')+'</p>':'')+
@@ -299,7 +299,7 @@ function route(){
  clearInterval(clock);
  if(modal.open)modal.close();
  destroyReader?.();destroyReader=null;
- tab=location.hash.slice(1)|| (navigator.onLine?'identify':'check');
+ tab=location.hash.slice(1)||'check';
  if(!['stock','alerts','lab','about','identify'].includes(tab))tab='check';
  if(tab==='identify'){
   nav();destroyReader=identifyPage({main,title,icon,escape,records,evidence,badge,message:status=>aboutStatus[lang][states.indexOf(status)],tr});window.scrollTo(0,0);return

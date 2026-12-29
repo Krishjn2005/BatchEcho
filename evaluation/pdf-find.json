@@ -1,76 +1,19 @@
 {
-  "description": "Agent-operated, one exact find at a time using PyMuPDF on the bundled June central PDF. Wall time includes tool and model latency. No human operator or evidence of time savings.",
-  "answers": [
-    {
-      "batch": "TLL-504",
-      "pages": [
-        4
-      ],
-      "seconds": 0.061,
-      "response": "Y"
-    },
-    {
-      "batch": "RX78263",
-      "pages": [],
-      "seconds": 2.884,
-      "response": "N"
-    },
-    {
-      "batch": "AZ72098",
-      "pages": [],
-      "seconds": 5.468,
-      "response": "N"
-    },
-    {
-      "batch": "DP2143",
-      "pages": [
-        2
-      ],
-      "seconds": 8.227,
-      "response": "Y"
-    },
-    {
-      "batch": "KT86572",
-      "pages": [],
-      "seconds": 10.748,
-      "response": "N"
-    },
-    {
-      "batch": "P25L269",
-      "pages": [
-        1
-      ],
-      "seconds": 13.219,
-      "response": "Y"
-    },
-    {
-      "batch": "DS87316",
-      "pages": [],
-      "seconds": 15.715,
-      "response": "N"
-    },
-    {
-      "batch": "AYC-2407",
-      "pages": [
-        5
-      ],
-      "seconds": 19.22,
-      "response": "Y"
-    },
-    {
-      "batch": "MV13397",
-      "pages": [],
-      "seconds": 22.334,
-      "response": "N"
-    },
-    {
-      "batch": "NFDT1201",
-      "pages": [
-        6
-      ],
-      "seconds": 25.209,
-      "response": "Y"
-    }
+  "status": "pending",
+  "description": "Human stopwatch comparison. Use Tests > Time PDF search. Open the June PDF before starting the clock. Record ten responses including time spent switching tabs.",
+  "source": "public/docs/june.pdf",
+  "batches": [
+    "TLL-504",
+    "RX78263",
+    "AZ72098",
+    "DP2143",
+    "KT86572",
+    "P25L269",
+    "DS87316",
+    "AYC-2407",
+    "MV13397",
+    "NFDT1201"
   ],
-  "seconds": 27.92
+  "elapsed_seconds": null,
+  "correct_out_of_ten": null
 }

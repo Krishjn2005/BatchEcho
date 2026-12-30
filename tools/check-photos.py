@@ -57,7 +57,14 @@ try:
     assert 'RETRY' in out and 'NOT LISTED' not in out
     if mode=='missing':
      assert '05/2024' in out and 'past' in out
-     click('edit');page.locator('#edit [name=code]').fill('ZK72984');page.locator('#edit .primary').click()
+     click('edit')
+     ref=page.locator('#ref')
+     assert ref.locator('canvas').count()==1
+     ref.click()
+     assert ref.evaluate("r=>r.scrollWidth>r.clientWidth && r.getAttribute('aria-pressed')==='true'")
+     ref.press('Enter')
+     assert ref.get_attribute('aria-pressed')=='false'
+     page.locator('#edit [name=code]').fill('ZK72984');page.locator('#edit .primary').click()
      page.wait_for_selector('.packfields')
      assert 'NOT LISTED' in page.locator('#out').inner_text()
      for lang,warning in [('hi','फ़ार्मासिस्ट के साथ मूल सूचना'),('mr','फार्मासिस्टसोबत मूळ सूचना'),('en','original source with a pharmacist')]:

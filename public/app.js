@@ -1,3 +1,4 @@
+import {focusBatch} from './focus.js';
 import {identifyPage,switcher} from './identify.js';
 import {icons} from './icons.js';
 import {norm,term,expiry,decide,median,recheck,alerted,csvCell} from './engine.js';
@@ -39,7 +40,7 @@ function show(s){
  modal.innerHTML='<div class="modalbody">'+btn('close','','x','close','aria-label="Close"')+s+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 function stopCamera(){stream?.getTracks().forEach(t=>t.stop());stream=null}
-modal.addEventListener('close',()=>{stopCamera();modal.innerHTML=''});
+modal.addEventListener('close',()=>{stopCamera();if(!modal.open)modal.innerHTML=''});
 function listen(status){
  tts?.pause();tts=new Audio('./voice/'+lang+states.indexOf(status)+'.mp3');tts.play().catch(()=>notify('Tap Listen to play the offline prompt.'))
 }
@@ -49,10 +50,10 @@ function title(eyebrow,headline,extra=''){
 }
 function safety(){return '<div class="scope">'+icon('info',18)+'<span>'+tr('Training only. Selected CDSCO alerts, Jan 2025–Nov 2026. A missing entry cannot establish safety.','केवल प्रशिक्षण। जनवरी 2025 से नवंबर 2026 के चुनिंदा अलर्ट। सूची में न होना सुरक्षा का प्रमाण नहीं है।','फक्त प्रशिक्षणासाठी. जानेवारी २०२५ ते नोव्हेंबर २०२६ मधील निवडक सूचना. यादीत नसणे म्हणजे सुरक्षिततेची खात्री नाही.')+'</span></div>'}
 function scanPage(){
- main.innerHTML=switcher(false,icon,tr)+title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five scans','पाँच स्कैन','पाच स्कॅन'),'play','outline'))+
+ main.innerHTML=switcher(false,icon,tr)+title('Pharmacy workspace &nbsp; / &nbsp; FH-2',tr('Check a medicine batch','दवा के बैच की जाँच करें','औषधाची बॅच तपासा'),btn('five',tr('Run five samples','पाँच नमूने','पाच नमुने'),'play','outline'))+
  '<div class="split"><section class="scanner"><div class="scanhead"><span>'+icon('scan-line')+' <b id="packtitle"></b></span><span id="capturetype"></span></div><div id="view" class="view"></div><div class="rail" id="rail"></div>'+
  '<div class="ctas">'+btn('type',tr('Type batch','नंबर लिखें','क्रमांक लिहा'),'keyboard','honey')+btn('camera',tr('Camera','कैमरा','कॅमेरा'),'camera','glass')+'</div>'+
- '<div class="below">'+btn('scan',tr('Scan sample','स्कैन करें','स्कॅन करा'),'scan-text','flat')+btn('upload',tr('Open photo','फोटो चुनें','फोटो निवडा'),'image-up','flat')+btn('qr','GS1 QR','qr-code','flat')+'</div></section><section id="out" aria-live="polite" class="panel"></section></div><section id="trials"></section>'+safety();
+ '<div class="below">'+btn('scan',tr('Scan sample','स्कैन करें','स्कॅन करा'),'scan-text','flat')+btn('upload',tr('Open photo','फोटो चुनें','फोटो निवडा'),'image-up','flat')+btn('qr','GS1 QR','qr-code','flat')+'</div>'+btn('focusNew',tr('Shiny strip? Focus on batch','चमकीली स्ट्रिप? बैच पर फ़ोकस करें','चमकदार पट्टी? बॅचवर लक्ष द्या'),'focus','focusStart')+'</section><section id="out" aria-live="polite" class="panel"></section></div><section id="trials"></section>'+safety();
  if(customView)replaceView(customView.c,customView.title);else sample(idx);
  result();fiveList()
 }
@@ -81,6 +82,7 @@ function photoResult(o){
   current:tr('The expiry reads as this month. Check the exact date on the strip.','इस महीने की तारीख दिख रही है। पैक पर जाँचें।','या महिन्याची तारीख दिसते. पट्टीवर तपासा.')
  }[date];
  const hint={
+  stamp:tr('A possible ink stamp needs confirmation. Compare it with the printed batch.','संभावित बैच नंबर को प्रिंट से मिलाएँ।','संभाव्य बॅच क्रमांक छपाईशी जुळवा.'),
   unavailable:tr('Text reader unavailable. Type the batch below.','बैच नंबर लिखें।','बॅच क्रमांक लिहा.'),
   missing:tr('Include the line marked Batch, B.No. or LOT. Move the strip out of glare.','Batch, B.No. या LOT वाली लाइन दिखाएँ। चमक कम करें।','Batch, B.No. किंवा LOT ओळ दाखवा. चमक कमी करा.'),
   conflict:tr('Different codes or dates were read. Check one strip at a time.','अलग-अलग कोड या तारीखें मिलीं। एक ही स्ट्रिप जाँचें।','वेगळे कोड किंवा तारखा दिसल्या. एकच पट्टी तपासा.'),
@@ -110,7 +112,7 @@ function photoResult(o){
  (reason==='conflict'&&alternatives.length>1?'<p class="mono">'+escape(alternatives.slice(0,5).join(' / '))+'</p>':'')+
  detail+'<small>'+tr('Saved alerts','सहेजे गए अलर्ट','साठवलेले इशारे')+' · '+records.length.toLocaleString('en-IN')+' · '+period()+'</small>'+
  '<small>'+tr('A scan cannot confirm safety or authenticity.','स्कैन से सुरक्षा या असली होने की पुष्टि नहीं होती।','स्कॅन सुरक्षितता किंवा अस्सलपणा सिद्ध करत नाही.')+'</small>'+
- '<div class="options">'+btn('edit',x.code?tr('Edit & check','सुधारें','दुरुस्त करा'):tr('Enter batch','बैच लिखें','बॅच लिहा'),'keyboard','primary')+
+ '<div class="options">'+(customView&&['Camera','Photo'].includes(customView.title)?btn('focus',tr('Focus on batch','बैच पर फ़ोकस','बॅचवर लक्ष द्या'),'focus',retry?'primary':'soft'):'')+btn('edit',x.code?tr('Edit & check','सुधारें','दुरुस्त करा'):tr('Enter batch','बैच लिखें','बॅच लिहा'),'keyboard',retry?'soft':'primary')+
  btn('camera',tr('Retake','फिर से लें','पुन्हा घ्या'),'camera')+(customView?btn('rotate',tr('Rotate & read','घुमाएँ','फिरवा'),'rotate-ccw'):'')+btn('listen',tr('Listen','सुनें','ऐका'),'volume-2')+
  (!retry&&!x.code.includes('?')&&!x.uncertain?btn('shelf','Save to shelf','plus'):'')+(alerted(status)?btn('log','Log review','clipboard-check'):'')+'</div>'+
  (retry&&navigator.onLine?'<a class="btn soft" href="#identify">'+icon('wifi')+tr('Read the medicine name online','ऑनलाइन नाम पढ़ें','ऑनलाइन नाव वाचा')+'</a>':'')+
@@ -142,6 +144,12 @@ async function check(c){
   $('#out').innerHTML='<div class="load">Reading on device…</div>';
   const photo=customView?.title!=='Synthetic GS1';
   const x=photo?await readPack(c,records):await scan(c,records);
+  if(x.stamp){
+   if(tab==='check'&&customView?.c===c){
+    res=x;result();entry({code:x.stamp.code},false,x.stamp.crop)
+   }
+   return
+  }
   if(!customView)x.method='Sample';
   res=x;result();
   if(innerWidth<=760)$('#out')?.scrollIntoView({behavior:'smooth',block:photo?'start':'center'});
@@ -165,8 +173,57 @@ function frame(img,w,h){
  const c=document.createElement('canvas'),scale=Math.min(1,1700/Math.max(w,h));c.width=w*scale;c.height=h*scale;
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c
 }
-function entry(x={},correcting=false){
+function focusMenu(){
+ show('<h2>'+tr('Focus on the batch','बैच पर फ़ोकस करें','बॅचवर लक्ष केंद्रित करा')+'</h2><p>'+tr('Choose one strip. Keep B.No. or LOT in view and tilt away from glare. The photo stays on this device.','स्ट्रिप पर B.No. या LOT दिखाएँ। फोटो डिवाइस पर ही रहेगी।','पट्टीवरील B.No. किंवा LOT दाखवा. फोटो याच डिव्हाइसवर राहतो.')+'</p>'+
+ '<div class="options">'+btn('focusFile',tr('Take or open photo','फ़ोटो चुनें','फोटो निवडा'),'camera','primary')+btn('demoFoil',tr('Try real foil','असली स्ट्रिप का उदाहरण','खऱ्या पट्टीचे उदाहरण'),'scan-line')+'</div>'+
+ '<small>Example only · <a href="https://commons.wikimedia.org/wiki/File:Favipill_800_-_Favipiravir_Tablets_800_mg_-_Howrah_2023-05-15_9871.jpg" target="_blank" rel="noopener noreferrer">Favipill 800, Howrah</a> by Biswarup Ganguly · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. The reader resizes and isolates print.</small>')
+}
+function focusImage(source){
+ focusBatch({source,show,tr,startOCR,type:()=>entry({},false,null,source),accept:({code,crop})=>{
+  // Start a fresh typed check. Do not combine the selection with guesses
+  // about the product or dates from a previous scan.
+  entry({code},false,crop,source)
+ }})
+}
+function entry(x={},correcting=false,crop=null,reference=null){
+ const shot=reference||((correcting||crop||!x.code)&&['Photo','Camera'].includes(customView?.title)?customView.c:null);
  show('<h2>Check printed text</h2><p>Use ? for one unreadable character. Pack details help distinguish similar codes.</p><form id="edit" data-correct="'+(correcting?'yes':'no')+'"><label>Batch number<input name="code" required maxlength="35" autocapitalize="characters" placeholder="TLL-50?" value="'+escape(x.code)+'"></label><label>Product<input name="name" maxlength="100" value="'+escape(x.name)+'"></label><label>Manufacturer<input name="maker" maxlength="100" value="'+escape(x.maker)+'"></label><label>Expiry month<input name="exp" maxlength="7" placeholder="MM/YYYY" value="'+escape(x.exp)+'"></label><div class="options"><button class="primary">Check batch</button>'+btn('example','Try unclear digit','','soft','type="button"')+'</div></form>')
+ if(shot){
+  const hint=tr('Tap to zoom, drag to move. Copy only what you can read.','बड़ा करने के लिए टैप करें। केवल साफ़ नंबर लिखें।','मोठे करण्यासाठी टॅप करा. फक्त स्पष्ट क्रमांक लिहा.');
+  const region=document.createElement(crop?'details':'div');
+  region.className='photoDetails';
+  region.innerHTML=(crop?'<summary>'+tr('Compare with full photo','पूरी फ़ोटो देखें','पूर्ण फोटो पाहा')+'</summary>':'')+
+   '<div id="ref" class="ref" tabindex="0" role="button" aria-pressed="false" aria-label="'+hint+'"></div><p class="refhint">'+hint+'</p>';
+  $('#edit').before(region);
+  const c=document.createElement('canvas'),box=$('#ref');
+  c.width=shot.width;c.height=shot.height;c.getContext('2d').drawImage(shot,0,0);box.append(c);
+  const zoom=e=>{
+   const r=c.getBoundingClientRect();
+   const fx=e?Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)):.5;
+   const fy=e?Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)):.5;
+   const on=box.classList.toggle('zoom');
+   box.setAttribute('aria-pressed',String(on));
+   box.scrollLeft=on?c.offsetWidth*fx-box.clientWidth/2:0;
+   box.scrollTop=on?c.offsetHeight*fy-box.clientHeight/2:0
+  };
+  box.addEventListener('click',zoom);
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom()}});
+ }
+ if(crop){
+  const form=$('#edit');
+  $('#modal h2').textContent=tr('Verify the batch','बैच की पुष्टि करें','बॅच तपासा');
+  $('#modal p').textContent=x.code?tr('Suggested reading. Compare every character with the original strip.','सुझाया गया नंबर। हर अक्षर स्ट्रिप से मिलाएँ।','सुचवलेला क्रमांक पट्टीशी जुळतो का तपासा.'):tr('No reliable reading. Type the code only if you can read it clearly.','रीडिंग स्पष्ट नहीं है। साफ़ दिखे तो ही नंबर लिखें।','क्रमांक स्पष्ट दिसत असेल तरच लिहा.');
+  const preview=document.createElement('div');preview.className='focusReview';
+  preview.append(crop);($('#modal .photoDetails')||form).before(preview);
+  const label=document.createElement('label');label.className='confirmBatch';
+  const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.required=true;
+  label.append(checkbox,tr('I checked this code against the printed batch.','मैंने नंबर को छपे बैच से मिलाया है।','मी छापलेला बॅच क्रमांक तपासला.'));
+  form.elements.code.addEventListener('input',()=>{checkbox.checked=false});
+  form.dataset.source='focus';
+  form.querySelector('label').after(label);
+  form.querySelector('[data-do=example]').remove();
+  form.querySelector('.primary').textContent=tr('Check batch','बैच जाँचें','बॅच तपासा')
+ }
 }
 function fiveList(){
  const a=$('#trials');if(!a||!five.length)return;
@@ -181,7 +238,7 @@ async function runFive(){
   five.push(x);res=x;result();fiveList();$('#view').classList.remove('sweep');await wait(650)
  }
  if(innerWidth<=760)$('#trials')?.scrollIntoView({behavior:'smooth',block:'center'})
- }finally{main.classList.remove('busy');busy=false;el.innerHTML=icon('play')+tr('Run five scans','पाँच स्कैन','पाच स्कॅन')}
+ }finally{main.classList.remove('busy');busy=false;el.innerHTML=icon('play')+tr('Run five samples','पाँच नमूने','पाच नमुने')}
 }
 const uid=()=>crypto.randomUUID?.()||String(Date.now());
 function saveForm(logMode=false,target=res){
@@ -242,7 +299,7 @@ function exportLog(){
 function labPage(){
  const r=report,a=r.at1,acc=accuracy,t=r.repeat;
  const metric=(n,s)=>'<div class="metric"><strong>'+n+'</strong><span>'+s+'</span></div>';
- main.innerHTML=title('Evaluation &nbsp; / &nbsp; FH-2','Test bench',btn('five','Run five scans','play','outline'))+
+ main.innerHTML=title('Evaluation &nbsp; / &nbsp; FH-2','Test bench',btn('five','Run five samples','play','outline'))+
  '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','April PDF extraction · 180 fields')+metric(a.recall.toFixed(0)+'%','Recall on synthetic labels')+metric(time(r.ms),'Median of five synthetic scans')+metric(time(r.total),'Ten synthetic scans · recorded')+'</div>'+
  '<div class="split lab"><section class="panel"><div class="over">10 identical codes</div><h2>PDF versus scanner</h2><p>Use Find in the June report for each code. Return here and tap Listed or Absent. The timer stops after ten answers.</p><div id="comparison"></div></section>'+
  '<section class="panel"><div class="over">300 synthetic images · Original PDF test</div><h2>How many did we miss?</h2><p>The recorded numbers use the 178-record PDF set and generated labels. Camera photos and the larger index are outside this benchmark.</p><p><b>'+ (a.n-a.tp)+' of '+a.n+' listed packs missed</b> at '+a.fp+' false alerts in '+a.m+' negatives ('+a.fpr.toFixed(1)+'%). We selected a score threshold of '+a.threshold+' on this test set.</p>'+
@@ -300,11 +357,12 @@ function route(){
  if(modal.open)modal.close();
  destroyReader?.();destroyReader=null;
  tab=location.hash.slice(1)||'check';
+ const showFoil=tab==='foil';
  if(!['stock','alerts','lab','about','identify'].includes(tab))tab='check';
  if(tab==='identify'){
   nav();destroyReader=identifyPage({main,title,icon,escape,records,evidence,badge,message:status=>aboutStatus[lang][states.indexOf(status)],tr});window.scrollTo(0,0);return
  }
- nav();({check:scanPage,stock:stockPage,alerts:ledgerPage,lab:labPage,about})[tab]();window.scrollTo(0,0)
+ nav();({check:scanPage,stock:stockPage,alerts:ledgerPage,lab:labPage,about})[tab]();window.scrollTo(0,0);if(showFoil)focusMenu()
 }
 function resetConfirm(action,description){show('<h2>Clear records?</h2><p>'+description+'</p>'+btn(action,'Confirm removal','trash-2','primary'))}
 function logStock(r){selected=r;show('<h2>Shelf '+escape(r.input.shelf)+'</h2>'+badge(r.status)+'<h3>'+escape(r.input.code)+'</h3><p>'+aboutStatus[lang][states.indexOf(r.status)]+'</p>'+(r.hits[0]?evidence(r.hits[0].record):'')+'<div class="options">'+btn('addlog','Log review','clipboard-list')+btn('remove','Remove stock','trash-2')+'</div>')}
@@ -320,8 +378,16 @@ async function handle(a,b){
   case 'info':location.hash='about';break;
   case 'scan':if(customView?.title==='Typed code'){entry(res?.input);return}if($('#view canvas'))await check($('#view canvas'));break;
   case 'type':entry();break;
-  case 'edit':entry(res.input,!!res.pack);break;
+  case 'edit':if(res.stamp)entry({code:res.stamp.code},false,res.stamp.crop);else entry(res.input,!!res.pack);break;
   case 'more':drawMatches(Number(b.dataset.limit));break;
+  case 'focusNew':focusMenu();break;
+  case 'focusFile':$('#focusFile').click();break;
+  case 'demoFoil':{
+   const image=new Image();image.src='packs/foil.jpg';await image.decode();
+   if(modal.open&&modal.querySelector('[data-do=demoFoil]'))focusImage(frame(image,image.naturalWidth,image.naturalHeight));
+   break
+  }
+  case 'focus':if(customView&&res?.pack)focusImage(customView.c);break;
   case 'clearphoto':res=null;customView=null;scanPage();main.scrollIntoView({block:'start'});break;
   case 'rotate':{if(!customView||!res?.pack)break;const c=turnLeft(customView.c);replaceView(c,'Photo');await check(c);break}
   case 'example':entry({...packs[0],code:'TLL-50?'});break;
@@ -369,9 +435,9 @@ document.addEventListener('submit',e=>{
    res={...decision,input,pack:true,method:'Edited',raw:res.raw,ms:performance.now()-t};
    modal.close();result();$('#out').scrollIntoView({block:'start'});return
   }
-  res={input:d,...decision,method:'Typed',ms:performance.now()-t};
+  res={input:d,...decision,method:f.dataset.source==='focus'?'Confirmed':'Typed',ms:performance.now()-t};
   const c=document.createElement('canvas');c.width=920;c.height=468;
-  const ctx=c.getContext('2d');ctx.fillStyle='#fdfbf4';ctx.fillRect(0,0,920,468);ctx.fillStyle='#103f38';ctx.font='500 28px Mono';ctx.fillText('ENTERED BY HAND',55,95);ctx.font='500 72px Mono';ctx.fillText(d.code,54,248,805);ctx.font='500 32px Mono';ctx.fillText([d.name,d.maker,d.exp].filter(Boolean).join('  /  '),55,369,805);
+  const ctx=c.getContext('2d');ctx.fillStyle='#fdfbf4';ctx.fillRect(0,0,920,468);ctx.fillStyle='#103f38';ctx.font='500 28px Mono';ctx.fillText(f.dataset.source==='focus'?'CONFIRMED BY HAND':'ENTERED BY HAND',55,95);ctx.font='500 72px Mono';ctx.fillText(d.code,54,248,805);ctx.font='500 32px Mono';ctx.fillText([d.name,d.maker,d.exp].filter(Boolean).join('  /  '),55,369,805);
   replaceView(c,'Typed code');$('[data-do=scan]').innerHTML=icon('keyboard')+'Edit text';
   modal.close();result();$('#out').scrollIntoView({block:'center',behavior:'smooth'})
  }else{
@@ -388,11 +454,11 @@ document.addEventListener('submit',e=>{
   modal.close();if(tab==='stock')stockPage()
  }
 });
-$('#photo').onchange=async e=>{
+$('#focusFile').onchange=$('#photo').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  const url=URL.createObjectURL(file);
  try{
- const im=new Image();im.src=url;await im.decode();const c=frame(im,im.naturalWidth,im.naturalHeight);if(!$('#view'))return;replaceView(c,'Photo');await check(c)
+ const im=new Image();im.src=url;await im.decode();const c=frame(im,im.naturalWidth,im.naturalHeight);if(!$('#view')||busy)return;if(e.target.id==='focusFile'){focusImage(c);return}replaceView(c,'Photo');await check(c)
  }catch{if(tab==='check'){res=null;customView=null;scanPage()}notify('Choose a readable photo or type the batch.')}finally{URL.revokeObjectURL(url);e.target.value=''}
 };
 $('#packet').onchange=async e=>{try{await applyFile(e.target.files[0])}catch{notify('Invalid, out-of-order or older file. Ledger unchanged.')}finally{e.target.value=''}};

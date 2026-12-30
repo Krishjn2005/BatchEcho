@@ -18,23 +18,20 @@ I disconnect this mobile browser and reload.
 00:00:17.760 --> 00:00:21.094
 All 4,370 records are still available.
 
-00:00:22.734 --> 00:00:26.237
-Here is a real strip photo from Pharmville. The batch is
+00:00:22.494 --> 00:00:25.698
+All fifteen photos in our earlier test needed a retry.
 
-00:00:26.237 --> 00:00:29.104
-printed sideways. Our reader could not confirm it. All
+00:00:25.788 --> 00:00:28.424
+Here’s a licensed example of real foil.
 
-00:00:29.104 --> 00:00:32.289
-fifteen web photos in our foil test needed a retry.
+00:00:28.514 --> 00:00:31.834
+BatchEcho isolates the violet stamp and turns it upright.
 
-00:00:33.929 --> 00:00:38.745
-I can read the stamp, so I tap Type batch and enter the eight printed
+00:00:33.689 --> 00:00:37.810
+Two reads agree. I zoom in and compare the characters before confirming.
 
-00:00:38.745 --> 00:00:42.277
-characters. No record matches. That tells us nothing about safety. A
-
-00:00:42.277 --> 00:00:44.204
-pharmacist should check the original reports.
+00:00:37.900 --> 00:00:41.918
+No saved alert matches this code. That cannot establish safety.
 
 00:00:45.844 --> 00:00:49.322
 Now try a code we know is listed. The result shows the
@@ -138,44 +135,41 @@ The phone read the same ten codes from prepared labels in 3½ seconds.
 00:03:03.860 --> 00:03:05.466
 That excludes taking photos.
 
-00:03:06.866 --> 00:03:08.898
-Watch this iPhone in airplane mode.
+00:03:06.866 --> 00:03:11.360
+We switch on airplane mode, turn off Wi-Fi, and reload the app in Safari.
 
-00:03:08.978 --> 00:03:13.332
-We used a public photo of a medicine strip and checked the printed batch number by hand.
+00:03:15.566 --> 00:03:22.196
+The phone processes five built-in labels locally. This measures reading and lookup time, excluding camera capture.
 
-00:03:13.412 --> 00:03:16.732
-There’s no match in the saved alerts. Safety is still unknown.
+00:03:24.766 --> 00:03:30.479
+Two matches and three unlisted codes. Median time per label was zero point seven seven seconds.
 
-00:03:21.466 --> 00:03:25.286
-For the second test, we replace the number with a code from the June report.
+00:03:32.866 --> 00:03:36.431
+In another phone recording, we enter a known alert code by hand.
 
-00:03:25.366 --> 00:03:27.758
-This is a different batch from the one in the photo.
-
-00:03:33.466 --> 00:03:36.392
+00:03:40.066 --> 00:03:43.329
 The code matches a saved alert for Telmisartan tablets.
 
-00:03:36.472 --> 00:03:41.081
+00:03:43.419 --> 00:03:47.900
 The phone shows the manufacturer and the reason for the alert, even while offline.
 
-00:03:41.161 --> 00:03:45.585
+00:03:47.990 --> 00:03:52.298
 A pharmacist can check that exact entry on page four, row thirty-nine.
 
-00:03:50.666 --> 00:03:54.498
+00:03:57.266 --> 00:04:01.028
 In our stock replay, none of the three batches matches the May list.
 
-00:03:56.266 --> 00:03:58.112
+00:04:02.866 --> 00:04:04.631
 We apply the saved June update.
 
-00:03:58.192 --> 00:04:02.755
+00:04:04.721 --> 00:04:09.087
 BatchEcho verifies its signature and finds that same batch on shelf B two.
 
-00:04:02.835 --> 00:04:04.739
+00:04:09.177 --> 00:04:11.162
 Nobody had to scan the pack again.
 
-00:04:08.906 --> 00:04:13.151
+00:04:15.506 --> 00:04:19.751
 For difficult foil, type the printed code. For stock already on a shelf, let
 
-00:04:13.151 --> 00:04:16.790
+00:04:19.751 --> 00:04:23.390
 the next alert bring it back for review. That is BatchEcho.

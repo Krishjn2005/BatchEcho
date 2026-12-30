@@ -1,3 +1,4 @@
+import {inkLayer,readStamp} from './focus.js';
 import {combinePack,packText} from './pack.js';
 import {positions,readRows,lotColumns,readableTitle} from './layout.js';
 import {readMatrix} from './matrix.js';
@@ -103,12 +104,25 @@ async function sparse(canvas,worker){
 export async function readPack(source,records){
  const t=performance.now(),reads=[],layout={fields:[]};
  const matrices=readMatrix(source).catch(e=>{console.warn('Matrix reader unavailable',e);return []});
- let symbols=[];
+ let symbols=await matrices;
+ // Always prefer a barcode. For a plausible colour stamp, try short
+ // bounded line reads before a full frame of reflective texture.
+ if(!symbols.length){
+  try{
+   const ink=inkLayer(source);
+   const stamp=ink&&await readStamp(ink,await startOCR());
+   if(stamp){
+    const review=combinePack([],records,[]);
+    // A stamp by itself cannot trigger a negative verdict or an alert.
+    review.input.code=stamp.code;
+    return {...review,reason:'stamp',method:'Ink',stamp,ms:Math.round(performance.now()-t)}
+   }
+  }catch(e){console.warn('Ink pass unavailable',e)}
+ }
  try{
   const first=await scan(source,[],false,true);
   reads.push(first);
  }catch(e){console.warn('Initial read unavailable',e)}
- symbols=await matrices;
  try{
   const worker=await startOCR();
   let detail=await sparse(source,worker);

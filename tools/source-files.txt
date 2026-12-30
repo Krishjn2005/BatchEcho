@@ -32,6 +32,7 @@ public/docs/may.pdf
 public/docs/spurious-june.pdf
 public/docs/spurious-may.pdf
 public/engine.js
+public/focus.js
 public/entry.html
 public/icon192.png
 public/icon512.png
@@ -46,6 +47,7 @@ public/manifest.webmanifest
 public/matrix.js
 public/nsq-key.js
 public/pack.js
+public/packs/foil.jpg
 public/packs/gs1.png
 public/poster.jpg
 public/read.js
@@ -69,6 +71,7 @@ public/voice/mr3.mp3
 requirements.txt
 server/ocr.js
 tests/application.mjs
+tests/focus.mjs
 tests/identify.mjs
 tests/pack.mjs
 tools/assets.mjs

@@ -152,3 +152,20 @@ dialog::backdrop{background:#041b16aa;backdrop-filter:blur(4px)}
 .prooflinks .simple,.prooflinks .link{font-size:13px;padding:5px 0}
 .candidate{display:block;margin-top:12px}
 @media(max-width:760px){#out{scroll-margin-top:68px}.packfields div{padding:9px 11px}.packfields dd{font-size:15px}}
+.scanner .focusStart{width:100%;border-top:1px solid #ffffff30;margin-top:6px;border-radius:0;padding:9px 4px 2px;color:#ffda90;background:none;min-height:38px}
+#focusBox p{font-size:15px;line-height:1.4;margin:6px 0 13px}
+.focusStage{overflow:auto;background:#163f39;border-radius:13px;max-height:39dvh;overscroll-behavior:contain}
+#focusImage{display:block;width:auto;height:auto;max-width:100%;max-height:39dvh;margin:auto;cursor:crosshair;touch-action:pan-x pan-y}
+.enlarged #focusImage{width:235%;max-width:none;max-height:none}
+.focusBar{display:flex;justify-content:space-between;align-items:center;margin:7px 0;gap:5px}
+.focusBar button{font-size:13px;padding:6px 11px;min-height:39px;border-radius:10px;color:var(--deep);background:var(--mint)}
+#focusTools label{display:flex;align-items:center;gap:10px;margin:5px 0;font-size:13px}
+#band{accent-color:var(--green);padding:0;flex:1;min-width:60px;height:34px}
+#focusPreview,.focusReview{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);padding:9px}
+#focusPreview canvas,.focusReview canvas{width:100%;max-height:14dvh;object-fit:contain}
+#focusRead{width:100%;margin-top:12px}
+#edit label.confirmBatch{display:flex;gap:10px;align-items:center;line-height:1.4;font-size:14px}
+#edit .confirmBatch input{width:21px;min-width:21px;height:21px;margin:0;accent-color:var(--green)}
+#findInk{margin:0 0 12px;width:100%}#focusBox h2{font-size:29px}#focusBox #focusHelp{min-height:42px}#focusBox .focusStage{background:var(--soft)}
+.ref{max-height:28dvh;overflow:auto;border:1px solid #cdd8d3;border-radius:14px;background:#0d2e28;cursor:zoom-in}.ref canvas{display:block;width:auto;height:auto;max-width:100%;max-height:27dvh;margin:auto}.ref.zoom{cursor:zoom-out}.ref.zoom canvas{width:300%;max-width:none;max-height:none;margin:0}.refhint{font-size:13px;margin:6px 0 14px}
+.refhint{font-size:13px!important}.ref:focus-visible{outline:3px solid var(--green)}.photoDetails summary{padding:7px 0;font-size:14px}

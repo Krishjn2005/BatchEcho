@@ -4,6 +4,7 @@ SUBMISSION.md
 api/identify.js
 evaluation/foil-check.csv
 evaluation/gold.txt
+evaluation/holdout.json
 evaluation/ledger.json
 evaluation/pdf-find.json
 evaluation/repeat.json
@@ -15,6 +16,7 @@ public/app.js
 public/captions.vtt
 public/data/accuracy.json
 public/data/april.json
+public/data/holdout.json
 public/data/june.json
 public/data/may.json
 public/data/nsq-2025-a.json
@@ -32,8 +34,8 @@ public/docs/may.pdf
 public/docs/spurious-june.pdf
 public/docs/spurious-may.pdf
 public/engine.js
-public/focus.js
 public/entry.html
+public/focus.js
 public/icon192.png
 public/icon512.png
 public/identify.css
@@ -53,6 +55,7 @@ public/poster.jpg
 public/read.js
 public/style.css
 public/training.pdf
+public/trial.js
 public/trust.js
 public/verify.js
 public/video.html
@@ -74,6 +77,7 @@ tests/application.mjs
 tests/focus.mjs
 tests/identify.mjs
 tests/pack.mjs
+tests/trials.mjs
 tools/assets.mjs
 tools/audio.py
 tools/bench.py
@@ -81,8 +85,10 @@ tools/cache.mjs
 tools/check-browser.py
 tools/check-foils.py
 tools/check-photos.py
+tools/check-trial.py
 tools/detail.mjs
 tools/expand.mjs
+tools/holdout.py
 tools/ledger.py
 tools/report.mjs
 tools/serve.mjs

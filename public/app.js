@@ -1,3 +1,4 @@
+import {cameraTrial} from './trial.js';
 import {focusBatch} from './focus.js';
 import {identifyPage,switcher} from './identify.js';
 import {icons} from './icons.js';
@@ -22,7 +23,7 @@ const aboutStatus={en:['Check this entry with a pharmacist before taking action.
 const labels={en:states,hi:['मिलान','संभावित मिलान','सूची में नहीं','फिर प्रयास करें'],mr:['जुळणी','संभाव्य जुळणी','यादीत नाही','पुन्हा प्रयत्न करा']};
 let lang=get('lang','en'),tts,stock=get('stock',[]),log=get('log',[]),records=[],version=202503,source,packets=[],report,accuracy,idx=0,busy=false,res,tab,stream,toastTimer,cacheReady=false,ocrReady=false,five=[],manual=get('manual',null),run=get('ten',null),clock,selected,stage=0,extra=get('deltas',[]);
 const tr=(en,hi,mr)=>lang==='en'?en:lang==='hi'?hi:mr;
-let indexInfo, pdfRecords;
+let indexInfo, pdfRecords, holdout;
 const portal='https://cdscoonline.gov.in/CDSCO/viewPublicNSQDrug';
 const monthName=doc=>indexInfo?.months.find(m=>m.doc===doc)?.label;
 const nameDoc=d=>(d.includes('spurious')?'Spurious review':'Central NSQ')+' · '+d.split('-').at(-1).replace(/^./,x=>x.toUpperCase())+' 2025';
@@ -298,27 +299,38 @@ function exportLog(){
 }
 function labPage(){
  const r=report,a=r.at1,acc=accuracy,t=r.repeat;
+ const h=holdout,cam=get("camera5",null);
  const metric=(n,s)=>'<div class="metric"><strong>'+n+'</strong><span>'+s+'</span></div>';
  main.innerHTML=title('Evaluation &nbsp; / &nbsp; FH-2','Test bench',btn('five','Run five samples','play','outline'))+
- '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','April PDF extraction · 180 fields')+metric(a.recall.toFixed(0)+'%','Recall on synthetic labels')+metric(time(r.ms),'Median of five synthetic scans')+metric(time(r.total),'Ten synthetic scans · recorded')+'</div>'+
- '<div class="split lab"><section class="panel"><div class="over">10 identical codes</div><h2>PDF versus scanner</h2><p>Use Find in the June report for each code. Return here and tap Listed or Absent. The timer stops after ten answers.</p><div id="comparison"></div></section>'+
- '<section class="panel"><div class="over">300 synthetic images · Original PDF test</div><h2>How many did we miss?</h2><p>The recorded numbers use the 178-record PDF set and generated labels. Camera photos and the larger index are outside this benchmark.</p><p><b>'+ (a.n-a.tp)+' of '+a.n+' listed packs missed</b> at '+a.fp+' false alerts in '+a.m+' negatives ('+a.fpr.toFixed(1)+'%). We selected a score threshold of '+a.threshold+' on this test set.</p>'+
- '<div class="sheet"><div><b>Print</b><b>Found</b><b>False alerts</b></div>'+Object.entries(r.byStyle).map(([s,v])=>'<div><span>'+({dot:'Dot matrix',clean:'Clean',blur:'Blur',glare:'Glare'})[s]+'</span><span>'+v.tp+' / '+v.n+'</span><span>'+v.fp+' / '+v.m+'</span></div>').join('')+'</div>'+
- '<div class="quiet"><strong>Repeat test · '+t.tp+'/100 listed</strong><p style="margin:5px 0 0">Fixed cutoff of 73. On 300 regenerated labels, '+t.fp+'/200 false alerts. Of '+(100-t.tp)+' missed alerts, '+t.listedRetry+' asked for a retry and '+t.listedAbsent+' returned not listed. The same template and source pool were used.</p></div>'+
- '<details><summary>Method and baseline</summary><p>Batch-only lookup at the same 1% ceiling found '+r.fuzzy.tp+' of 100 with '+r.fuzzy.fp+' false alerts. The app uses a separate cautious review rule. Counting both MATCH and NEAR MATCH gives '+r.app.tp+'/100 and '+r.app.fp+'/200 false alerts, with '+r.retries+' retries counted as non-alerts.</p><p>Fixed template, 100 listed and 200 mutated codes, Chromium '+escape(r.chromium)+'. Median across all 300 was '+time(r.allMedian)+'. No physical-phone accuracy claim.</p></details>'+
- '<details><summary>Held-out PDF and timing</summary><p>April central NSQ, '+(acc.fields-acc.errors.length)+' of '+acc.fields+' reference fields. Checked batch, manufacture month and expiry month for 60 rows. Model loading and pack positioning excluded from scan time.</p></details><a class="link" href="data/report.json" target="_blank">Open measured results</a></section></div>'+safety();
+ '<div class="metrics">'+metric(((1-acc.errors.length/acc.fields)*100).toFixed(1)+'%','Held-out April PDF extraction · '+acc.fields+' fields')+
+ metric((h??t).recall.toFixed(0)+'%',(h?'Held-out':'Repeat')+' synthetic labels · '+((h??t).fpr<=1?'recall at ≤1% false alerts':'above 1% false alerts'))+
+ metric(time((h??t).medianMs),'Median to verdict · 300 synthetic labels')+
+ metric(cam?time(cam.medianMs):'—','Your camera median · five captures')+'</div>'+
+ '<div class="trialCtas panel"><p><strong>Use the camera offline</strong><small>Print the training sheet or display it on another screen. Samples above skip the camera.</small></p><a class="btn primary" href="#camera5">'+icon('camera')+'Scan five packs</a><a class="btn soft" href="#camera10">Time ten packs</a><a class="link" href="labels.html" target="_blank">Labels</a></div>'+
+ '<div class="split lab"><section class="panel"><div class="over">10 identical codes</div><h2>PDF versus camera</h2><p>Use Find in the June 2025 central report for each code. Enter Listed or Absent here. For the camera, scan all ten labels in order against that same report.</p><div id="comparison"></div></section>'+
+ '<section class="panel"><div class="over">Synthetic images · fixed cutoff</div><h2>Recall at 1% false alerts</h2>'+
+ (h?'<p><b>'+h.tp+' of '+h.n+' listed packs flagged</b> at '+h.fp+' false alerts in '+h.m+' negatives ('+h.fpr.toFixed(1)+'%). '+(h.fpr<=1?'Within the 1% ceiling.':'The 1% ceiling was exceeded.')+'</p>'+
+ '<p>We selected cutoff 73 on separate images. This test uses 300 new codes against 4,370 records. MATCH and NEAR MATCH count as alerts. Of the listed packs, '+h.listedRetry+' prompted RETRY and '+h.listedAbsent+' returned NOT LISTED. Both count as misses.</p>'+
+ '<div class="sheet"><div><b>Print</b><b>Flagged</b><b>False alerts</b></div>'+Object.entries(h.byStyle).map(([s,v])=>'<div><span>'+({dot:'Dot matrix',clean:'Clean',blur:'Blur',glare:'Glare'})[s]+'</span><span>'+v.tp+' / '+v.n+'</span><span>'+v.fp+' / '+v.m+'</span></div>').join('')+'</div>'+
+ '<details><summary>Fuzzy vs closed-set verification</summary><p>First read, exact batch only at the tuned cutoff · '+h.exactBaseline.tp+'/100 flagged, '+h.exactBaseline.fp+'/200 false alerts. Allowing one edit · '+h.fuzzyOneEdit.tp+'/100 flagged, '+h.fuzzyOneEdit.fp+'/200 false alerts.</p><p>Closed-set verification ranks known batches using a second read when needed, product, maker and expiry. The same 300 images produced '+h.tp+'/100 alerts and '+h.fp+'/200 false alerts. '+h.negativeRetry+' unlisted reads required a retry. Timing excludes framing, loading and capture.</p></details>'+
+ '<a class="link" href="data/holdout.json" target="_blank">Open held-out results</a>':'<p>Held-out image report unavailable. The metric above shows the earlier repeat.</p>')+
+ '<details><summary>Development and repeat · 178 records</summary><p>On the PDF development set, '+a.tp+'/100 listed alerted at '+a.fp+'/200 false alerts. On repeat, '+t.tp+'/100 at '+t.fp+'/200. Eight clean or dot labels repeat across sets. These are development checks. <a class="link" href="data/report.json" target="_blank">Open original results</a></p></details>'+
+ '<details><summary>Held-out PDF and timing</summary><p>April 2025 central NSQ · '+(acc.fields-acc.errors.length)+' of '+acc.fields+' checked fields. Batch, manufacture month and expiry month for 60 rows. This measures extraction from a PDF. Synthetic labels measure OCR and lookup under controlled conditions.</p></details></section></div>'+safety();
  drawComparison()
 }
 function drawComparison(){
  clearInterval(clock);
  const o=$('#comparison');if(!o)return;
- const completed=manual?.ms!=null;const count=manual?.answers?.length||0;
- o.innerHTML='<div class="times"><div><small>Human PDF lookup</small><strong id="tick">'+(completed?time(manual.ms):'—')+'</strong></div><div><small>Scan time</small><strong id="scanTime">'+time(run?.total??report.total)+'</strong></div></div>'+
+ const cam=get('camera10',null);const completed=manual?.ms!=null;const count=manual?.answers?.length||0;
+ o.innerHTML='<div class="times"><div><small>Human PDF lookup</small><strong id="tick">'+(completed?time(manual.ms):'—')+'</strong></div><div><small>Camera with capture</small><strong id="captureTime">'+(cam?time(cam.totalMs):'—')+'</strong></div></div>'+
  (manual&&!completed?'<div class="active"><small>Lookup '+(count+1)+' of 10 &nbsp; · &nbsp; Timer running</small><h2 class="mono">'+packs[count].code+'</h2><a href="docs/june.pdf" class="link" target="_blank" rel="noopener">Open June PDF</a><div class="options">'+btn('yes','Listed','check','primary')+btn('no','Absent','x')+btn('stop','Cancel','','simple')+'</div></div>':
- '<div class="options">'+btn('manual',completed?'Repeat PDF test':'Time PDF search','timer','primary')+btn('ten','Scan ten','scan-text')+'</div>')+
- (completed?'<p>PDF responses correct · '+manual.score+'/10. '+(manual.score===10?'Measured time ratio · '+(manual.ms/(run?.total??report.total)).toFixed(1)+'×.':'Review any incorrect responses before comparing.')+'</p>':'')+
- '<small id="timingnote">'+(run?'Local scan run':'Recorded browser run')+' · OCR and lookup only, excluding photo capture. PDF time includes finding and entering responses.</small>'+
- '<div id="progress"></div><details><summary>Why is the PDF time blank?</summary><p>The timer needs a person to complete ten lookups. Open the June PDF first. Start the timer, search each code using Find and record Listed or Absent. Stop after all ten. Report the time and score together.</p></details><details><summary>See the ten test codes</summary><p class="mono">'+packs.map(p=>p.code).join(' · ')+'</p></details>';
+ '<div class="options">'+btn('manual',completed?'Repeat PDF test':'Time PDF search','timer','primary')+'<a class="btn soft" href="#camera10">Time ten packs</a></div>')+
+ (completed?'<p>PDF responses correct · '+Number(manual.score)+'/10</p>':'')+
+ (cam?'<p>Camera · '+Number(cam.correct)+'/10 correct, '+Number(cam.retries)+' retakes · '+(cam.offline?'offline throughout':'online during run')+'</p>':'')+
+ '<small>These are your device times. PDF includes searching and answering. Camera includes aiming, switching labels and retakes through the last verdict. Check correctness before comparing.</small>'+
+ '<details><summary>Recorded timing and built-in samples</summary><p>One team PDF run took 204.41 s, with 10/10 correct. The phone processed ten prepared labels in 3.49 s. That excludes taking photos and cannot measure end-to-end speedup.</p>'+
+ '<p id="timingnote">'+(run?'Local samples':'Recorded browser samples')+' · OCR and lookup only · <b id="scanTime">'+time(run?.total??report.total)+'</b></p>'+
+ btn('ten','Process ten samples','scan-text')+'<div id="progress"></div></details><details><summary>See the ten test codes</summary><p class="mono">'+packs.map(p=>p.code).join(' · ')+'</p></details>';
  if(manual&&!completed)clock=setInterval(()=>{if($('#tick'))$('#tick').textContent=time(Date.now()-manual.start)},200)
 }
 async function runTen(){
@@ -357,6 +369,13 @@ function route(){
  if(modal.open)modal.close();
  destroyReader?.();destroyReader=null;
  tab=location.hash.slice(1)||'check';
+ if(tab==='camera5'||tab==='camera10'){
+  const count=tab==='camera5'?5:10;
+  tab='lab';nav();
+  destroyReader=cameraTrial({main,count,rows:count===5?records:pdfRecords.filter(r=>r.doc==='june'),
+   save,badge,time,escape,download,listen,advice:status=>aboutStatus[lang][states.indexOf(status)]});
+  window.scrollTo(0,0);return
+ }
  const showFoil=tab==='foil';
  if(!['stock','alerts','lab','about','identify'].includes(tab))tab='check';
  if(tab==='identify'){
@@ -409,7 +428,7 @@ async function handle(a,b){
   case 'clearlog':resetConfirm('confirmclear','This deletes all local review log entries.');break;
   case 'confirmclear':log=[];save('log',[]);modal.close();stockPage();break;
   case 'reset':resetConfirm('confirmreset','Delete local stock, log entries, updates and settings on this device.');break;
-  case 'confirmreset':for(const k of ['stock','log','manual','ten','deltas','lang'])localStorage.removeItem('be:'+k);location.reload();break;
+  case 'confirmreset':for(const k of ['stock','log','manual','ten','deltas','lang','camera5','camera10'])localStorage.removeItem('be:'+k);location.reload();break;
   case 'tamper':{const v=JSON.parse(JSON.stringify(packets[2]));v.payload.records[0].code='MODIFIED';
     try{await verify(v,202505);notify('Unexpected signature result')}catch{show('<div class="over">Signature test</div><h2>Altered file blocked</h2><p>One batch code was changed in a copy of June’s data. Its signature no longer matched. The saved list and shelves stayed unchanged.</p>'+btn('close','Back to replay','shield-check','primary'))}break}
   case 'group':$('#find').value=b.dataset.group;drawMatches();$('#find').scrollIntoView({block:'center'});break;
@@ -481,6 +500,7 @@ async function boot(){
   return response.arrayBuffer()
  });
  indexInfo=index.manifest;
+ holdout=await load('holdout').catch(()=>null);
  records=newRows.concat(more);route();startOCR().then(()=>{ocrReady=true}).catch(()=>notify('Scanner unavailable. Use manual entry.'))
  }catch(e){
  console.error(e);main.innerHTML='<div class="panel"><h2>Could not verify local files</h2><p>Open the original app over HTTPS or localhost. Reload online before checking any code.</p><a class="link" href="docs/june.pdf">View the June central report</a></div>'

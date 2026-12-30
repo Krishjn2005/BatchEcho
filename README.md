@@ -31,9 +31,17 @@ Choose **Check batch & expiry** when you want to continue. Compare the editable 
 - **Limits** include stylised logos, ambiguous letters, glare, tiny print and unsupported scripts. Name selection favours prominent Latin text. A suggested name is a transcription to verify. The system does not look up a drug in a medicine catalogue or infer doses from a brand. Two sides with no common visible identifiers cannot be proven to belong together.
 - **Offline batch** uses the separate [on-device workflow](https://batchecho-hustlers.vercel.app/#check). The 4,370 saved records support batch lookup in both modes. A name can appear even if there is no record.
 
+## Five-pack camera trial and ten-batch timer
+
+1. Open [Tests](https://batchecho-hustlers.vercel.app/#lab) online until **Offline ready** appears. Print the [training sheet](public/training.pdf) or show it on another screen. All ten labels are synthetic. Read each row left to right. A single-column view runs top to bottom.
+2. Rehearse once. Then turn on airplane mode, switch off Wi-Fi, close and reopen the cached app and record the screen. Open [Scan five packs](https://batchecho-hustlers.vercel.app/#camera5). Tap **Enable camera** and allow access. Tap **Start & aim**, centre one whole label and tap **Read label**. Wait for the verdict and time, then tap **Next label**. Leave **Show results** on screen at the end.
+3. The first five expected results are TLL-504 (MATCH), RX78263 (NOT LISTED), AZ72098 (NOT LISTED), DP2143 (MATCH) and KT86572 (NOT LISTED). No sample image or answer is passed to the camera reader. The answer key grades the OCR code and alert decision only after the trial. Compare the print yourself. A missing alert cannot establish safety.
+4. Separately use [Time ten packs](https://batchecho-hustlers.vercel.app/#camera10) for the PDF comparison. Use all ten in order, against June 2025 central NSQ only. Start before aiming. The live preview first appears at the start of timing. The clock runs through repositioning and retakes to the last verdict. The total excludes permissions, model loading and the final summary tap. Per-row times and the median measure capture to verdict for each final attempt. Download the JSON with **Save results**. The device keeps the most recent completed run of each length, including retakes but no photos. A background interruption discards an unfinished run.
+5. Under **Time PDF search**, open the same report before pressing **Start clock**. Record elapsed time and correct answers for both methods. The existing team observation is 204.41 s with 10/10 correct. The end-to-end camera measurement and five physical camera captures remain outstanding. The video demonstrates a simulated camera path and built-in iPhone samples. Neither substitutes for a filmed camera run.
+
 ## What to tell judges
 
-**Can a listed batch slip through?** Yes. Each synthetic run had one listed batch labelled NOT LISTED. Glare shortened CG23-0372F to CG2 in the first run and GTL1299 to GTL1 in the repeat. The new rule sends unmatched photo reads of four characters or fewer to RETRY. The original benchmark counts remain unchanged. A longer misread or an alert outside the saved period can still be missed. Check the printed code and the original CDSCO source with a pharmacist.
+**Can a listed batch slip through?** Yes. Each synthetic run had one listed batch labelled NOT LISTED. Glare shortened CG23-0372F to CG2 in the first run and GTL1299 to GTL1 in the repeat. The new rule sends unmatched photo reads of four characters or fewer to RETRY. The new full-ledger holdout also includes a longer error. Under simulated glare, FO1TE031 became FO1TE. The original benchmark counts remain unchanged. A longer misread or an alert outside the saved period can still be missed. Check the printed code and the original CDSCO source with a pharmacist.
 
 **How well does it read foil?** In an earlier whole-photo trial all 15 attempts returned RETRY. We retired that set because we could not document reuse rights for every photo. The [replacement log](evaluation/foil-check.csv) covers 15 different Wikimedia Commons photos. Only two have a batch we could transcribe confidently. In offline Chromium, the blue/violet detector read `XFA20002` from a sideways stamp. For the other strip, the first pass made no suggestion. Selecting the black batch line by hand recovered `07E184`. The other 13 control images have no verified reference code and produced no blue-ink suggestion. These development examples do not establish a real-world accuracy rate or a before/after improvement on the same images.
 
@@ -53,7 +61,7 @@ Choose **Check batch & expiry** when you want to continue. Compare the editable 
 3. For the camera path, print [the sheet](public/training.pdf) or display [the labels](https://batchecho-hustlers.vercel.app/labels.html) on another screen. Photograph one label at a time, filling the frame evenly. Allow camera access on HTTPS or localhost. Use **Open photo** when direct capture is unavailable.
 4. Tap **Type batch → Try unclear digit → Check batch**. The last digit of TLL-50? has several possible matches. Check the printed code before choosing one. Try **GS1 QR**, choose Marathi or Hindi in the top right, and tap **Listen**.
 5. In **Stock**, try **Test altered file**, then **Apply June update**. Watch B2 change. This isolated replay uses signed historical packets. It does not roll back your real local list. **Log B2 → Save record → Export log** creates a CSV with a source row and action. **Alerts** groups repeated entries by manufacturer and links every batch to its source.
-6. In **Tests**, use **Scan ten** for a local timing run and **Time PDF search** for the human comparison. Open the June report first. Search each displayed code with Find, return to the app and tap Listed or Absent. The timer stops after ten answers. Record the score, elapsed time and phone model. These are local measurements.
+6. In **Tests**, use **Time ten packs** for a camera timing run and **Time PDF search** for the human comparison. Open the June report first. Search each displayed code with Find, return to the app and tap Listed or Absent. The timer stops after ten answers. Record the score, elapsed time and phone model. These are local measurements.
 
 ## Run locally
 
@@ -86,7 +94,23 @@ The walkthrough uses the 4,370-record app. The browser camera sequence uses simu
 
 **Film and app photo credit.** [Favipill 800, Howrah, 15 May 2023, 9871](https://commons.wikimedia.org/wiki/File:Favipill_800_-_Favipiravir_Tablets_800_mg_-_Howrah_2023-05-15_9871.jpg) by Biswarup Ganguly, Wikimedia Commons, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The app includes a scaled JPEG. The reader and film also crop, rotate and isolate the ink. Only this example is distributed. The full photo credits, licences, links and checksums are in [foil-check.csv](evaluation/foil-check.csv).
 
-The PDF extraction check covers 180 fields. The synthetic label benchmarks below used the original 178 PDF records. Neither measures accuracy on retail foil.
+### Held-out synthetic images against 4,370 records
+
+With no organiser-supplied benchmark, we used [300 new labelled images](evaluation/holdout.json) in one Chromium 138 run. We froze the review cutoff at 73 using the separate development run, under a 1% observed false-alert ceiling. This allows up to 2 false alerts among 200 unlisted batches. See the [holdout results](public/data/holdout.json) and [Tests](https://batchecho-hustlers.vercel.app/#lab).
+
+| Method on the same first reads | Listed alerted | False alerts | Within 1% ceiling |
+|---|---:|---:|---|
+| Batch only, exact at the tuned baseline setting | 74/100 | 0/200 | Yes |
+| Fuzzy batch lookup allowing one edit | 96/100 | 37/200 | No |
+| Closed-set verification with an optional second OCR pass | 89/100 | 0/200 | Yes |
+
+The verifier ranks known batches using product, manufacturer and expiry when available. It can request a second OCR pass. The comparison evaluates that whole change. It cannot isolate how much each field contributed. The 89 alerts include 67 MATCH and 22 NEAR MATCH. Ten listed RETRY results and one listed NOT LISTED count as misses. Of the 200 controls, 52 required a retry. Across 300 labels, OCR read 225 normalised codes exactly. The median for the warmed QR/OCR and lookup path was **1.069 s**, excluding framing and capture. Zero false alerts observed in 200 controls does not guarantee a population rate below 1%.
+
+**How to regenerate.** After setup, run `python tools/holdout.py --images .cache/synthetic` in a disposable checkout. This writes the PNGs, detailed per-image results and the summary. It uses the app’s production Canvas renderer and scan function, with a deterministic shuffle (seed 20261230). Each label uses a different source batch from 2026 CDSCO rows with an expiry and a 5–13 character uppercase alphanumeric or hyphenated batch code containing a digit. No label shares a normalised batch string with either earlier run or the ten timing samples. For 100 listed examples we retain the code. For 200 unlisted examples we change one character on 50, two on 50, and all on 100. We exclude collisions with any of the 4,370 records. Half the unlisted examples get a changed expiry. Each of clean, blur, glare and simulated dot-matrix print has 25 listed and 50 unlisted images. The manifest includes the generating parameters and PNG checksums. Rendering and timing vary across devices. No OCR results were used to select or exclude cases.
+
+These images share a template and abbreviated product fields. They test synthetic label reading and lookup. They cannot estimate retail-foil accuracy. The distinct April PDF extraction test measures only 180 transcription fields.
+
+### Development history with the 178 PDF records
 
 [Machine-readable summary](public/data/report.json) · [Development records](evaluation/results.json) · [Repeat records](evaluation/repeat.json)
 
@@ -99,13 +123,13 @@ The PDF extraction check covers 180 fields. The synthetic label benchmarks below
 | First five warm browser scans, development run | **0.956 s** median. All 300 images had a median of **1.062 s**. |
 | Manual search of the June PDF, one team run | **204.41 s** on the in-app timer, including switching tabs and recording responses. **10/10** answers correct. |
 | Local phone scan of the same ten codes | **3.49 s** for OCR and lookup on synthetic labels. **10/10** codes read exactly. |
-| Previously recorded browser benchmark | **8.217 s** (displayed as 8.22 s). **10/10** codes read exactly. The app shows this reference until a local scan runs. |
+| Previously recorded browser benchmark | **8.217 s** (displayed as 8.22 s). **10/10** codes read exactly. The recorded sample time is separate from the live camera timer. |
 
 The [timing record](evaluation/pdf-find.json) covers one manual test. Both screenshots show that same result. The displayed 58.5× ratio compares the manual task with processing time alone. The scanner timer excludes photo capture, label generation, OCR startup and operator review. This comparison cannot predict how fast a person can check ten physical strips.
 
 The 1% ceiling allows up to two false alerts per 200 non-listed images. The score sweep maximises recall under that ceiling, then prefers fewer false alerts. The selected cutoff was 73. Zero observed false alerts does not imply zero underlying risk. MATCH and NEAR MATCH both count as alerts. A RETRY on a listed batch counts as a miss. The app preserves uncertain cases for review. Scores are ranks, not probabilities.
 
-The development run was used to refine the reader. After observing a truncated three-character read, we added a short-read retry guard before the second run. The repeat uses a different seed with the same template and source pool. It is a reproducibility check with overlapping products, not an independent clinical study. A truncated four-character read still slipped through in the repeat. Short or partial codes need human confirmation. The video presents the development benchmark and a separate, edited offline Chromium session with a simulated video input. The visible camera-path times in that session were 2.00, 1.51, 1.26, 1.25 and 1.09 seconds, median 1.26 seconds. Compute times exclude model startup, camera positioning and user decisions.
+The development run was used to refine the reader. After observing a truncated three-character read, we added a short-read retry guard before the second run. The repeat uses a different seed with the same template and source pool. Eight deterministic clean or dot-matrix images overlap the development run. It is a reproducibility check with overlapping products, not an independent clinical study. A truncated four-character read still slipped through in the repeat. Short or partial codes need human confirmation. The updated video reports the 300-image holdout and includes a separate, edited offline Chromium session with a simulated video input. The visible camera-path times in that session were 2.00, 1.51, 1.26, 1.25 and 1.09 seconds, median 1.26 seconds. Compute times exclude model startup, camera positioning and user decisions.
 
 ## Data and generation
 
@@ -123,7 +147,11 @@ The five [public CDSCO sources and SHA-256 checksums](public/data/sources.json) 
 
 The five tables have 179 source rows. Three entries without batch numbers are kept in [the review file](evaluation/review.json). Two extra batch identifiers from multi-batch rows bring the searchable count to 178. [April reference values](evaluation/gold.txt) were checked separately against the source. The parser is specific to these layouts. Product and maker fields are outside the 180-field accuracy claim.
 
-No organiser dataset was supplied. Each run generates 100 synthetic labels with listed batch strings and 200 with non-listed strings. Negative examples change one character for 50 labels, two for 50, and all characters for 100. We check generated strings against the 178-record PDF ledger. Half the negatives get a different expiry. Each print condition contains 25 positives and 50 negatives. The deterministic Canvas renderer uses a fixed layout, abbreviated context fields, glare, blur and a dot-grid effect. Camera skew, crumpled foil, handwriting, look-alike packaging and real lighting are underrepresented. No real personal information or payments are used.
+No organiser dataset was supplied. Each original PDF-only run generates 100 synthetic labels with listed batch strings and 200 with non-listed strings. Negative examples change one character for 50 labels, two for 50, and all characters for 100. We check generated strings against the 178-record PDF ledger. Half the negatives get a different expiry. Each print condition contains 25 positives and 50 negatives. The deterministic Canvas renderer uses a fixed layout, abbreviated context fields, glare, blur and a dot-grid effect. Camera skew, crumpled foil, handwriting, look-alike packaging and real lighting are underrepresented. No real personal information or payments are used.
+
+### Monthly updates
+
+The PDF ledger accepts signed incremental packets in month order via **Alerts → Import signed update**. It rejects altered, stale and skipped packets and supports December to January rollover. Importing a packet rechecks local stock. **Stock → Apply June update** demonstrates the May-to-June transition in an isolated replay. The additional 4,192 records are a separately signed historical snapshot. No automatic live refresh or production signing authority is claimed.
 
 ## Reproduce the optional checks
 
@@ -134,6 +162,8 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium
 python tools/check-browser.py
 python tools/check-photos.py
+python tools/check-trial.py
+python tools/holdout.py --images .cache/synthetic
 python tools/bench.py --smoke
 python tools/bench.py
 python tools/bench.py --repeat
@@ -146,7 +176,7 @@ npm test
 
 The replay checks the blue/violet suggestion for each file. For the second photo it also replays the recorded selection (two endpoints and line height in pixels). The assisted read depends on a person identifying the right line. Blank expected codes denote controls. The other 14 files are referenced at their sources and are excluded from the app, film and source ZIP.
 
-The photo test imports six synthetic PNGs through the mobile file input offline, checks read-back, manual correction and the new portal lookup, and makes no claim of physical-device validation. The two full runs overwrite the local measurement files. Performance and observed OCR can vary by device and browser. The benchmark browser fulfils requests from local files. The separate smoke test reloads the app from a service worker with network access disabled, checks the five verdicts, QR, ambiguity, update rejection, source PDF, CSV export, timer and language switches.
+The trial test feeds synthetic media streams through the viewfinder, checks both timers and verifies offline playback of all 12 English, Hindi and Marathi prompts. The photo test imports six synthetic PNGs through the mobile file input offline, checks read-back, manual correction and the new portal lookup, and makes no claim of physical-device validation. The two full runs overwrite the local measurement files. Performance and observed OCR can vary by device and browser. The benchmark browser fulfils requests from local files. The separate smoke test reloads the app from a service worker with network access disabled, checks the five verdicts, QR, ambiguity, update rejection, source PDF, CSV export, timer and language switches.
 
 To re-extract the included source PDFs in a disposable copy, run `python tools/ledger.py`, then `node tools/sign.mjs` and `npm run build`. Signing creates a fresh demonstration key unless BATCHECHO_PRIVATE_KEY_FILE names a local Ed25519 private key. The fresh key is discarded after signing. This replaces the local demo trust root and all three packets. Never commit a private key. Clear old site storage before switching roots.
 

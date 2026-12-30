@@ -1,0 +1,192 @@
+{
+  "seed": 20261230,
+  "chromium": "138.0.7204.0",
+  "ledger": 4370,
+  "threshold": 73,
+  "synthetic": true,
+  "n": 100,
+  "m": 200,
+  "tp": 89,
+  "fp": 0,
+  "recall": 89.0,
+  "fpr": 0.0,
+  "scoreRule": {
+    "n": 100,
+    "m": 200,
+    "tp": 89,
+    "fp": 0,
+    "recall": 89.0,
+    "fpr": 0.0
+  },
+  "exactBaseline": {
+    "n": 100,
+    "m": 200,
+    "tp": 74,
+    "fp": 0,
+    "recall": 74.0,
+    "fpr": 0.0
+  },
+  "fuzzyOneEdit": {
+    "n": 100,
+    "m": 200,
+    "tp": 96,
+    "fp": 37,
+    "recall": 96.0,
+    "fpr": 18.5
+  },
+  "listedRetry": 10,
+  "listedAbsent": 1,
+  "negativeRetry": 52,
+  "exactReads": 225,
+  "medianMs": 1069.0,
+  "byStyle": {
+    "clean": {
+      "n": 25,
+      "m": 50,
+      "tp": 25,
+      "fp": 0,
+      "recall": 100.0,
+      "fpr": 0.0,
+      "scoreRule": {
+        "n": 25,
+        "m": 50,
+        "tp": 25,
+        "fp": 0,
+        "recall": 100.0,
+        "fpr": 0.0
+      },
+      "exactBaseline": {
+        "n": 25,
+        "m": 50,
+        "tp": 22,
+        "fp": 0,
+        "recall": 88.0,
+        "fpr": 0.0
+      },
+      "fuzzyOneEdit": {
+        "n": 25,
+        "m": 50,
+        "tp": 25,
+        "fp": 11,
+        "recall": 100.0,
+        "fpr": 22.0
+      },
+      "listedRetry": 0,
+      "listedAbsent": 0,
+      "negativeRetry": 13,
+      "exactReads": 64,
+      "medianMs": 1099
+    },
+    "glare": {
+      "n": 25,
+      "m": 50,
+      "tp": 17,
+      "fp": 0,
+      "recall": 68.0,
+      "fpr": 0.0,
+      "scoreRule": {
+        "n": 25,
+        "m": 50,
+        "tp": 17,
+        "fp": 0,
+        "recall": 68.0,
+        "fpr": 0.0
+      },
+      "exactBaseline": {
+        "n": 25,
+        "m": 50,
+        "tp": 16,
+        "fp": 0,
+        "recall": 64.0,
+        "fpr": 0.0
+      },
+      "fuzzyOneEdit": {
+        "n": 25,
+        "m": 50,
+        "tp": 21,
+        "fp": 11,
+        "recall": 84.0,
+        "fpr": 22.0
+      },
+      "listedRetry": 7,
+      "listedAbsent": 1,
+      "negativeRetry": 15,
+      "exactReads": 58,
+      "medianMs": 1127
+    },
+    "blur": {
+      "n": 25,
+      "m": 50,
+      "tp": 23,
+      "fp": 0,
+      "recall": 92.0,
+      "fpr": 0.0,
+      "scoreRule": {
+        "n": 25,
+        "m": 50,
+        "tp": 23,
+        "fp": 0,
+        "recall": 92.0,
+        "fpr": 0.0
+      },
+      "exactBaseline": {
+        "n": 25,
+        "m": 50,
+        "tp": 17,
+        "fp": 0,
+        "recall": 68.0,
+        "fpr": 0.0
+      },
+      "fuzzyOneEdit": {
+        "n": 25,
+        "m": 50,
+        "tp": 25,
+        "fp": 7,
+        "recall": 100.0,
+        "fpr": 14.0
+      },
+      "listedRetry": 2,
+      "listedAbsent": 0,
+      "negativeRetry": 16,
+      "exactReads": 49,
+      "medianMs": 949
+    },
+    "dot": {
+      "n": 25,
+      "m": 50,
+      "tp": 24,
+      "fp": 0,
+      "recall": 96.0,
+      "fpr": 0.0,
+      "scoreRule": {
+        "n": 25,
+        "m": 50,
+        "tp": 24,
+        "fp": 0,
+        "recall": 96.0,
+        "fpr": 0.0
+      },
+      "exactBaseline": {
+        "n": 25,
+        "m": 50,
+        "tp": 19,
+        "fp": 0,
+        "recall": 76.0,
+        "fpr": 0.0
+      },
+      "fuzzyOneEdit": {
+        "n": 25,
+        "m": 50,
+        "tp": 25,
+        "fp": 8,
+        "recall": 100.0,
+        "fpr": 16.0
+      },
+      "listedRetry": 1,
+      "listedAbsent": 0,
+      "negativeRetry": 8,
+      "exactReads": 54,
+      "medianMs": 1060
+    }
+  }
+}

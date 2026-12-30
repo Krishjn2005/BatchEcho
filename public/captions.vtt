@@ -114,14 +114,14 @@ The hundred percent figure measures how accurately we copied three fields from
 00:02:36.317 --> 00:02:39.721
 sixty April PDF rows. It says nothing about camera accuracy.
 
-00:02:41.361 --> 00:02:45.541
-On synthetic labels, the first run flagged ninety one of a hundred listed
+00:02:41.121 --> 00:02:46.218
+On 300 new synthetic labels, we flagged 89 of 100 listed batches.
 
-00:02:45.541 --> 00:02:49.722
-batches. The repeat caught eighty seven. Each run missed one listed code as
+00:02:46.308 --> 00:02:49.536
+There were 0 false alerts in 200 unlisted packs.
 
-00:02:49.722 --> 00:02:51.973
-not listed. The other misses were retries.
+00:02:49.626 --> 00:02:51.634
+We set the cutoff on separate images.
 
 00:02:53.613 --> 00:02:57.350
 Searching the June report and entering ten correct answers

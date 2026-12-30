@@ -30,12 +30,13 @@
     "displayed_time_ratio": 24.9
   },
   "evidence": {
-    "source": "Team phone screenshots. Both show the same manual time and score. The local scan screenshot appears in the video at 02:54.",
+    "source": "Two screenshots show one team-reported PDF run. Its result is shown at 02:54. The 3.49 s measurement on that screen uses prepared samples without camera capture.",
     "video": "https://batchecho-hustlers.vercel.app/demo.mp4#t=174",
     "screenshot_sha256": {
       "phone_scan": "0a92c7bf5e1732da0577e4e6fa68aa958766a6a2fe2489c01765f9c12fad8a04",
       "browser_reference": "ea7f980c8387c7e223c2665393778915da779fc711a1d1d777f524bc3bdd191d"
     }
   },
-  "limitations": "An airplane icon is visible. The screenshots do not document a full offline reload or a real foil scan. The ratios compare different tasks and cannot establish an end-to-end speedup."
+  "limitations": "The old ratios compare different tasks. See evaluation/camera.json for the real camera trial. A later 19.12 s sequence scored 5/10 and shows no PDF searches. It is excluded from the timed search comparison.",
+  "camera_record": "evaluation/camera.json"
 }

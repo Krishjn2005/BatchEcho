@@ -1,0 +1,319 @@
+{
+  "source": "Transcribed from Team Hustlers iPhone screen recordings, 30 Dec 2026. Values rounded by the app, not raw telemetry.",
+  "inputs": "Physical iPhone camera aimed at synthetic BatchEcho labels on another screen. The sheet numbers and button hints were added after filming. No real foil in these trials.",
+  "network": "Airplane icon and app offline indicator visible. The Safari reload is a separate take.",
+  "timer": "Start reveals the viewfinder. Totals include positioning and retakes until the last verdict. Camera permissions, OCR warmup and the results button are excluded. Row times and medians cover capture through verdict on final attempts. The app rounds each value independently.",
+  "scoring": "One point per slot for the expected normalized code AND correct alert class. MATCH and NEAR MATCH count as alerts. RETRY gets no credit. Sheet order matters.",
+  "five": {
+    "source_sha256": "ced20609881a5255f2c45a98895035026789a8d838521fc918ad68a7c926a023",
+    "video": "https://batchecho-hustlers.vercel.app/demo.mp4#t=64",
+    "scope": "Full local ledger of 4370 records",
+    "seconds": 17.9,
+    "median_seconds_after_capture": 0.44,
+    "correct": 5,
+    "retakes": 0,
+    "final_attempts": [
+      {
+        "position": 1,
+        "expected_code": "TLL-504",
+        "expected_verdict": "MATCH",
+        "read": "TLL-504",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.44,
+        "correct": true
+      },
+      {
+        "position": 2,
+        "expected_code": "RX78263",
+        "expected_verdict": "NOT LISTED",
+        "read": "RX78263",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.59,
+        "correct": true
+      },
+      {
+        "position": 3,
+        "expected_code": "AZ72098",
+        "expected_verdict": "NOT LISTED",
+        "read": "AZ72098",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.41,
+        "correct": true
+      },
+      {
+        "position": 4,
+        "expected_code": "DP2143",
+        "expected_verdict": "MATCH",
+        "read": "DP2143",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.3,
+        "correct": true
+      },
+      {
+        "position": 5,
+        "expected_code": "KT86572",
+        "expected_verdict": "NOT LISTED",
+        "read": "KT86572",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.54,
+        "correct": true
+      }
+    ],
+    "exact_codes": 5,
+    "correct_alert_decisions": 5
+  },
+  "manual_reference": "evaluation/pdf-find.json",
+  "limitations": "One five-label run, one sequence error and one complete ten-label run. NOT LISTED cannot establish safety. No end-to-end speedup or real foil accuracy estimate.",
+  "first_ten_attempt": {
+    "source_sha256": "66537561bf9b3d4da212a047b61365acb93f0a13a1f8f9b1cd597240b8ecc8a7",
+    "scope": "June 2025 central NSQ PDF only",
+    "seconds": 50.45,
+    "median_seconds_after_capture": 0.57,
+    "correct": 6,
+    "retakes": 1,
+    "previous_attempts": [
+      {
+        "position": 7,
+        "expected_code": "DS87316",
+        "expected_verdict": "NOT LISTED",
+        "read": "1587316",
+        "verdict": "RETRY",
+        "seconds_after_capture": 0.64,
+        "correct": false
+      }
+    ],
+    "final_attempts": [
+      {
+        "position": 1,
+        "expected_code": "TLL-504",
+        "expected_verdict": "MATCH",
+        "read": "TLL-504",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.55,
+        "correct": true
+      },
+      {
+        "position": 2,
+        "expected_code": "RX78263",
+        "expected_verdict": "NOT LISTED",
+        "read": "RX78263",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.7,
+        "correct": true
+      },
+      {
+        "position": 3,
+        "expected_code": "AZ72098",
+        "expected_verdict": "NOT LISTED",
+        "read": "AZ72098",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.48,
+        "correct": true
+      },
+      {
+        "position": 4,
+        "expected_code": "DP2143",
+        "expected_verdict": "MATCH",
+        "read": "DP2143",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.74,
+        "correct": true
+      },
+      {
+        "position": 5,
+        "expected_code": "KT86572",
+        "expected_verdict": "NOT LISTED",
+        "read": "KT86572",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.48,
+        "correct": true
+      },
+      {
+        "position": 6,
+        "expected_code": "P25L269",
+        "expected_verdict": "MATCH",
+        "read": "P25L269",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.39,
+        "correct": true
+      },
+      {
+        "position": 7,
+        "expected_code": "DS87316",
+        "expected_verdict": "NOT LISTED",
+        "read": "5S87316",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.82,
+        "correct": false
+      },
+      {
+        "position": 8,
+        "expected_code": "AYC-2407",
+        "expected_verdict": "MATCH",
+        "read": "S87316",
+        "verdict": "RETRY",
+        "seconds_after_capture": 0.52,
+        "correct": false
+      },
+      {
+        "position": 9,
+        "expected_code": "MV13397",
+        "expected_verdict": "NOT LISTED",
+        "read": "AYC-2407",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.95,
+        "correct": false
+      },
+      {
+        "position": 10,
+        "expected_code": "NFDT1201",
+        "expected_verdict": "MATCH",
+        "read": "MV13397",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.58,
+        "correct": false
+      }
+    ],
+    "presented_label_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      7,
+      8,
+      9
+    ],
+    "interpretation": "Label 7 was misread and remained under the camera in slot 8. The last two reads correspond to labels 8 and 9. Label 10 was never scanned. Nine distinct labels, no completed ten-distinct-label comparison. Initial incomplete trial omitted from the film.",
+    "exact_codes": 6,
+    "correct_alert_decisions": 7
+  },
+  "ten": {
+    "source_sha256": "e0d346e6b4a51d8a13d5d662d63866077fca58d0fd862fd2bea6c63d53bbdff9",
+    "video": "https://batchecho-hustlers.vercel.app/demo.mp4#t=183",
+    "scope": "June 2025 central NSQ PDF only",
+    "seconds": 70.66,
+    "median_seconds_after_capture": 0.62,
+    "correct": 9,
+    "retakes": 1,
+    "final_attempts": [
+      {
+        "position": 1,
+        "expected_code": "TLL-504",
+        "expected_verdict": "MATCH",
+        "read": "TLL-504",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.82,
+        "correct": true
+      },
+      {
+        "position": 2,
+        "expected_code": "RX78263",
+        "expected_verdict": "NOT LISTED",
+        "read": "RX78263",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.76,
+        "correct": true
+      },
+      {
+        "position": 3,
+        "expected_code": "AZ72098",
+        "expected_verdict": "NOT LISTED",
+        "read": "AZ72098",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.57,
+        "correct": true
+      },
+      {
+        "position": 4,
+        "expected_code": "DP2143",
+        "expected_verdict": "MATCH",
+        "read": "DP2143",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.57,
+        "correct": true
+      },
+      {
+        "position": 5,
+        "expected_code": "KT86572",
+        "expected_verdict": "NOT LISTED",
+        "read": "KT86572",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.67,
+        "correct": true
+      },
+      {
+        "position": 6,
+        "expected_code": "P25L269",
+        "expected_verdict": "MATCH",
+        "read": "P25L269",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.67,
+        "correct": true
+      },
+      {
+        "position": 7,
+        "expected_code": "DS87316",
+        "expected_verdict": "NOT LISTED",
+        "read": "0S87316",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.55,
+        "correct": false
+      },
+      {
+        "position": 8,
+        "expected_code": "AYC-2407",
+        "expected_verdict": "MATCH",
+        "read": "AYC-2407",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.52,
+        "correct": true
+      },
+      {
+        "position": 9,
+        "expected_code": "MV13397",
+        "expected_verdict": "NOT LISTED",
+        "read": "MV13397",
+        "verdict": "NOT LISTED",
+        "seconds_after_capture": 0.71,
+        "correct": true
+      },
+      {
+        "position": 10,
+        "expected_code": "NFDT1201",
+        "expected_verdict": "MATCH",
+        "read": "NFDT1201",
+        "verdict": "MATCH",
+        "seconds_after_capture": 0.45,
+        "correct": true
+      }
+    ],
+    "presented_label_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "interpretation": "All ten labels in order. The verdict on label 7 agreed by category but its code was wrong. Source at 00:55 shows the misread, 01:15 shows the app score and 01:19 shows the list. Camera sequence at 2x until after the last verdict, then normal speed for results.",
+    "exact_codes": 9,
+    "correct_alert_decisions": 10
+  },
+  "qr": {
+    "source_sha256": "b51ad678380c85fa7f0c53fde5ba7bd91a7f3f45312efe45a1810319e850de0b",
+    "video": "https://batchecho-hustlers.vercel.app/demo.mp4#t=112",
+    "scope": "Separate offline GS1 training QR, excluded from both timed trials",
+    "code": "TLL-504",
+    "expiry": "12/2026",
+    "verdict": "MATCH",
+    "seconds_after_capture": 1.19,
+    "limitation": "Text recognition also reported a stray 7% value. The QR supplies batch and expiry. Verify the printed fields."
+  }
+}

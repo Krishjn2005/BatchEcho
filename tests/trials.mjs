@@ -75,3 +75,30 @@ test('Reported holdout counts use observed verdicts, count near matches and reta
  assert.equal(r.exactBaseline.tp,pos.filter(x=>x.baseline===2).length);
  assert.equal(r.fuzzyOneEdit.fp,neg.filter(x=>x.baseline>=1).length)
 });
+test('Recorded iPhone results agree with printed codes and the June reference',()=>{
+ const record=json('evaluation/camera.json');
+ assert.deepEqual(json('evaluation/pdf-find.json').batches,packs.map(x=>x.code));
+ for(const key of ['five','first_ten_attempt','ten']){
+  const run=record[key],rows=run.final_attempts;
+  assert.equal(rows.length,key==='five'?5:10);
+  for(const [i,r] of rows.entries()){
+   assert.equal(r.position,i+1);
+   assert.equal(r.expected_code,packs[i].code);
+   assert.equal(alerted(r.expected_verdict),june.some(x=>norm(x.code)===norm(packs[i].code)));
+   assert.equal(r.correct,r.verdict!=='RETRY'&&norm(r.read)===norm(r.expected_code)&&alerted(r.verdict)===alerted(r.expected_verdict));
+  }
+  assert.equal(rows.filter(x=>x.correct).length,run.correct);
+  assert.equal(rows.filter(x=>x.read===x.expected_code).length,run.exact_codes);
+  assert.equal(rows.filter(x=>x.verdict===x.expected_verdict).length,run.correct_alert_decisions);
+  // The phone rounds the per-row samples and the median separately.
+  assert.ok(Math.abs(median(rows.map(r=>r.seconds_after_capture))-run.median_seconds_after_capture)<.011)
+ }
+});
+test('An unlisted code misread as another unlisted code earns no combined point',()=>{
+ const a=attempts.map(x=>({...x}));
+ a[6].code='0S87316';
+ const scored=cameraSummary(a,10,june,true);
+ assert.deepEqual([scored.correctDecisions,scored.exactCodes,scored.correct],[10,9,9]);
+ a[6].status='RETRY';
+ assert.equal(cameraSummary(a,10,june,true).correctDecisions,9)
+});

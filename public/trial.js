@@ -19,11 +19,17 @@ export function cameraSummary(attempts,count,rows,offline){
   latest.set(position,a)
  }
  const verdicts=[...latest.values()];
- const correct=verdicts.filter(a=>{
+ // A matching alert class can be a coincidence when the code was misread.
+ const scores=verdicts.map(a=>{
   const code=norm(packs[a.position-1].code);
-  return a.status!=='RETRY'&&norm(a.code)===code&&alerted(a.status)===rows.some(x=>norm(x.code)===code)
- }).length;
- return {count,offline,ledgerRecords:rows.length,correct,attempts,verdicts,totalMs:last,
+  const exact=norm(a.code)===code;
+  const decision=a.status!=='RETRY'&&alerted(a.status)===rows.some(x=>norm(x.code)===code);
+  return {exact,decision}
+ });
+ const exactCodes=scores.filter(x=>x.exact).length;
+ const correctDecisions=scores.filter(x=>x.decision).length;
+ const correct=scores.filter(x=>x.exact&&x.decision).length;
+ return {count,offline,ledgerRecords:rows.length,correct,exactCodes,correctDecisions,attempts,verdicts,totalMs:last,
   medianMs:median(verdicts.map(a=>a.elapsedMs)),retries:attempts.length-count,
   clock:'From revealing the viewfinder through the last verdict, including repositioning and retakes. Individual times start at capture.',
   scope:count===5?'Full local ledger':'June 2025 central NSQ PDF',input:'getUserMedia, synthetic labels',finished:new Date().toISOString()}
@@ -50,7 +56,7 @@ export function cameraTrial({main,count,rows,save,badge,time,escape,download,lis
  const subtitle=count===5?'Full local ledger':'June 2025 central NSQ PDF only';
  const instructions=count===5?'Close and reopen the app in airplane mode with Wi-Fi off. Keep the offline indicator visible as you record.':'Use the same ten codes in PDF order. The clock includes moving between labels and all retakes.';
  main.innerHTML='<section class="panel trial"><div class="row"><span class="over">Camera trial &nbsp; / &nbsp; '+count+' labels</span><a href="#lab" class="link">Exit</a></div>'+
-  '<div id="intro"><h2>Scan '+count+' printed labels</h2><p>'+instructions+'</p><p>Read the sheet from left to right, one row at a time. Hold one label upright. Use the sample sheet only.</p><a class="link" href="labels.html" target="_blank">Open training labels</a><p>Allow camera access, then tap Start. Aim after the preview appears. Each time runs from capture to verdict.</p><button class="primary" id="permit">Enable camera</button></div>'+
+  '<div id="intro"><h2>Scan '+count+' printed labels</h2><p>'+instructions+'</p><p>Read the sheet from left to right, one row at a time. Use the training sheet only. Compare the code with its print. Retake stays on this label. Next advances the counter.</p><a class="link" href="labels.html" target="_blank">Open training labels</a><p>Allow camera access, then tap Start. Aim after the preview appears. Each time runs from capture to verdict.</p><button class="primary" id="permit">Enable camera</button></div>'+
   '<div hidden id="running"><div class="row"><b id="step">Ready</b><span class="mono" id="elapsed">0.00 s</span></div>'+
   '<div class="lens"><video playsinline muted autoplay></video><div id="mask">Tap Start, then aim at label 1</div></div>'+
   '<div id="status" aria-live="polite"></div><div class="options" id="trialButtons"><button id="snap" class="primary">Start &amp; aim</button><button id="nextPack" hidden class="outline">Next label</button></div></div>'+
@@ -72,7 +78,7 @@ export function cameraTrial({main,count,rows,save,badge,time,escape,download,lis
   el('step').textContent='Pack '+position+' of '+count;
   el('snap').textContent='Read label '+position;
   el('nextPack').hidden=true;
-  el('status').textContent='Fill the frame with one full label.';
+  el('status').textContent='Centre label '+String(position).padStart(2,'0')+'. Keep its number outside the frame.';
  }
  function resultRow(a){
   return '<div class="attempt"><span class="mono">'+a.position+' · '+escape(a.code||'—')+'</span>'+badge(a.status)+'<span class="mono">'+time(a.elapsedMs)+'</span></div>'
@@ -83,9 +89,10 @@ export function cameraTrial({main,count,rows,save,badge,time,escape,download,lis
   save('camera'+count,finished);
   el('running').hidden=true;
   const r=finished;
-  el('review').innerHTML='<h2>'+count+' camera scans</h2><p class="trialMeta">'+(offline?'Offline throughout':'Online during run')+' · '+r.correct+'/'+count+' correct · '+r.retries+' retakes</p>'+
+  el('review').innerHTML='<h2>'+count+' camera scans</h2><p class="trialMeta">'+(offline?'Offline throughout':'Online during run')+' · '+r.correct+'/'+count+' correct · '+r.retries+(r.retries===1?' retake':' retakes')+'</p>'+
    '<div class="times"><div><small>First aim to last verdict</small><strong>'+time(r.totalMs)+'</strong></div><div><small>Median after capture</small><strong>'+time(r.medianMs)+'</strong></div></div>'+
-   r.verdicts.map(resultRow).join('')+
+   '<p class="trialMeta">'+r.correctDecisions+'/'+count+' alert decisions agree · '+r.exactCodes+'/'+count+' exact codes. Both must match to score a point.</p>'+
+   r.verdicts.map(a=>resultRow(a)+(norm(a.code)===norm(packs[a.position-1].code)?'':'<small>Check label '+a.position+'. Expected '+escape(packs[a.position-1].code)+'. The alert alone cannot verify the code.</small>')).join('')+
    '<p class="trialMeta">Times beside each code start at capture. NOT LISTED leaves safety unknown. Check the source with a pharmacist.</p>'+
    (r.retries?'<details><summary>All attempts including retakes</summary>'+r.attempts.map(resultRow).join('')+'</details>':'')+
    '<div class="options"><button class="primary" id="receipt">Save results</button><a class="btn soft" href="#lab">Tests</a></div>';
@@ -124,9 +131,10 @@ export function cameraTrial({main,count,rows,save,badge,time,escape,download,lis
    attempts.push(last);
    el('status').innerHTML=resultRow(last)+'<small>'+escape(advice(last.status))+'</small><button id="hear" class="link simple">Listen</button>';
    el('hear').onclick=()=>listen(last.status);
-   el('snap').textContent='Retake '+position;el('snap').className='outline';
-   el('nextPack').hidden=false;el('nextPack').className='primary';
-   el('nextPack').textContent=position===count?'Show results':'Next label';
+   const retry=last.status==='RETRY';
+   el('snap').textContent='Retake '+position;el('snap').className=retry?'primary':'outline';
+   el('nextPack').hidden=false;el('nextPack').className=retry?'outline':'primary';
+   el('nextPack').textContent=position===count?'Show results':'Next label '+(position+1);
    if(position===count){clearInterval(ticker);el('elapsed').textContent=time(atMs);el('step').textContent='Final verdict'}
   }catch{if(alive&&v.isConnected)abort('Camera read failed. Check access and reload the offline files.')}
   finally{pending=false;if(alive&&el('snap'))el('snap').disabled=false}

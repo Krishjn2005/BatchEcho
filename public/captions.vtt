@@ -42,35 +42,26 @@ product, manufacturer and reason for the alert. Open the
 00:00:51.931 --> 00:00:54.540
 source to compare the batch with row thirty nine.
 
-00:00:56.180 --> 00:01:00.528
-To test the camera path offline, we feed five synthetic labels through a
+00:00:55.940 --> 00:01:01.176
+First, we turn on airplane mode, turn off Wi-Fi, and reload the saved app in Safari.
 
-00:01:00.528 --> 00:01:03.204
-simulated camera. The first reproduces the same match.
+00:01:04.640 --> 00:01:08.808
+Now watch the iPhone camera read five synthetic labels on another screen.
 
-00:01:04.844 --> 00:01:08.941
-Glare can hide a character. The second label reads correctly here, but the
+00:01:09.740 --> 00:01:13.257
+The first batch matches a saved alert. The next two are absent.
 
-00:01:08.941 --> 00:01:11.148
-batch is absent from our saved records.
+00:01:15.590 --> 00:01:18.179
+The times on the left start when we tap Read.
 
-00:01:12.788 --> 00:01:16.898
-This third example has blurred text. The reader checks the batch line
+00:01:20.240 --> 00:01:24.466
+The fourth batch matches. The fifth is unlisted. Safety is still unknown.
 
-00:01:16.898 --> 00:01:18.953
-separately, then searches the local index.
+00:01:27.540 --> 00:01:29.815
+All five codes and verdicts were correct.
 
-00:01:20.593 --> 00:01:25.436
-The fourth label uses dotted print. It triggers a second match. The app also
-
-00:01:25.436 --> 00:01:27.512
-flags the past expiry month separately.
-
-00:01:29.152 --> 00:01:33.939
-The fifth example gives us three unlisted codes and two matches. These five
-
-00:01:33.939 --> 00:01:36.885
-controlled examples do not measure real foil performance.
+00:01:29.905 --> 00:01:34.816
+Including aiming and moving between labels, the run took seventeen point nine seconds.
 
 00:01:38.525 --> 00:01:42.933
 What if the final digit is unreadable? Enter a question mark. Several possible
@@ -123,53 +114,50 @@ There were 0 false alerts in 200 unlisted packs.
 00:02:49.626 --> 00:02:51.634
 We set the cutoff on separate images.
 
-00:02:53.613 --> 00:02:57.350
-Searching the June report and entering ten correct answers
+00:02:53.373 --> 00:03:01.035
+A separate manual search in the June report took two hundred and four seconds, including answer entry. All ten answers were correct.
 
-00:02:57.350 --> 00:02:59.280
-took 204 seconds.
+00:03:03.373 --> 00:03:09.526
+Here we use the camera against that same report. The timer includes aiming, moving between labels and retakes.
 
-00:02:59.280 --> 00:03:03.860
-The phone read the same ten codes from prepared labels in 3½ seconds.
+00:03:12.573 --> 00:03:19.341
+We check two things. Did the reader copy the code exactly? And did the decision agree with the report for the printed batch?
 
-00:03:03.860 --> 00:03:05.466
-That excludes taking photos.
+00:03:26.373 --> 00:03:29.798
+Watch label seven. The reader mistakes the letter D for zero.
 
-00:03:06.866 --> 00:03:11.360
-We switch on airplane mode, turn off Wi-Fi, and reload the app in Safari.
+00:03:31.673 --> 00:03:36.909
+Both codes return unlisted, but the difference matters. Check the print and type the code if needed.
 
-00:03:15.566 --> 00:03:22.196
-The phone processes five built-in labels locally. This measures reading and lookup time, excluding camera capture.
+00:03:40.173 --> 00:03:45.653
+All ten decisions agreed. Nine codes were exact. The run took just over seventy seconds.
 
-00:03:24.766 --> 00:03:30.479
-Two matches and three unlisted codes. Median time per label was zero point seven seven seconds.
-
-00:03:32.866 --> 00:03:36.431
+00:03:47.872 --> 00:03:51.437
 In another phone recording, we enter a known alert code by hand.
 
-00:03:40.066 --> 00:03:43.329
+00:03:55.072 --> 00:03:58.335
 The code matches a saved alert for Telmisartan tablets.
 
-00:03:43.419 --> 00:03:47.900
+00:03:58.425 --> 00:04:02.906
 The phone shows the manufacturer and the reason for the alert, even while offline.
 
-00:03:47.990 --> 00:03:52.298
+00:04:02.996 --> 00:04:07.304
 A pharmacist can check that exact entry on page four, row thirty-nine.
 
-00:03:57.266 --> 00:04:01.028
+00:04:12.272 --> 00:04:16.034
 In our stock replay, none of the three batches matches the May list.
 
-00:04:02.866 --> 00:04:04.631
+00:04:17.872 --> 00:04:19.637
 We apply the saved June update.
 
-00:04:04.721 --> 00:04:09.087
+00:04:19.727 --> 00:04:24.093
 BatchEcho verifies its signature and finds that same batch on shelf B two.
 
-00:04:09.177 --> 00:04:11.162
+00:04:24.183 --> 00:04:26.168
 Nobody had to scan the pack again.
 
-00:04:15.506 --> 00:04:19.751
+00:04:30.512 --> 00:04:34.757
 For difficult foil, type the printed code. For stock already on a shelf, let
 
-00:04:19.751 --> 00:04:23.390
+00:04:34.757 --> 00:04:38.396
 the next alert bring it back for review. That is BatchEcho.

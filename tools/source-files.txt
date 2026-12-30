@@ -2,6 +2,7 @@
 README.md
 SUBMISSION.md
 api/identify.js
+evaluation/camera.json
 evaluation/foil-check.csv
 evaluation/gold.txt
 evaluation/holdout.json

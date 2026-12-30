@@ -5,19 +5,26 @@
 <style>
 body{max-width:950px;margin:auto;padding:25px}
 section{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.target{display:grid;align-items:center;grid-template-columns:34px minmax(0,1fr);gap:8px;break-inside:avoid}
+.target b{color:#16574b;font:500 22px Mono;text-align:center;border-top:2px solid #80b2a6;padding-top:4px}
 canvas{display:block;width:100%;border:1px solid #babeba;break-inside:avoid}
 figure{margin:0;display:flex;align-items:center;gap:22px}figure img{max-width:135px}
 @media(max-width:650px){section{grid-template-columns:1fr}}
-@media print{@page{size:A4;margin:10mm}body{padding:0;background:white}.btn{display:none}h2{font-size:24px;margin-top:0}p{font-size:12px}section{grid-template-columns:1fr 1fr;gap:7px}canvas{height:39mm;object-fit:contain}figure img{width:26mm}figure{font-size:12px}}
+@media print{@page{size:A4;margin:10mm}body{padding:0;background:white}.btn{display:none}h2{font-size:24px;margin-top:0}p{font-size:12px}section{grid-template-columns:1fr 1fr;gap:7px}.target{grid-template-columns:8mm minmax(0,1fr);gap:1mm}.target b{font-size:13px}canvas{height:39mm;object-fit:contain}figure img{width:26mm}figure{font-size:12px}}
 </style>
 <div class="row"><h2>BatchEcho training labels</h2><a class="btn primary" href="training.pdf">PDF</a></div>
-<p>All images are synthetic. Use a second screen or print these examples. Aim at one full label at a time. The first five are the offline trial. Use all ten for the PDF comparison. For education only.</p>
+<p>Synthetic training labels only. Scan 01–05 for the offline trial or 01–10 for timing. Keep the number outside the camera frame. Check the code before advancing. Retake keeps the same number.</p>
 <section></section><figure><img src="packs/gs1.png" alt="Synthetic GS1 QR test"><figcaption>Optional GS1 QR test<br>Batch TLL-504 · Expiry 12/2026</figcaption></figure>
 <script type="module">
 import {renderLabel,packs,modes} from './demo.js';
 for(const [i,item] of packs.entries()){
  const c=await renderLabel(item,modes[i%5],i+1);
  c.setAttribute('aria-label','Synthetic label '+(i+1)+' · '+item.code);
- document.querySelector('section').append(c)
+ const target=document.createElement('div'),number=document.createElement('b');
+ target.className='target';
+ number.textContent=String(i+1).padStart(2,'0');
+ number.setAttribute('aria-hidden','true');
+ target.append(number,c);
+ document.querySelector('section').append(target)
 }
 </script></html>

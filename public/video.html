@@ -3,13 +3,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
-<style>body{background:#0c302a;color:#f5f6ef}main{max-width:1110px;padding:22px 0}video{display:block;margin:16px 0;width:100%;border-radius:15px;max-height:73vh;background:#09241f}.brand i,.over,.below a{color:#ffcf77}.btn{flex:0 1 auto}.below{flex-wrap:wrap;gap:20px;font-size:15px}p{max-width:720px;margin:16px auto 0;text-align:center;color:#c2d9cd;font-size:14px}.row a{flex:none}.row .brand{flex:0}</style></head>
+<style>body{background:#0c302a;color:#f5f6ef}main{max-width:1110px;padding:22px 0}video{display:block;margin:16px 0;width:100%;border-radius:15px;max-height:73vh;background:#09241f}.brand i,.over,.below a{color:#ffcf77}.btn{flex:0 1 auto}.below{flex-wrap:wrap;gap:20px;font-size:15px}p{max-width:720px;margin:16px auto 0;text-align:center;color:#c2d9cd;font-size:14px}.row a{flex:none}.row .brand{flex:0}.chapters{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:none;margin:0 auto 18px;max-width:720px;width:100%;height:auto;border:0;padding:0}.chapters a{display:block;width:100%;text-align:center;background:#15463c;color:#f5f6ef;font-size:14px;font-weight:500;padding:8px 1px;border-radius:7px;line-height:1.3}.chapters a:hover,.chapters a:focus-visible{background:#205947}.chapters time{font-feature-settings:"tnum";color:#ffda91;font-weight:700;margin-right:6px}p strong{color:#fff}@media(max-width:650px){.chapters time{display:block;margin:0 0 3px}.chapters a{font-size:13px}}</style></head>
 <body><main><div class="row"><a class="brand" href="./"><img src="logo.svg" width="40" height="40" alt="">Batch<i>Echo</i></a><a class="btn honey" href="./">Try the app</a></div>
 <video crossorigin="anonymous" src="./demo.mp4" preload="metadata" playsinline controls poster="poster.jpg"><track label="English" src="captions.vtt" kind="captions" srclang="en"></video>
+<nav aria-label="Video chapters" class="chapters">
+<a href="./demo.mp4#t=56"><time>0:56</time> Offline reload</a>
+<a href="./demo.mp4#t=64"><time>1:04</time> Five scans</a>
+<a href="./demo.mp4#t=112"><time>1:52</time> GS1 QR</a>
+<a href="./demo.mp4#t=124"><time>2:04</time> Shelf B2</a>
+<a href="./demo.mp4#t=152"><time>2:32</time> Accuracy</a>
+<a href="./demo.mp4#t=174"><time>2:54</time> PDF timing</a>
+<a href="./demo.mp4#t=183"><time>3:03</time> Ten scans</a>
+<a href="./demo.mp4#t=210"><time>3:30</time> Label 7</a>
+<a href="./demo.mp4#t=228"><time>3:48</time> Manual entry</a>
+</nav>
 <p style="color:#e8f2e9">Check 4,370 saved records. <a href="./#foil" style="color:#ffcf77">Try the real foil example</a> to read a sideways stamp offline and compare the suggestion with the print.</p>
 <p><a href="https://commons.wikimedia.org/wiki/File:Favipill_800_-_Favipiravir_Tablets_800_mg_-_Howrah_2023-05-15_9871.jpg" style="color:#ffcf77">Favipill 800, Howrah, 15 May 2023, 9871</a> by Biswarup Ganguly, Wikimedia Commons · <a href="https://creativecommons.org/licenses/by/3.0/" style="color:#ffcf77">CC BY 3.0</a> · Resized, cropped, rotated and filtered to show the ink.</p>
 <div class="below"><a href="./demo.mp4">MP4 video</a><a href="https://github.com/Krishjn2005/BatchEcho">GitHub repository</a><a href="./source.zip">Source code</a><a href="./labels.html">Training labels</a><a href="./#lab">Test results</a></div>
-<p>Team Hustlers · INCURSION 2027 · Final Hour · FH-2<br>Edited browser and iPhone walkthrough with generated narration. The five camera examples use simulated input and synthetic labels. A missing batch does not establish safety.</p>
-<p><a style="color:#ffcf77" href="./demo.mp4#t=161"><strong>Held-out test at 2:41</strong></a> · With a 1% false-alert ceiling, 89/100 listed synthetic labels triggered review. There were 0/200 false alerts, 10 listed retries and one false NOT LISTED under glare. The 1.07 s median covers OCR and lookup.</p>
-<p><strong>Timing at 2:54</strong> · One manual PDF search took 204.41 s including response entry, with 10/10 correct. The phone read all 10 codes from synthetic labels in 3.49 s for OCR and lookup alone. This excludes taking photos. The 8.22 s figure in Tests is a separate recorded browser run.</p>
-<p><a href="./demo.mp4#t=187" style="color:#ffcf77"><strong>iPhone recording at 3:07</strong></a> · The app reloads offline in Safari and processes five built-in synthetic labels in airplane mode. Two match and three are unlisted. The median is 0.77 s. At 3:33 we type TLL-504, check the June citation and apply the update that flags shelf B2.</p><p>The recorded phone run used built-in samples. To test physical capture, open <a href="./#camera5" style="color:#ffcf77">Scan five packs</a> or <a href="./#camera10" style="color:#ffcf77">Time ten packs</a> and use the <a href="./training.pdf" style="color:#ffcf77">printed training sheet</a>. End-to-end camera timing is separate.</p></main></body></html>
+<p>Team Hustlers · INCURSION 2027 · Final Hour · FH-2<br>4:42 · Edited screen recordings with generated narration. The camera trials use a physical iPhone and synthetic labels on another screen. A missing alert cannot establish safety.</p>
+<p><strong>Five packs in airplane mode</strong> · The offline Safari reload and the camera run are separate takes. The five scans play at normal speed. All five codes and decisions agreed in 17.90 s, with two matches, three unlisted and a median of 0.44 s after capture.</p>
+<p><strong>Ten codes against one June PDF</strong> · Manual search and answer entry took 204.41 s with 10/10 correct. The phone camera took 70.66 s from first aim to last verdict, including one retake. The ten scans play at 2× speed. The app clock measures actual time. The 3.49 s built-in sample timing excludes capture.</p>
+<p><strong>10/10 alert decisions · 9/10 exact codes</strong> · The phone read DS87316 as 0S87316. Both returned NOT LISTED. The app requires both the code and decision to match, so it scored 9/10. Check the print and correct any mismatch. The two tasks differ and these figures cannot establish a speed advantage.</p>
+<p><strong>Separate evaluation</strong> · The held-out April PDF matched 180/180 reference fields. On 300 synthetic labels the app flagged 89/100 listed batches at 0/200 false alerts, within the 1% ceiling. Ten listed labels needed a retry and one returned NOT LISTED. Real foil remains difficult.</p>
+<p class="below"><a href="./#camera5">Scan five packs</a> · <a href="./#camera10">Time ten packs</a> · <a href="./training.pdf">Print the labels</a></p>
+</main>
+<script>
+const player=document.querySelector('video');
+document.querySelectorAll('.chapters a').forEach(link=>link.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const seek=()=>{player.currentTime=Number(link.hash.slice(3))};
+ if(player.readyState)seek();
+ else player.addEventListener('loadedmetadata',seek,{once:true});
+ player.scrollIntoView({block:'center'});
+ player.play().catch(()=>{player.focus()})
+}));
+</script></body></html>
